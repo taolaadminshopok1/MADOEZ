@@ -4,90 +4,63 @@
   <img src="./public/brand/bakicode-logo.svg" alt="BAKICODE — MADOEZVN LAB" width="240" />
 </p>
 
-Personal engineering portfolio built with **Next.js 15 (App Router)**, **TypeScript (`strict: true`)**, **Tailwind CSS v4**, and **Framer Motion**. Styled around a monochrome obsidian + `#DC2626` crimson Bento system and exported cleanly as a static bundle (`output: 'export'`).
+Personal engineering portfolio for **Lê Khả Định Quốc (Bakicode / MADOEZVN)** built with **Next.js 15 (App Router)**, **TypeScript (`strict: true`)**, **Tailwind CSS v4**, and **Framer Motion**. Engineered as a monochrome obsidian + `#DC2626` crimson showcase and deployed automatically as a static bundle (`output: 'export'`) to **GitHub Pages**.
 
-## Highlights
+- **Live Site:** [https://taolaadminshopok1.github.io/MADOEZ/](https://taolaadminshopok1.github.io/MADOEZ/)
+- **GitHub:** [@taolaadminshopok1](https://github.com/taolaadminshopok1)
 
-- **Unified Brand Identity:** Faceted shield `B` emblem across [`src/components/BakicodeLogo.tsx`](src/components/BakicodeLogo.tsx), [`src/app/icon.svg`](src/app/icon.svg) (`icon`, `shortcut`, `apple`), and [`public/brand/bakicode-logo.svg`](public/brand/bakicode-logo.svg).
-- **Monochrome Obsidian Design System:** `#050505` void canvas, matte `#0A0A0C` depth layers, 24px dot-grid overlay, subtle noise texture, metallic silver `#BFC3CA`, crimson `#DC2626`, and pointer-tracking spotlight cards.
-- **Bilingual Support (`VI / EN`):** Defaults to Vietnamese with instant switching to English and hydration-safe persistence.
-- **Interactive Telemetry Terminal & Command Palette:** Tabbed hero readout (`identity.json`, `vniac.log`, `telemetry.sh`) reflecting verified `96/96` core unit tests (expanding in VNIAC Checkpoint v2.2.0), plus a keyboard-driven `Ctrl+K` / `Cmd+K` palette.
-- **Filterable Project Catalog & Case Study Modal:** All 8 flagship, open-source security, and ecosystem projects with inline SVG system schematics and links to real public repositories (`vniac-web`, `blogin-plugin`, `vfesp-plugin`, `antixag-plugin`).
-- **Curated Focus Playlist Deck:** 6-track visual equalizer deck linking directly to YouTube & Spotify search (zero broken MP3 dependencies).
-- **Scroll-Linked Engineering Timeline:** Milestones from `04–08/2026` through the `2027 Roadmap`.
+## Key Features (V2.0 + MotionSites Craft)
 
-## Tech Stack
-
-- **Framework:** Next.js 15 (App Router, `output: 'export'`, `images: { unoptimized: true }`)
-- **Language:** TypeScript (`strict: true`)
-- **Styling:** Tailwind CSS v4 + CSS custom properties
-- **Motion:** Framer Motion (respects `prefers-reduced-motion`)
-- **Icons & Graphics:** Lucide React + custom inline vector SVGs
-- **Typography:** `Plus Jakarta Sans` (Vietnamese supported) + `JetBrains Mono`
+- **Unified Shield-B Brand Identity:** Verbatim faceted shield `B` emblem across [`src/components/BakicodeLogo.tsx`](src/components/BakicodeLogo.tsx), [`src/app/icon.svg`](src/app/icon.svg), and [`public/brand/bakicode-logo.svg`](public/brand/bakicode-logo.svg), subpath-safe on both `/` and `/MADOEZ/`.
+- **Obsidian VFX & Motion Engine:**
+  - Session-scoped `BootPreloader` with SVG `pathLength` stroke drawing, `#DC2626` laser scanline, split-curtain reveal, and `Skip [ESC]`.
+  - `devicePixelRatio`-aware `ObsidianFieldCanvas` with crosshair ticks, desktop proximity telemetry links, and calm mobile pulse wave.
+  - Zero-re-render dual-layer `SpotlightCard` (`--mx`, `--my`, top specular hairline, `3deg` max GPU micro-tilt), `MagneticButton`, liquid-glass gradient hairline navbar rim, `.btn-roll` text-roll primary CTA with rotating arrow chip, and `.btn-metal` liquid-metal sweep shine button.
+  - Orvante-inspired scroll-linked word-by-word `EngineeringManifesto`, seamless monochrome `TechMarquee`, viewport-triggered `CountUpMetric` KPIs, top scroll progress beam, and desktop right-edge section telemetry HUD (`01 // HERO` → `05 // CONTACT`).
+- **Interactive Engineering Showcase:**
+  - Real Hero CLI (`InteractiveTerminal`) supporting `help`, `whoami`, `neofetch`, `stack`, `vniac`, `hyperxdld`, `projects`, `open <id>`, `socials`, `clear`, history (`↑`/`↓`), and `Tab` autocomplete.
+  - Animated SVG `ArchitectureDiagram` pipelines with `stroke-dashoffset` packet beams and interactive node inspection for **VNIAC v2.2.0** (Combat-Only), **HyperXDLD v7.0 Pro**, and **BakiFs Client**.
+  - Filterable catalog of all 8 projects with structured bilingual `challenge`, `architecture`, verified `highlights` (`96/96` core unit tests on VNIAC v1.0.1 + expanded v2.2.0 audits), live `statusBadge` pills, and `←`/`→` keyboard-navigable Case Study Drawer.
+  - `CommandPalette` (`Ctrl+K` / `Cmd+K`), 6-track inline SVG spectrum `MusicWidget`, live `HcmcClock` (ICT / UTC+7), and full **VI / EN** toggle.
 
 ## Project Structure
 
 ```text
+.github/workflows/deploy.yml   # Automated GitHub Pages CI/CD
 public/
-├── brand/bakicode-logo.svg  # Standalone lockup SVG
-└── og-image.svg             # OpenGraph preview banner
+├── .nojekyll                  # Disables Jekyll so _next/ serves cleanly
+├── brand/bakicode-logo.svg    # Standalone Shield-B lockup SVG
+└── og-image.svg               # OpenGraph banner SVG
 src/
 ├── app/
-│   ├── globals.css          # Obsidian tokens (#050505, #0A0A0C, #BFC3CA, #DC2626)
-│   ├── icon.svg             # Verbatim shield favicon (icon / shortcut / apple)
-│   ├── layout.tsx           # Viewport, fonts, SEO & OpenGraph metadata
-│   └── page.tsx             # Entry mounting PortfolioApp
-├── data/
-│   └── profile.ts           # Bilingual identity, stats, stack, projects, timeline, playlist
-└── components/
-    ├── BakicodeLogo.tsx     # Verbatim mark & lockup logo component
-    ├── BentoGrid.tsx        # 12-column metrics, tech matrix, setup & music deck
-    ├── CommandPalette.tsx   # Ctrl+K / Cmd+K quick launcher
-    ├── ContactFooter.tsx    # Contact Bento hub & footer (optional dedication toggle)
-    ├── Hero.tsx             # Split hero & interactive telemetry terminal
-    ├── InlineCodeText.tsx   # Inline monospace chip renderer
-    ├── LanguageContext.tsx  # Hydration-safe VI / EN context
-    ├── MusicWidget.tsx      # Visual spectrum deck + external links
-    ├── Navbar.tsx           # Floating glass navbar + scroll-spy + mobile sheet
-    ├── PortfolioApp.tsx     # Root client shell & global shortcuts
-    ├── ProjectModal.tsx     # Technical Case Study Drawer
-    ├── ProjectSchematic.tsx # Inline SVG architecture diagrams
-    ├── ProjectsSection.tsx  # Filterable showcase grid
-    ├── ScrollProgress.tsx   # Crimson top scroll progress indicator
-    ├── SocialIcons.tsx      # Inline GitHub / TikTok / Facebook SVGs
-    ├── SpotlightCard.tsx    # Pointer-tracking radial glow wrapper
-    ├── Timeline.tsx         # Scroll-linked engineering timeline
-    └── ToastContext.tsx     # Clipboard toast notifications
+│   ├── globals.css            # Obsidian tokens, liquid-glass, btn-roll, marquee, packet beams
+│   ├── icon.svg               # Verbatim Shield-B favicon (icon / shortcut / apple)
+│   ├── layout.tsx             # Subpath-safe SEO/OG metadata & Vietnamese Google Fonts
+│   └── page.tsx               # App Router entry
+├── data/profile.ts            # Bilingual data for identity, stats, stack, 8 projects, timeline, playlist
+├── lib/motion.ts              # Shared springs, reveal variants & safe clipboard helper
+└── components/                # Modular UI components (Hero, BentoGrid, Terminal, Diagrams, Modal, etc.)
 ```
 
-## Local Development & Verification
+## Development & Verification
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run lint
-npx tsc --noEmit
-npm run build    # outputs static bundle to out/
+npm run dev                        # http://localhost:3000
+npx tsc --noEmit                   # Strict TypeScript check (0 errors)
+npm run lint                       # ESLint check (0 errors / warnings)
+npm run build                      # Root static export -> out/
+GITHUB_ACTIONS=true npm run build  # Subpath /MADOEZ static export -> out/
 ```
 
 ## Deployment
 
-### Cloudflare Pages
-- **Framework preset:** Next.js (Static HTML Export)
-- **Build command:** `npm run build`
-- **Build output directory:** `out`
-
-### Vercel
-- Import the repository from GitHub.
-- **Build command:** `npm run build`
-- **Output directory:** `out`
-
-### GitHub Pages
-- Deploy the `out/` folder via GitHub Actions. If serving under a subpath (`/<repo>/`), configure `basePath: '/<repo>'` in `next.config.ts`.
+- **GitHub Pages (configured):** Every push to `main` runs `.github/workflows/deploy.yml` (`npm ci` → `npm run build` with `GITHUB_ACTIONS=true` → `touch ./out/.nojekyll` → `upload-pages-artifact@v3` → `deploy-pages@v4`).
+- **Cloudflare Pages / Vercel:** Connect the repo with build command `npm run build` and output directory `out`.
 
 ## Optional Dedication Badge
 
-Uncomment the marked line inside `src/components/ContactFooter.tsx`:
+In `src/components/ContactFooter.tsx`, uncomment the marked block:
 
 ```tsx
 // Optional personal dedication badge: Kin Yêna

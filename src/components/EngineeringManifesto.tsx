@@ -127,11 +127,11 @@ export function EngineeringManifesto() {
         ref={ref}
         className="border-y border-white/[0.07] py-14 sm:py-20"
       >
-        {/* Micro-label index format from MotionSites craft.md */}
+        {/* Micro-label format from MotionSites craft.md */}
         <div className="mb-8 flex items-center gap-3 font-mono text-[10.5px] tracking-[0.2em] text-[#8E8E93]">
-          <span className="text-[#DC2626]">[ 02 ]</span>
-          <span className="h-px w-10 bg-white/20" aria-hidden="true" />
+          <span className="text-[#DC2626]">{"//"}</span>
           <span>{lang === "vi" ? "TRIẾT LÝ KỸ THUẬT" : "ENGINEERING MANIFESTO"}</span>
+          <span className="h-px w-10 bg-white/15" aria-hidden="true" />
         </div>
 
         <p className="max-w-4xl text-[clamp(1.65rem,4vw,3.15rem)] font-medium leading-[1.18] tracking-[-0.03em]">

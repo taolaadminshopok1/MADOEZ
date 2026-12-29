@@ -10,11 +10,13 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { PROFILE, UI_COPY } from "@/data/profile";
+import { copyText, maskedHeaderReveal, sectionFadeReveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageContext";
 import { useToast } from "./ToastContext";
 import { SpotlightCard } from "./SpotlightCard";
 import { BakicodeLogo } from "./BakicodeLogo";
 import { FacebookIcon, GitHubIcon, TikTokIcon } from "./SocialIcons";
+import { HcmcClock } from "./HcmcClock";
 
 export function ContactFooter() {
   const { lang } = useLanguage();
@@ -22,11 +24,7 @@ export function ContactFooter() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyValue = async (id: string, value: string, message: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // Fallback ignored
-    }
+    await copyText(value);
     setCopiedId(id);
     notify(message);
     setTimeout(() => setCopiedId(null), 1800);
@@ -35,21 +33,23 @@ export function ContactFooter() {
   return (
     <footer id="contact" className="mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20">
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={sectionFadeReveal}
+        initial="hidden"
+        whileInView="visible"
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="mb-8 max-w-2xl">
-          <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#dc2626]">
-            {UI_COPY.contact.eyebrow[lang]}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#f5f5f7] sm:text-4xl">
-            {UI_COPY.contact.title[lang]}
-          </h2>
-          <p className="mt-3 text-[14.5px] leading-[1.65] text-[#8e8e93]">
-            {UI_COPY.contact.subtitle[lang]}
-          </p>
+          <motion.div variants={maskedHeaderReveal}>
+            <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">
+              {UI_COPY.contact.eyebrow[lang]}
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
+              {UI_COPY.contact.title[lang]}
+            </h2>
+            <p className="mt-3 text-[14.5px] leading-[1.65] text-[#8E8E93]">
+              {UI_COPY.contact.subtitle[lang]}
+            </p>
+          </motion.div>
         </div>
 
         {/* Contact Bento Grid */}
@@ -207,7 +207,9 @@ export function ContactFooter() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-[11px] text-[#52525b]">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#52525B]">
+            <HcmcClock className="text-[#BFC3CA]" />
+            <span className="hidden text-white/15 sm:inline">|</span>
             <span>{UI_COPY.contact.footerMeta[lang]}</span>
             {/*
               // Optional personal dedication badge: Kin Yêna

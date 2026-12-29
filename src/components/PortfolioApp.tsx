@@ -11,6 +11,7 @@ import { ScrollProgress } from "./ScrollProgress";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { EngineeringManifesto } from "./EngineeringManifesto";
+import { TechMarquee } from "./TechMarquee";
 import { BentoGrid } from "./BentoGrid";
 import { ProjectsSection } from "./ProjectsSection";
 import { Timeline } from "./Timeline";
@@ -80,6 +81,7 @@ export function PortfolioApp() {
             <main className="relative z-10">
               <Hero onOpenProjectById={handleOpenProjectById} />
               <EngineeringManifesto />
+              <TechMarquee />
               <BentoGrid />
               <ProjectsSection onSelectProject={setSelectedProject} />
               <Timeline />

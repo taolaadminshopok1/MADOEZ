@@ -53,24 +53,25 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       id="projects"
       className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
     >
-      {/* Header Row with masked clip-path reveal */}
+      {/* Header Row with unclipped observer + inner masked clip-path reveal */}
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <motion.div
-          variants={maskedHeaderReveal}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: "some" }}
           className="min-w-0"
         >
-          <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">
-            {UI_COPY.projects.eyebrow[lang]}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
-            {UI_COPY.projects.title[lang]}
-          </h2>
-          <p className="mt-3 max-w-md text-[14.5px] leading-[1.65] text-[#8E8E93]">
-            {UI_COPY.projects.subtitle[lang]}
-          </p>
+          <motion.div variants={maskedHeaderReveal}>
+            <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">
+              {UI_COPY.projects.eyebrow[lang]}
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
+              {UI_COPY.projects.title[lang]}
+            </h2>
+            <p className="mt-3 max-w-md text-[14.5px] leading-[1.65] text-[#8E8E93]">
+              {UI_COPY.projects.subtitle[lang]}
+            </p>
+          </motion.div>
         </motion.div>
 
         {/* Filter Tabs with shared-element pill */}

@@ -25,21 +25,22 @@ export function Timeline() {
       className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
     >
       <motion.div
-        variants={maskedHeaderReveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: "some" }}
         className="max-w-2xl"
       >
-        <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">
-          {UI_COPY.timeline.eyebrow[lang]}
-        </p>
-        <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
-          {UI_COPY.timeline.title[lang]}
-        </h2>
-        <p className="mt-3 text-[14.5px] leading-[1.65] text-[#8E8E93]">
-          {UI_COPY.timeline.subtitle[lang]}
-        </p>
+        <motion.div variants={maskedHeaderReveal}>
+          <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">
+            {UI_COPY.timeline.eyebrow[lang]}
+          </p>
+          <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
+            {UI_COPY.timeline.title[lang]}
+          </h2>
+          <p className="mt-3 text-[14.5px] leading-[1.65] text-[#8E8E93]">
+            {UI_COPY.timeline.subtitle[lang]}
+          </p>
+        </motion.div>
       </motion.div>
 
       <div ref={containerRef} className="relative mt-11 pl-7 sm:pl-10">
@@ -59,7 +60,7 @@ export function Timeline() {
               key={entry.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
                 duration: 0.45,
                 delay: idx * 0.04,

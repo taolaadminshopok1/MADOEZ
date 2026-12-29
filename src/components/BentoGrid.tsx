@@ -95,7 +95,7 @@ export function BentoGrid() {
         variants={bentoStagger}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.12 }}
+        viewport={{ once: true, amount: "some" }}
         className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5"
       >
         {/* Tile A: Engineering Philosophy & Stats (7 cols) */}

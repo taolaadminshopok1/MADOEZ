@@ -14,6 +14,26 @@ export const SPRING_TAB: Transition = {
   damping: 32,
 };
 
+/**
+ * Outer container reveal (zero clipPath on observed element so IntersectionObserver
+ * always detects geometry cleanly in Chromium/Safari/Firefox).
+ */
+export const sectionFadeReveal: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: EASE_OBSIDIAN,
+    },
+  },
+};
+
+/**
+ * Masked clip-path reveal meant for INNER child elements inside an unclipped
+ * whileInView wrapper so IntersectionObserver never sees a 0x0 clipped box.
+ */
 export const maskedHeaderReveal: Variants = {
   hidden: {
     opacity: 0,
@@ -25,7 +45,7 @@ export const maskedHeaderReveal: Variants = {
     y: 0,
     clipPath: "inset(0 0 0% 0)",
     transition: {
-      duration: 0.52,
+      duration: 0.54,
       ease: EASE_OBSIDIAN,
     },
   },

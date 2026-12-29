@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Activity, Cpu, Layers, Shield } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 import { SpotlightCard } from "./SpotlightCard";
-import { SPRING_TAB, maskedHeaderReveal } from "@/lib/motion";
+import { SPRING_TAB, sectionFadeReveal } from "@/lib/motion";
 
 export type PipelineKind = "vniac" | "hyperxdld" | "bakifs";
 
@@ -503,10 +503,10 @@ export function ArchitectureShowcase() {
 
   return (
     <motion.div
-      variants={maskedHeaderReveal}
+      variants={sectionFadeReveal}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       className="mt-5"
     >
       <SpotlightCard variant="crimson" tilt={false} className="rounded-2xl p-6 sm:p-7">

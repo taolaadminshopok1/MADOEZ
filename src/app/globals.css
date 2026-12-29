@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* First rule guarantees zero white flash on dark canvas */
+html,
+body {
+  background-color: #050505;
+  color: #f5f5f7;
+  color-scheme: dark;
+}
+
 :root {
   --bg-obsidian: #050505;
   --depth-matte: #0a0a0c;
@@ -15,6 +23,9 @@
   --accent-crimson: #dc2626;
   --accent-crimson-bright: #ef4444;
   --accent-emerald: #10b981;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
@@ -35,16 +46,11 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-obsidian);
-  color: var(--text-primary);
-  color-scheme: dark;
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-primary);
   font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -78,7 +84,13 @@ body {
   background-image: var(--noise-svg);
   background-repeat: repeat;
   background-size: 192px 192px;
-  opacity: 0.03;
+  opacity: 0.032;
+}
+
+/* Architectural 1px container guide rails (MotionSites craft.md) */
+.guide-rails {
+  border-left: 1px solid rgba(255, 255, 255, 0.055);
+  border-right: 1px solid rgba(255, 255, 255, 0.055);
 }
 
 @keyframes ambientDrift {
@@ -102,7 +114,7 @@ body {
   will-change: transform, opacity;
 }
 
-/* Dual-layer magnetic spotlight cards (zero React re-renders via --mx / --my / --tilt-x / --tilt-y) */
+/* Dual-layer magnetic spotlight cards */
 .spotlight-card {
   position: relative;
   background-color: var(--surface-card);
@@ -110,9 +122,9 @@ body {
   transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
   transition:
-    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 240ms var(--ease-out-quint),
+    background-color 240ms var(--ease-out-quint),
+    transform 260ms var(--ease-out-quint);
   will-change: transform;
 }
 
@@ -150,6 +162,9 @@ body {
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   mask-composite: exclude;
   z-index: 2;
 }
@@ -180,6 +195,153 @@ body {
     transparent
   );
   z-index: 1;
+}
+
+/* Liquid-glass nav surface with gradient hairline rim (MotionSites surfaces-and-buttons.md #1) */
+.glass-nav {
+  position: relative;
+  border: none;
+  background: rgba(10, 10, 12, 0.72);
+  background-blend-mode: luminosity;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.58),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.glass-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.12) 22%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.08) 82%,
+    rgba(220, 38, 38, 0.32) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Text-roll primary CTA with rotating arrow chip (MotionSites surfaces-and-buttons.md #4) */
+.btn-roll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 9999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 0 28px rgba(220, 38, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: background-color 300ms ease, box-shadow 300ms ease, transform 200ms ease;
+}
+
+.btn-roll:hover {
+  background: #ef4444;
+  box-shadow: 0 0 36px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-roll__label {
+  display: block;
+  height: 20px;
+  overflow: hidden;
+}
+
+.btn-roll__inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 480ms var(--ease-standard);
+}
+
+.btn-roll__inner > span {
+  display: block;
+  height: 20px;
+  white-space: nowrap;
+}
+
+.btn-roll:hover .btn-roll__inner,
+.btn-roll:focus-visible .btn-roll__inner {
+  transform: translateY(-50%);
+}
+
+.btn-roll__chip {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #dc2626;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.btn-roll__chip svg {
+  transition: transform 480ms var(--ease-standard);
+}
+
+.btn-roll:hover .btn-roll__chip svg,
+.btn-roll:focus-visible .btn-roll__chip svg {
+  transform: rotate(-45deg);
+}
+
+/* Liquid-metal sweep shine button (MotionSites surfaces-and-buttons.md #3) */
+.btn-metal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(191, 195, 202, 0.28);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(11, 11, 14, 0.92) 52%, rgba(191, 195, 202, 0.06));
+  color: #f5f5f7;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: border-color 320ms ease, box-shadow 320ms ease, background 320ms ease;
+}
+
+.btn-metal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.22) 50%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 650ms ease;
+}
+
+.btn-metal:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 22px rgba(191, 195, 202, 0.14);
+}
+
+.btn-metal:hover::after {
+  transform: translateX(130%);
 }
 
 /* Animated SVG data-packet flow for architecture pipelines */
@@ -219,7 +381,7 @@ body {
 }
 
 .laser-sweep {
-  animation: laserSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: laserSweep 0.72s var(--ease-out-quint) forwards;
 }
 
 /* Equalizer animations for music widget */
@@ -275,19 +437,13 @@ body {
   .spotlight-card {
     transform: none !important;
   }
+  .btn-roll__inner,
+  .btn-roll__chip svg,
+  .btn-metal::after {
+    transition: none !important;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Glass header hairline */
-.glass-nav {
-  background: rgba(10, 10, 12, 0.78);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }

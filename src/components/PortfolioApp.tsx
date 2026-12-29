@@ -10,6 +10,7 @@ import { ObsidianFieldCanvas } from "./ObsidianFieldCanvas";
 import { ScrollProgress } from "./ScrollProgress";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
+import { EngineeringManifesto } from "./EngineeringManifesto";
 import { BentoGrid } from "./BentoGrid";
 import { ProjectsSection } from "./ProjectsSection";
 import { Timeline } from "./Timeline";
@@ -67,12 +68,18 @@ export function PortfolioApp() {
               aria-hidden="true"
               className="obsidian-noise pointer-events-none fixed inset-0 z-0"
             />
+            {/* Quiet 1px architectural container guide rails on desktop */}
+            <div
+              aria-hidden="true"
+              className="guide-rails pointer-events-none fixed inset-y-0 left-1/2 z-[1] hidden w-full max-w-6xl -translate-x-1/2 xl:block"
+            />
 
             <ScrollProgress />
             <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
             <main className="relative z-10">
               <Hero onOpenProjectById={handleOpenProjectById} />
+              <EngineeringManifesto />
               <BentoGrid />
               <ProjectsSection onSelectProject={setSelectedProject} />
               <Timeline />

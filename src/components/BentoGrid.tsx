@@ -31,6 +31,7 @@ import { useLanguage } from "./LanguageContext";
 import { SpotlightCard } from "./SpotlightCard";
 import { MusicWidget } from "./MusicWidget";
 import { ArchitectureShowcase } from "./ArchitectureDiagram";
+import { CountUpMetric } from "./CountUpMetric";
 
 function renderTechIcon(name: string) {
   const cls = "h-3.5 w-3.5 text-[#DC2626]";
@@ -124,7 +125,7 @@ export function BentoGrid() {
                   className="bg-[#08080B] p-5 transition-colors hover:bg-[#0E0E13]"
                 >
                   <div className="font-mono text-3xl font-bold tracking-[-0.03em] text-[#FFFFFF] tabular-nums sm:text-[34px]">
-                    {metric.value}
+                    <CountUpMetric value={metric.value} />
                   </div>
                   <div className="mt-1.5 text-[13px] font-medium text-[#BFC3CA]">
                     {metric.label[lang]}

@@ -70,22 +70,15 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(220, 38, 38, 0.55);
+  background: rgba(220, 38, 38, 0.58);
 }
 
-/* Background layers: 24px technical dot-grid + subtle grain + ambient glow */
-.obsidian-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
-}
-
+/* Subtle matte grain texture */
 .obsidian-noise {
   background-image: var(--noise-svg);
   background-repeat: repeat;
   background-size: 192px 192px;
-  opacity: 0.032;
+  opacity: 0.03;
 }
 
 @keyframes ambientDrift {
@@ -102,22 +95,25 @@ body {
 
 .ambient-spotlight {
   background:
-    radial-gradient(640px circle at 24% 12%, rgba(220, 38, 38, 0.1), transparent 62%),
-    radial-gradient(760px circle at 78% 18%, rgba(191, 195, 202, 0.045), transparent 60%),
-    radial-gradient(520px circle at 50% 85%, rgba(220, 38, 38, 0.05), transparent 65%);
+    radial-gradient(660px circle at 22% 10%, rgba(220, 38, 38, 0.11), transparent 62%),
+    radial-gradient(760px circle at 78% 18%, rgba(191, 195, 202, 0.05), transparent 60%),
+    radial-gradient(560px circle at 50% 88%, rgba(220, 38, 38, 0.055), transparent 66%);
   animation: ambientDrift 18s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-/* Spotlight surface cards (CSS custom properties updated on pointermove) */
+/* Dual-layer magnetic spotlight cards (zero React re-renders via --mx / --my / --tilt-x / --tilt-y) */
 .spotlight-card {
   position: relative;
   background-color: var(--surface-card);
   border: 1px solid var(--border-subtle);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
   transition:
     border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .spotlight-card::before {
@@ -129,7 +125,7 @@ body {
   opacity: 0;
   transition: opacity 280ms ease;
   background: radial-gradient(
-    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    440px circle at var(--mx, 50%) var(--my, 50%),
     var(--spotlight-color, rgba(220, 38, 38, 0.11)),
     transparent 65%
   );
@@ -146,9 +142,9 @@ body {
   opacity: 0;
   transition: opacity 280ms ease;
   background: radial-gradient(
-    260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--spotlight-border, rgba(220, 38, 38, 0.52)),
-    transparent 70%
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-border, rgba(220, 38, 38, 0.62)),
+    transparent 72%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -171,9 +167,64 @@ body {
   opacity: 1;
 }
 
+.spotlight-top-specular {
+  position: absolute;
+  inset-inline: 12%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  z-index: 1;
+}
+
+/* Animated SVG data-packet flow for architecture pipelines */
+@keyframes packetFlow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.packet-beam {
+  animation: packetFlow 1.25s linear infinite;
+}
+
+.packet-beam-slow {
+  animation: packetFlow 2s linear infinite;
+}
+
+/* Preloader laser scanline */
+@keyframes laserSweep {
+  0% {
+    transform: translateY(-92px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(92px);
+    opacity: 0;
+  }
+}
+
+.laser-sweep {
+  animation: laserSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Equalizer animations for music widget */
 @keyframes eqBounce1 {
-  0%, 100% { transform: scaleY(0.28); }
+  0%, 100% { transform: scaleY(0.26); }
   50% { transform: scaleY(0.95); }
 }
 
@@ -211,12 +262,18 @@ body {
     scroll-behavior: auto;
   }
   .ambient-spotlight,
+  .packet-beam,
+  .packet-beam-slow,
+  .laser-sweep,
   .eq-bar-1,
   .eq-bar-2,
   .eq-bar-3,
   .eq-bar-4,
   .vinyl-spinning {
     animation: none !important;
+  }
+  .spotlight-card {
+    transform: none !important;
   }
 }
 

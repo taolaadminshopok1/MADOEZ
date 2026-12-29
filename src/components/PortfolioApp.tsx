@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import type { ProjectItem } from "@/data/profile";
+import { PROJECTS, type ProjectItem } from "@/data/profile";
 import { LanguageProvider } from "./LanguageContext";
 import { ToastProvider } from "./ToastContext";
+import { BootPreloader } from "./BootPreloader";
+import { ObsidianFieldCanvas } from "./ObsidianFieldCanvas";
 import { ScrollProgress } from "./ScrollProgress";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
@@ -30,16 +32,33 @@ export function PortfolioApp() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const handleOpenProjectById = useCallback((id: string) => {
+    const found = PROJECTS.find((p) => p.id === id);
+    if (found) setSelectedProject(found);
+  }, []);
+
+  const handleNavigateProject = useCallback((direction: "prev" | "next") => {
+    setSelectedProject((current) => {
+      if (!current) return null;
+      const idx = PROJECTS.findIndex((p) => p.id === current.id);
+      if (idx === -1) return PROJECTS[0];
+      const nextIdx =
+        direction === "next"
+          ? (idx + 1) % PROJECTS.length
+          : (idx - 1 + PROJECTS.length) % PROJECTS.length;
+      return PROJECTS[nextIdx];
+    });
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
         <ToastProvider>
-          <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-[#f5f5f7]">
-            {/* Fixed obsidian technical background layers */}
-            <div
-              aria-hidden="true"
-              className="obsidian-dot-grid pointer-events-none fixed inset-0 z-0"
-            />
+          <BootPreloader />
+
+          <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-[#F5F5F7]">
+            {/* Fixed GPU-friendly ambient VFX background stack */}
+            <ObsidianFieldCanvas />
             <div
               aria-hidden="true"
               className="ambient-spotlight pointer-events-none fixed inset-0 z-0"
@@ -53,7 +72,7 @@ export function PortfolioApp() {
             <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
             <main className="relative z-10">
-              <Hero />
+              <Hero onOpenProjectById={handleOpenProjectById} />
               <BentoGrid />
               <ProjectsSection onSelectProject={setSelectedProject} />
               <Timeline />
@@ -66,6 +85,7 @@ export function PortfolioApp() {
             <ProjectModal
               project={selectedProject}
               onClose={() => setSelectedProject(null)}
+              onNavigate={handleNavigateProject}
             />
 
             <CommandPalette

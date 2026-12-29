@@ -7,6 +7,8 @@ export interface LocalizedText {
 
 export type ProjectCategory = "all" | "flagship" | "security" | "ecosystem";
 
+export type ProjectStatusBadge = "Active R&D" | "Shipped" | "Open-Source" | "2027 Launch";
+
 export type SchematicKind =
   | "vniac"
   | "hyperxdld"
@@ -24,12 +26,14 @@ export interface ProjectItem {
   version: string;
   category: Exclude<ProjectCategory, "all">;
   featured?: boolean;
+  statusBadge: ProjectStatusBadge;
   status: LocalizedText;
   year: string;
   stackTag: string;
   stack: string[];
   summary: LocalizedText;
-  architectureOverview: LocalizedText;
+  challenge: LocalizedText;
+  architecture: LocalizedText;
   highlights: {
     vi: string[];
     en: string[];
@@ -125,7 +129,7 @@ export const UI_COPY = {
     secondaryCta: { vi: "GitHub (@taolaadminshopok1)", en: "GitHub (@taolaadminshopok1)" },
     tertiaryCta: { vi: "Copy Discord", en: "Copy Discord" },
     discordCopied: { vi: "Đã sao chép Discord: bakicodevn", en: "Copied Discord handle: bakicodevn" },
-    terminalCopied: { vi: "Đã sao chép dữ liệu terminal", en: "Copied terminal output" },
+    terminalCopied: { vi: "Đã sao chép nội dung shell", en: "Copied terminal output" },
     uptimeNote: { vi: "BUILD PHILOSOPHY", en: "BUILD PHILOSOPHY" },
     uptimeText: {
       vi: "Zero-GC hot paths. Explicit math over heuristics. Ship, profile, repeat.",
@@ -142,32 +146,24 @@ export const UI_COPY = {
     items: [
       {
         value: "100+",
-        numeric: 100,
-        suffix: "+",
         label: { vi: "Phiên bản Anti-Cheat", en: "Anti-Cheat Iterations" },
         detail: { vi: "BakiVF v105.38 → VNIAC v2.2.0", en: "BakiVF v105.38 → VNIAC v2.2.0" },
       },
       {
         value: "96/96",
-        numeric: 96,
-        suffix: "/96",
         label: { vi: "Core Unit Tests", en: "Core Unit Tests" },
         detail: {
-          vi: "VNIAC v1.0.1 • Mở rộng Checkpoint v2.2.0",
-          en: "VNIAC v1.0.1 • Expanding in v2.2.0",
+          vi: "VNIAC v1.0.1 • Mở rộng audit v2.2.0",
+          en: "VNIAC v1.0.1 • Expanded v2.2.0 audits",
         },
       },
       {
         value: "60+",
-        numeric: 60,
-        suffix: "+",
         label: { vi: "Custom 3D Models", en: "Custom 3D Models" },
         detail: { vi: "Tủ đồ BakiFs Wardrobe", en: "BakiFs Wardrobe catalog" },
       },
       {
         value: "7+",
-        numeric: 7,
-        suffix: "+",
         label: { vi: "Ngôn ngữ & Runtime", en: "Languages & Runtimes" },
         detail: { vi: "Rust, Java 21, TS, C#, Python, PHP, SQL", en: "Rust, Java 21, TS, C#, Python, PHP, SQL" },
       },
@@ -232,19 +228,19 @@ export const UI_COPY = {
     title: { vi: "Playlist tập trung", en: "Curated focus deck" },
     playing: { vi: "NOW SPINNING", en: "NOW SPINNING" },
     paused: { vi: "STANDBY", en: "STANDBY" },
-    openYoutube: { vi: "Mở YouTube", en: "YouTube" },
+    openYoutube: { vi: "YouTube", en: "YouTube" },
     openSpotify: { vi: "Spotify", en: "Spotify" },
     visualNote: {
-      vi: "Bộ mô phỏng phổ âm • Liên kết phát ngoài trực tiếp",
-      en: "Visual spectrum deck • Direct external links",
+      vi: "Phổ SVG mô phỏng • Liên kết phát ngoài trực tiếp",
+      en: "SVG spectrum deck • Direct external links",
     },
   },
   projects: {
     eyebrow: { vi: "HỆ SINH THÁI DỰ ÁN", en: "PROJECT CATALOG" },
     title: { vi: "Hệ thống lõi & mã nguồn mở", en: "Flagship systems & open source" },
     subtitle: {
-      vi: "Nhấp vào từng thẻ để xem tổng quan kiến trúc, điểm nhấn kỹ thuật đã kiểm chứng và liên kết kho mã nguồn.",
-      en: "Select any module to inspect its architecture overview, verified engineering highlights, and repository links.",
+      vi: "Nhấp vào từng dự án để xem bài toán kỹ thuật, kiến trúc hệ thống, điểm nhấn kiểm chứng và sơ đồ pipeline tương tác.",
+      en: "Select any project to inspect its engineering challenge, architecture, verified highlights, and interactive pipeline diagram.",
     },
     tabs: [
       { id: "all", label: { vi: "Tất cả", en: "All" } },
@@ -254,13 +250,15 @@ export const UI_COPY = {
     ] as Array<{ id: ProjectCategory; label: LocalizedText }>,
     inspectCaseStudy: { vi: "Xem Case Study", en: "Inspect Case Study" },
     caseStudyLabels: {
-      architecture: { vi: "Tổng quan kiến trúc", en: "Architecture Overview" },
-      highlights: { vi: "Điểm nhấn kỹ thuật", en: "Verified Engineering Highlights" },
+      challenge: { vi: "Bài toán kỹ thuật", en: "Engineering Challenge" },
+      architecture: { vi: "Thiết kế kiến trúc", en: "System Architecture" },
+      highlights: { vi: "Điểm nhấn kiểm chứng", en: "Verified Highlights" },
       stack: { vi: "Công nghệ & Runtime", en: "Stack & Runtimes" },
       metrics: { vi: "Thông số chính", en: "Key Specs" },
-      links: { vi: "Kho mã nguồn & Liên kết", en: "Source & Links" },
       close: { vi: "Đóng", en: "Close" },
-      schematicLabel: { vi: "SƠ ĐỒ HỆ THỐNG", en: "SYSTEM SCHEMATIC" },
+      schematicLabel: { vi: "SƠ ĐỒ PIPELINE", en: "PIPELINE SCHEMATIC" },
+      prevProject: { vi: "Dự án trước", en: "Previous" },
+      nextProject: { vi: "Dự án tiếp", en: "Next" },
     },
   },
   timeline: {
@@ -382,6 +380,7 @@ export const PROJECTS: ProjectItem[] = [
     version: "v2.2.0",
     category: "flagship",
     featured: true,
+    statusBadge: "Active R&D",
     status: { vi: "FLAGSHIP • 96/96 CORE TESTS", en: "FLAGSHIP • 96/96 CORE TESTS" },
     year: "2026",
     stackTag: "Java 21 • #![no_std] Rust JNI • PacketEvents • Paper / Purpur / Folia",
@@ -393,25 +392,29 @@ export const PROJECTS: ProjectItem[] = [
       "Binary/Bytecode Hardening",
     ],
     summary: {
-      vi: "Hệ thống Combat Anti-Cheat chuyên sâu cho Minecraft 1.20–1.21.11+ tách biệt hoàn toàn khỏi Movement checks. Kết hợp tầng gói tin Java 21 với lõi toán học combat `#![no_std]` Rust native (`SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`), tích hợp quy trình hardening chống dịch ngược và kiểm thử đơn vị chặt chẽ.",
-      en: "Dedicated Combat Anti-Cheat for Minecraft 1.20–1.21.11+, strictly decoupled from movement checks. Pairs a Java 21 PacketEvents layer with a `#![no_std]` Rust native combat math core (`SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`), binary/bytecode hardening, and rigorous unit testing.",
+      vi: "Hệ thống Combat Anti-Cheat chuyên sâu cho Minecraft 1.20–1.21.11+ tách biệt hoàn toàn khỏi Movement checks. Kết hợp tầng gói tin Java 21 với lõi toán học combat `#![no_std]` Rust native (`SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`).",
+      en: "Dedicated Combat Anti-Cheat for Minecraft 1.20–1.21.11+, strictly decoupled from movement checks. Pairs a Java 21 PacketEvents layer with a `#![no_std]` Rust native combat math core (`SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`).",
     },
-    architectureOverview: {
-      vi: "Java 21 đảm nhiệm thu thập khung gói tin từ PacketEvents và đồng bộ an toàn theo Paper/Purpur/Folia. Các phép tính toán học combat và phát hiện hành vi gian lận được tách sang lõi Rust `#![no_std]` qua ranh giới JNI, đi kèm quy trình hardening chống dịch ngược và bộ test đơn vị.",
-      en: "Java 21 captures PacketEvents frames and respects Paper/Purpur/Folia scheduling. Combat math and anomaly detectors execute inside a `#![no_std]` Rust native kernel via JNI, wrapped in anti-reverse hardening and unit tests.",
+    challenge: {
+      vi: "Phần lớn anti-cheat gom chung Movement và Combat khiến dễ xung đột trên server đa phiên bản, gây áp lực GC khi PvP đông người và dễ bị dịch ngược các ngưỡng phát hiện gian lận trên JVM thuần.",
+      en: "All-in-one anti-cheats tightly couple movement and combat engines, causing compatibility friction across server stacks, JVM GC jitter during heavy PvP, and trivial reverse-engineering of detection math.",
+    },
+    architecture: {
+      vi: "Tách rời hoàn toàn Movement checks. Java 21 đảm nhiệm thu thập khung gói tin từ PacketEvents và tôn trọng lịch trình Paper/Purpur/Folia; dữ liệu combat đi qua cầu nối JNI sang lõi `#![no_std]` Rust native xử lý toán học thống kê và ghi telemetry kiểm toán.",
+      en: "Strictly excludes movement checks. Java 21 captures PacketEvents frames respecting Paper/Purpur/Folia scheduling, then crosses a compact JNI bridge into a `#![no_std]` Rust native combat core executing statistical detectors and flag/audit telemetry.",
     },
     highlights: {
       vi: [
-        "Bộ check combat chuyên biệt: `SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`.",
-        "Kiến trúc tách rời hoàn toàn khỏi Movement checks để hạn chế xung đột trên máy chủ thực tế.",
-        "96/96 Unit Tests cốt lõi đạt chuẩn trên VNIAC v1.0.1 và tiếp tục mở rộng trong Checkpoint v2.2.0.",
-        "Tích hợp quy trình binary/bytecode hardening chống dịch ngược.",
+        "100+ bản lặp tiến hóa từ BakiVF v105.38 lên kiến trúc Combat-Only VNIAC v2.2.0.",
+        "96/96 Unit Tests cốt lõi đạt chuẩn trên VNIAC v1.0.1 và tiếp tục mở rộng hardening / red-team audits ở Checkpoint v2.2.0.",
+        "Tập hợp check chuyên biệt: `SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`.",
+        "Tích hợp quy trình binary/bytecode hardening bảo vệ lõi thuật toán khỏi dịch ngược.",
       ],
       en: [
-        "Focused combat suite: `SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, and `TriggerBotA`.",
-        "Strictly decoupled from movement engines for clean deployment across Paper, Purpur, and Folia.",
-        "96/96 core unit tests passing on VNIAC v1.0.1, continuing to expand in Checkpoint v2.2.0.",
-        "Hardened with binary/bytecode anti-reverse protections.",
+        "100+ iterations evolving from BakiVF v105.38 to the Combat-Only VNIAC v2.2.0 architecture.",
+        "96/96 core unit tests verified on VNIAC v1.0.1, alongside expanded v2.2.0 hardening and red-team audits.",
+        "Dedicated check suite: `SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, and `TriggerBotA`.",
+        "Hardened with binary/bytecode anti-reverse protections around the detection core.",
       ],
     },
     metrics: [
@@ -423,7 +426,7 @@ export const PROJECTS: ProjectItem[] = [
     schematic: "vniac",
     links: [
       {
-        label: { vi: "Landing Showcase (vniac-web)", en: "Showcase Repo (vniac-web)" },
+        label: { vi: "Showcase Repo (vniac-web)", en: "Showcase Repo (vniac-web)" },
         url: "https://github.com/taolaadminshopok1/vniac-web",
         primary: true,
         kind: "github",
@@ -442,30 +445,35 @@ export const PROJECTS: ProjectItem[] = [
     version: "v7.0 Pro",
     category: "flagship",
     featured: true,
+    statusBadge: "Shipped",
     status: { vi: "FLAGSHIP • WINDOWS SUITE", en: "FLAGSHIP • WINDOWS SUITE" },
     year: "2026",
     stackTag: "Tauri v2 • Rust • React / TS • WinDivert • SePay / VietQR",
     stack: ["Tauri v2", "Rust", "React / TS", "WinDivert", "Windows DPAPI", "SePay / VietQR"],
     summary: {
-      vi: "Bộ công cụ tối ưu độ trễ mạng & hiệu năng chơi game trên Windows, tái kiến trúc toàn diện từ C# WinForms v6.3 sang Tauri v2 + Rust. Tích hợp xử lý gói tin WinDivert, lưu trữ bản quyền an toàn bằng Windows DPAPI và Discord shop bot (`bot_shop.py`) tự động cấp key qua VietQR/SePay.",
-      en: "Windows network-latency and gaming optimization suite re-architected from C# WinForms v6.3 to Tauri v2 + Rust. Integrates WinDivert packet handling, Windows DPAPI license storage, and a Discord shop bot (`bot_shop.py`) automating VietQR/SePay key fulfillment.",
+      vi: "Bộ công cụ tối ưu độ trễ mạng & hiệu năng chơi game trên Windows, tái kiến trúc toàn diện từ C# WinForms v6.3 sang Tauri v2 + Rust. Tích hợp xử lý gói tin WinDivert, lưu trữ bản quyền Windows DPAPI và Discord shop bot (`bot_shop.py`) qua SePay/VietQR.",
+      en: "Windows network-latency and gaming optimization suite re-architected from C# WinForms v6.3 to Tauri v2 + Rust. Integrates WinDivert packet handling, Windows DPAPI license storage, and a Discord shop bot (`bot_shop.py`) powered by SePay/VietQR.",
     },
-    architectureOverview: {
-      vi: "Frontend React/TypeScript chạy trong Tauri v2 giao tiếp trực tiếp với tầng lõi Rust điều phối WinDivert và bảo vệ dữ liệu bản quyền bằng Windows DPAPI. Luồng cấp key kết nối webhook SePay/VietQR về `bot_shop.py` trên Discord.",
-      en: "A React/TypeScript UI inside Tauri v2 communicates over IPC with a Rust core managing WinDivert packet queues and Windows DPAPI license storage. Automated fulfillment links SePay/VietQR webhooks to `bot_shop.py` on Discord.",
+    challenge: {
+      vi: "Phiên bản C# WinForms v6.3 khó mở rộng giao diện hiện đại, cần kiểm soát gói tin mạng Windows ở tầng thấp an toàn hơn và tự động hóa quy trình cấp phát bản quyền nội địa không cần thao tác thủ công.",
+      en: "The legacy C# WinForms v6.3 shell constrained modern UI polish while requiring safer low-level Windows packet handling and automated domestic license fulfillment.",
+    },
+    architecture: {
+      vi: "Kiến trúc hai lớp: frontend React/TypeScript nhẹ chạy trong Tauri v2 WebView kết nối IPC có kiểu mạnh tới tầng lõi Rust quản lý WinDivert và Windows DPAPI key vault, đồng bộ trực tiếp với webhook thanh toán SePay/VietQR qua `bot_shop.py`.",
+      en: "Dual-layer desktop pipeline: a lean React/TypeScript UI inside Tauri v2 talks over typed IPC to a Rust backend driving WinDivert queues and Windows DPAPI key storage, synchronized with SePay/VietQR webhooks via `bot_shop.py`.",
     },
     highlights: {
       vi: [
         "Tái kiến trúc toàn diện từ C# WinForms v6.3 sang Tauri v2 + Rust.",
-        "Xử lý gói tin mạng tầng hệ thống thông qua WinDivert.",
-        "Lưu trữ bản quyền an toàn gắn liền phiên người dùng bằng Windows DPAPI.",
+        "Xử lý gói tin mạng tầng thấp thông qua driver WinDivert.",
+        "Bảo vệ dữ liệu bản quyền cục bộ gắn liền user context bằng Windows DPAPI.",
         "Tự động cấp key qua VietQR/SePay tích hợp cùng Discord shop bot (`bot_shop.py`).",
       ],
       en: [
-        "Re-architected from C# WinForms v6.3 into a lean Tauri v2 + Rust desktop suite.",
-        "Low-level packet control powered by WinDivert.",
-        "Local license protection secured via Windows DPAPI.",
-        "Automated VietQR/SePay key fulfillment wired into `bot_shop.py`.",
+        "Full re-architecture from C# WinForms v6.3 to Tauri v2 + Rust.",
+        "Low-level Windows packet interception powered by WinDivert.",
+        "OS-bound local license credential protection using Windows DPAPI.",
+        "Automated VietQR/SePay key fulfillment wired into Discord `bot_shop.py`.",
       ],
     },
     metrics: [
@@ -490,7 +498,8 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: { vi: "Custom Minecraft Launcher & 3D Wardrobe", en: "Custom Minecraft Launcher & 3D Wardrobe" },
     version: "Multi-Ver",
     category: "flagship",
-    status: { vi: "FLAGSHIP • 60+ 3D MODELS", en: "FLAGSHIP • 60+ 3D MODELS" },
+    statusBadge: "Shipped",
+    status: { vi: "FLAGSHIP • 60 3D MODELS", en: "FLAGSHIP • 60 3D MODELS" },
     year: "2026",
     stackTag: "Fabric / Vanilla 1.8.9–1.21.11+ • Next.js • Three.js • Modrinth",
     stack: ["Fabric / Vanilla 1.8.9–1.21.11+", "Next.js", "Three.js", "Modrinth"],
@@ -498,24 +507,28 @@ export const PROJECTS: ProjectItem[] = [
       vi: "Launcher và PvP client tông tối hỗ trợ đa phiên bản, tích hợp kho mod Modrinth và hệ thống tủ đồ 3D gồm 60 model vũ khí/trang phục tùy biến cùng trang showcase tương tác 3D.",
       en: "Dark-themed multi-version Minecraft launcher and PvP client featuring integrated Modrinth discovery, a 60-model custom 3D weapon and cosmetic wardrobe, and an interactive Three.js showcase.",
     },
-    architectureOverview: {
-      vi: "Kết hợp launcher tối ưu cho cả nhánh PvP 1.8.9 lẫn Fabric/Vanilla 1.21.11+ với trang showcase Next.js + Three.js cho phép xem trước trực quan 60 model vũ khí và trang phục 3D tùy biến.",
-      en: "Pairs a multi-version launcher supporting 1.8.9 PvP through Fabric/Vanilla 1.21.11+ with a Next.js + Three.js wardrobe viewer showcasing 60 bespoke 3D weapon and cosmetic models.",
+    challenge: {
+      vi: "Người chơi PvP cần chuyển đổi liền mạch giữa nhánh cổ điển 1.8.9 và Fabric 1.21.11+, cài mod nhanh không lỗi phụ thuộc và xem trước trang phục/vũ khí 3D trực quan trước khi dùng.",
+      en: "PvP players juggle legacy 1.8.9 profiles alongside modern Fabric 1.21.11+ builds, needing streamlined mod syncing and an interactive way to inspect custom 3D cosmetics.",
+    },
+    architecture: {
+      vi: "Custom Obsidian Launcher kết nối runtime Fabric/Vanilla (1.8.9–1.21.11+), tích hợp Modrinth Sync Engine và registry 60 model 3D dựng trực quan qua Next.js + Three.js.",
+      en: "A custom obsidian launcher dispatches Fabric/Vanilla profiles (1.8.9–1.21.11+), backed by a Modrinth sync engine and a 60-model 3D wardrobe registry rendered on Next.js + Three.js.",
     },
     highlights: {
       vi: [
         "Hỗ trợ đa phiên bản từ Minecraft 1.8.9 PvP đến Fabric/Vanilla 1.21.11+.",
-        "Tích hợp tìm kiếm và quản lý mod từ kho Modrinth.",
-        "Tủ đồ 3D gồm 60 model vũ khí/trang phục tùy biến cùng showcase tương tác Three.js.",
+        "Tích hợp tìm kiếm và đồng bộ mod từ hệ sinh thái Modrinth.",
+        "Xây dựng tủ đồ 3D gồm 60 model vũ khí/trang phục tùy biến cùng trang showcase Three.js.",
       ],
       en: [
-        "Multi-version support spanning 1.8.9 PvP up to Fabric/Vanilla 1.21.11+.",
-        "Integrated Modrinth mod discovery and management.",
-        "60 custom 3D weapon & outfit models presented in an interactive Three.js showcase.",
+        "Multi-version support spanning 1.8.9 PvP through Fabric/Vanilla 1.21.11+.",
+        "Integrated Modrinth mod discovery and profile sync.",
+        "60 custom 3D weapon & outfit models rendered interactively with Three.js.",
       ],
     },
     metrics: [
-      { label: { vi: "Tủ đồ 3D", en: "3D Catalog" }, value: "60+ models" },
+      { label: { vi: "Tủ đồ 3D", en: "3D Catalog" }, value: "60 models" },
       { label: { vi: "Dải phiên bản", en: "Versions" }, value: "1.8.9–1.21.11+" },
       { label: { vi: "Kho Mod", en: "Mod Feed" }, value: "Modrinth" },
     ],
@@ -535,28 +548,33 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: { vi: "Windows FPS & System Utility", en: "Windows FPS & System Utility" },
     version: "v4.2",
     category: "ecosystem",
+    statusBadge: "Shipped",
     status: { vi: "DESKTOP UTILITY", en: "DESKTOP UTILITY" },
     year: "2026",
     stackTag: "Electron • React • Vite • Tailwind CSS",
     stack: ["Electron", "React", "Vite", "Tailwind CSS"],
     summary: {
       vi: "Ứng dụng desktop tối ưu hóa hiệu năng PC Windows và tăng độ ổn định FPS cho hệ sinh thái Minecraft.",
-      en: "Windows desktop utility designed to optimize PC performance and improve FPS stability across Minecraft setups.",
+      en: "Windows desktop utility built to optimize PC performance and improve FPS stability across Minecraft setups.",
     },
-    architectureOverview: {
-      vi: "Đóng gói trên Electron + Vite + React với giao diện Tailwind CSS gọn nhẹ, tập trung vào các cấu hình tinh chỉnh hiệu năng Windows và độ ổn định FPS cho Minecraft.",
-      en: "Packaged with Electron, Vite, React, and Tailwind CSS, bringing Windows performance tuning presets and Minecraft FPS stability workflows into a single desktop interface.",
+    challenge: {
+      vi: "Nhiều thiết lập Windows mặc định gây giật khung hình trong phiên PvP kéo dài, còn công cụ dòng lệnh rời rạc lại khó sử dụng với người chơi phổ thông.",
+      en: "Default Windows presets contribute to uneven frame pacing during long PvP sessions, while scattered CLI tweaks are difficult for everyday players to manage.",
+    },
+    architecture: {
+      vi: "Đóng gói trên Electron + Vite + React với giao diện Tailwind CSS tông tối, gom các cấu hình tối ưu hiệu năng Windows và độ ổn định FPS Minecraft vào một quy trình tập trung.",
+      en: "Packaged with Electron, Vite, React, and Tailwind CSS, unifying Windows performance tuning presets and Minecraft FPS stability workflows into one dark desktop shell.",
     },
     highlights: {
       vi: [
-        "Giao diện tối dựng bằng React + Vite + Tailwind CSS.",
+        "Giao diện desktop tối hiện đại dựng bằng React + Vite + Tailwind CSS.",
         "Tập trung tối ưu hóa hiệu năng PC Windows cho hệ sinh thái Minecraft.",
-        "Cải thiện độ ổn định FPS trong các phiên chơi kéo dài.",
+        "Hướng đến độ ổn định FPS trong các phiên chơi kéo dài.",
       ],
       en: [
-        "Dark desktop UI built with React, Vite, and Tailwind CSS.",
-        "Tailored Windows PC performance tuning for Minecraft.",
-        "Focused on steady FPS consistency during extended sessions.",
+        "Modern dark desktop UI crafted with React, Vite, and Tailwind CSS.",
+        "Tailored Windows PC performance tuning workflows for Minecraft.",
+        "Designed to maintain steady FPS consistency across extended sessions.",
       ],
     },
     metrics: [
@@ -580,6 +598,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: { vi: "Async Vietnamese Auth & 2FA Plugin", en: "Async Vietnamese Auth & 2FA Plugin" },
     version: "v3.0.1",
     category: "security",
+    statusBadge: "Open-Source",
     status: { vi: "OPEN-SOURCE • AUTH", en: "OPEN-SOURCE • AUTH" },
     year: "2026",
     stackTag: "Java • Paper / Purpur • TOTP 2FA • Async BCrypt",
@@ -588,20 +607,24 @@ export const PROJECTS: ProjectItem[] = [
       vi: "Plugin xác thực tài khoản tiếng Việt cho Minecraft 1.20.1–1.21.4 với giao diện GUI, bảo mật 2 lớp TOTP 2FA và băm mật khẩu bất đồng bộ.",
       en: "Open-source Vietnamese authentication plugin for Minecraft 1.20.1–1.21.4 featuring Chest GUI login, AES-GCM encrypted TOTP 2FA, captcha/brute-force protection, and async BCrypt + DB I/O.",
     },
-    architectureOverview: {
-      vi: "Chuyển toàn bộ tác vụ BCrypt và truy vấn MySQL/SQLite sang luồng bất đồng bộ nhằm bảo toàn TPS máy chủ. Dữ liệu khóa TOTP 2FA được mã hóa AES-GCM kết hợp captcha và chống brute-force.",
-      en: "Runs BCrypt verification and MySQL/SQLite queries asynchronously to protect server TPS. Stores TOTP 2FA secrets encrypted with AES-GCM alongside captcha and brute-force guards.",
+    challenge: {
+      vi: "Các plugin đăng nhập đồng bộ dễ làm tụt TPS khi đông người vào cùng lúc, thiếu bảo vệ 2FA hiện đại và giao diện tiếng Việt trực quan cho máy chủ nội địa.",
+      en: "Synchronous auth plugins stall the main thread during join bursts and often lack encrypted TOTP 2FA or native Vietnamese GUI flows.",
+    },
+    architecture: {
+      vi: "Tách toàn bộ BCrypt hashing và truy vấn MySQL/SQLite sang thread pool bất đồng bộ. Khóa TOTP 2FA được mã hóa AES-GCM kết hợp captcha và chống brute-force phía server.",
+      en: "Offloads BCrypt hashing and MySQL/SQLite I/O onto asynchronous worker pools to preserve server TPS, while protecting TOTP 2FA secrets with AES-GCM encryption, captcha, and brute-force guards.",
     },
     highlights: {
       vi: [
-        "Giao diện đăng nhập GUI 100% tiếng Việt cho máy chủ 1.20.1–1.21.4.",
+        "Giao diện đăng nhập Chest GUI 100% tiếng Việt hỗ trợ 1.20.1–1.21.4.",
         "Bảo mật 2 lớp TOTP 2FA mã hóa AES-GCM kèm captcha & chống brute-force.",
-        "Băm mật khẩu BCrypt và truy vấn cơ sở dữ liệu hoàn toàn bất đồng bộ.",
+        "Băm mật khẩu BCrypt và truy vấn MySQL/SQLite hoàn toàn bất đồng bộ.",
       ],
       en: [
-        "100% Vietnamese Chest GUI login built for Minecraft 1.20.1–1.21.4.",
-        "AES-GCM encrypted TOTP 2FA paired with captcha and brute-force defense.",
-        "Fully async BCrypt hashing and MySQL/SQLite queries.",
+        "100% Vietnamese Chest GUI login workflow supporting Minecraft 1.20.1–1.21.4.",
+        "AES-GCM encrypted TOTP 2FA combined with captcha and brute-force defense.",
+        "Fully asynchronous BCrypt hashing and MySQL/SQLite database I/O.",
       ],
     },
     metrics: [
@@ -625,6 +648,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: { vi: "Server-Side Occlusion & Raytracing", en: "Server-Side Occlusion & Raytracing" },
     version: "vfesp-plugin",
     category: "security",
+    statusBadge: "Open-Source",
     status: { vi: "OPEN-SOURCE • SECURITY", en: "OPEN-SOURCE • SECURITY" },
     year: "2026",
     stackTag: "Java • Packet Occlusion • Voxel Raytracing",
@@ -633,20 +657,24 @@ export const PROJECTS: ProjectItem[] = [
       vi: "Plugin chống ESP và Freecam xác thực phía máy chủ sử dụng thuật toán dò tia voxel đa điểm (multi-point voxel raytracing).",
       en: "Zero-GC PacketEvents 2.x Anti-ESP and Anti-Freecam plugin using VarHandle block snapshots, peek-safe multi-point VoxelDDA raytracing, combat grace, and adaptive MSPT throttling.",
     },
-    architectureOverview: {
-      vi: "Xác thực tầm nhìn thực tế ở phía máy chủ trước khi hiển thị gói tin thực thể. Kết hợp VarHandle block snapshots, dò tia VoxelDDA đa điểm an toàn khi ló góc (peek-safe) và điều tiết theo MSPT.",
-      en: "Validates true server-side line-of-sight before sending entity packets. Combines VarHandle block snapshots, peek-safe multi-point VoxelDDA raytracing, combat grace, and adaptive MSPT throttling.",
+    challenge: {
+      vi: "Client mod có thể lợi dụng gói tin vị trí thực thể để vẽ hộp ESP xuyên tường hoặc dùng Freecam dò căn cứ mà server thông thường không kiểm tra tầm nhìn thực.",
+      en: "Modified clients exploit outbound entity packets to render wallhack ESP boxes or scout hidden bases with Freecam whenever the server omits line-of-sight occlusion.",
+    },
+    architecture: {
+      vi: "Can thiệp PacketEvents 2.x ở phía server dựa trên VarHandle block snapshots, thuật toán multi-point VoxelDDA raytracing an toàn khi ló góc (peek-safe), combat grace và điều tiết MSPT thích ứng.",
+      en: "Intercepts PacketEvents 2.x entity packets using VarHandle block snapshots, peek-safe multi-point VoxelDDA raytracing, combat grace windows, and adaptive MSPT throttling.",
     },
     highlights: {
       vi: [
         "Thuật toán dò tia voxel đa điểm (multi-point VoxelDDA) chặn ESP và Freecam.",
         "Đọc snapshot block qua VarHandle hướng Zero-GC trên PacketEvents 2.x.",
-        "Hỗ trợ combat grace và adaptive MSPT throttling cho Paper/Purpur 1.21.11.",
+        "Cơ chế combat grace và adaptive MSPT throttling cho Paper/Purpur 1.21.11.",
       ],
       en: [
-        "Multi-point VoxelDDA raytracing blocks entity ESP and freecam scouting.",
-        "VarHandle block snapshots engineered for low-GC PacketEvents 2.x operation.",
-        "Combat grace windows and adaptive MSPT throttling targeting Paper/Purpur 1.21.11.",
+        "Multi-point VoxelDDA raytracing mitigates both entity ESP and freecam scouting.",
+        "VarHandle block snapshots engineered for minimal GC on PacketEvents 2.x.",
+        "Combat grace windows paired with adaptive MSPT throttling for Paper/Purpur 1.21.11.",
       ],
     },
     metrics: [
@@ -670,6 +698,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: { vi: "Anti-XRay & Vanilla-Safe Optimization", en: "Anti-XRay & Vanilla-Safe Optimization" },
     version: "v2026.1.1",
     category: "security",
+    statusBadge: "Open-Source",
     status: { vi: "OPEN-SOURCE • ANTI-XRAY", en: "OPEN-SOURCE • ANTI-XRAY" },
     year: "2026",
     stackTag: "Java • Spigot / Paper • Anti-XRay • Anti-Lag",
@@ -678,20 +707,24 @@ export const PROJECTS: ProjectItem[] = [
       vi: "Bộ đôi plugin mã nguồn mở chống X-Ray bằng phân nhóm & ngụy trang cụm quặng cùng cơ chế giới hạn thực thể/redstone chống lag giữ nguyên lối chơi Vanilla.",
       en: "Open-source duo combining Anti-XRay & Storage-ESP ore cluster obfuscation (`antixag-plugin`) with Vanilla-preserving entity and redstone anti-lag limits (`BLagcore`).",
     },
-    architectureOverview: {
-      vi: "AntiXag phân nhóm và ngụy trang cụm quặng/rương kho ở tầng gói tin trước mod X-Ray và Storage-ESP. BLagcore đi kèm giới hạn thực thể và redstone hợp lý mà vẫn giữ nguyên cơ chế lối chơi Vanilla.",
-      en: "AntiXag groups and obfuscates ore clusters and storage containers against X-Ray and Storage-ESP clients. BLagcore pairs it with entity and redstone throttling that preserves Vanilla gameplay.",
+    challenge: {
+      vi: "Kinh tế SMP dễ bị phá vỡ bởi X-Ray/Storage-ESP, trong khi nhiều plugin chống lag quá mạnh lại làm hỏng cơ chế farm và redstone Vanilla.",
+      en: "SMP economies break under X-Ray and Storage-ESP abuse, while overly aggressive lag reducers routinely break legitimate Vanilla farms and redstone contraptions.",
+    },
+    architecture: {
+      vi: "AntiXag phân nhóm và ngụy trang cụm quặng/rương kho ở tầng gói tin trước mod X-Ray và Storage-ESP. BLagcore phối hợp giới hạn mật độ thực thể và xung redstone bảo toàn cơ chế Vanilla.",
+      en: "AntiXag groups and obfuscates ore clusters and storage containers at packet level against X-Ray and Storage-ESP, complemented by BLagcore's Vanilla-preserving entity and redstone caps.",
     },
     highlights: {
       vi: [
         "Phân nhóm & ngụy trang cụm quặng chống X-Ray và Storage-ESP.",
-        "BLagcore giới hạn thực thể và redstone chống lag nhưng giữ nguyên cơ chế Vanilla.",
+        "BLagcore giới hạn thực thể và redstone chống lag nhưng giữ nguyên lối chơi Vanilla.",
         "Mã nguồn mở công khai cho hệ sinh thái Spigot / Paper.",
       ],
       en: [
         "Cluster-based ore obfuscation defending against X-Ray and Storage-ESP.",
-        "BLagcore caps entity and redstone load without breaking Vanilla mechanics.",
-        "Open-source utility pairing for Spigot and Paper servers.",
+        "BLagcore throttles entity and redstone load without altering Vanilla mechanics.",
+        "Public open-source utilities for Spigot and Paper servers.",
       ],
     },
     metrics: [
@@ -715,6 +748,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: { vi: "PvP Infrastructure & Discord Ops", en: "PvP Infrastructure & Discord Ops" },
     version: "ETA 04/2027",
     category: "ecosystem",
+    statusBadge: "2027 Launch",
     status: { vi: "ROADMAP • 04/2027", en: "ROADMAP • 04/2027" },
     year: "2027",
     stackTag: "Python • discord.py • Server Infra",
@@ -723,19 +757,23 @@ export const PROJECTS: ProjectItem[] = [
       vi: "Hạ tầng máy chủ PvP FFA / SMP (dự kiến ra mắt 04/2027, kế thừa kinh nghiệm vận hành BIKIMC.TOP) cùng hệ thống bot Discord chống raid/nuke, ticket xác minh và quản trị tự động.",
       en: "Planned PvP FFA / SMP server infrastructure (target launch April 2027, building on BIKIMC.TOP ops) alongside custom Python Discord bots for anti-raid/nuke defense, verification tickets, and automated moderation.",
     },
-    architectureOverview: {
-      vi: "Kế thừa kinh nghiệm vận hành máy chủ từ BIKIMC.TOP, TrollMc.Net tích hợp lớp bot Discord `discord.py` phụ trách chống raid/nuke, ticket xác minh và quản trị cộng đồng tự động.",
-      en: "Grounded in operational experience from BIKIMC.TOP, TrollMc.Net pairs future PvP FFA / SMP infrastructure with `discord.py` automation for anti-raid/nuke defense and verification tickets.",
+    challenge: {
+      vi: "Vận hành cộng đồng PvP/SMP đòi hỏi giảm tối đa rủi ro raid/nuke Discord, tự động hóa xác minh ticket và tích hợp đồng bộ bộ công cụ bảo mật tự phát triển.",
+      en: "Running a competitive PvP/SMP community demands resilient Discord anti-raid/nuke protection, automated verification tickets, and cohesive integration of in-house security plugins.",
+    },
+    architecture: {
+      vi: "Kế thừa kinh nghiệm vận hành thực tế từ BIKIMC.TOP, TrollMc.Net kết nối lớp bảo mật máy chủ nội bộ với hệ thống bot `discord.py` phụ trách chống raid/nuke, ticket xác minh và điều phối cộng đồng.",
+      en: "Built on lessons from BIKIMC.TOP live ops, TrollMc.Net pairs future PvP FFA / SMP servers with a `discord.py` backbone covering anti-raid/nuke guards and verification tickets.",
     },
     highlights: {
       vi: [
-        "Dự kiến ra mắt PvP FFA / SMP vào 04/2027 dựa trên kinh nghiệm vận hành BIKIMC.TOP.",
-        "Bot Discord chống raid/nuke xây dựng bằng `discord.py`.",
+        "Dự kiến ra mắt PvP FFA / SMP vào 04/2027 kế thừa kinh nghiệm vận hành BIKIMC.TOP.",
+        "Hệ thống bot Discord chống raid/nuke xây dựng bằng `discord.py`.",
         "Quy trình ticket xác minh và quản trị cộng đồng tự động.",
       ],
       en: [
-        "Target April 2027 launch for PvP FFA / SMP informed by BIKIMC.TOP operations.",
-        "Anti-raid/nuke Discord defense bots built with `discord.py`.",
+        "Target April 2027 launch for PvP FFA / SMP grounded in BIKIMC.TOP operations.",
+        "Anti-raid/nuke Discord protection bots built with `discord.py`.",
         "Automated verification ticket and moderation workflows.",
       ],
     },
@@ -929,21 +967,3 @@ export const PLAYLIST: TrackItem[] = [
     bars: [0.55, 0.73, 0.42, 0.68, 0.82, 0.49, 0.63, 0.87, 0.51, 0.66, 0.4, 0.79, 0.7, 0.57, 0.46, 0.74],
   },
 ];
-
-export const TERMINAL_TABS = [
-  {
-    id: "identity",
-    label: "identity.json",
-    command: "cat ~/madoezvn/identity.json",
-  },
-  {
-    id: "vniac",
-    label: "vniac.log",
-    command: "cargo test --no-default-features",
-  },
-  {
-    id: "net",
-    label: "telemetry.sh",
-    command: "bakicode --status --region=vn-hcmc",
-  },
-] as const;

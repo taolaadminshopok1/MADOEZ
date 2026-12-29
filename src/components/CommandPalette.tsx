@@ -8,7 +8,9 @@ import {
   Globe,
   Languages,
   Layers,
+  RotateCcw,
   Search,
+  Sparkles,
 } from "lucide-react";
 import {
   NAV_ITEMS,
@@ -19,6 +21,7 @@ import {
 } from "@/data/profile";
 import { useLanguage } from "./LanguageContext";
 import { useToast } from "./ToastContext";
+import { SECTION_HUD_MAP, useVfx } from "./VfxContext";
 import { GitHubIcon } from "./SocialIcons";
 
 interface CommandPaletteProps {
@@ -33,7 +36,7 @@ interface PaletteItem {
   label: string;
   meta: string;
   keywords: string;
-  icon: "nav" | "project" | "copy" | "github" | "lang" | "domain";
+  icon: "nav" | "project" | "copy" | "github" | "lang" | "domain" | "replay" | "vfx";
   onSelect: () => void;
 }
 
@@ -44,6 +47,7 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const { lang, toggleLang } = useLanguage();
   const { notify } = useToast();
+  const { vfxEnabled, toggleVfx, replayBoot, triggerTransition } = useVfx();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -53,13 +57,12 @@ export function CommandPalette({
       id: `nav-${nav.id}`,
       group: "navigation",
       label: nav.label[lang],
-      meta: `#${nav.id}`,
+      meta: SECTION_HUD_MAP[nav.id] ?? `#${nav.id}`,
       keywords: `${nav.id} ${nav.label.vi} ${nav.label.en}`,
       icon: "nav",
       onSelect: () => {
         onClose();
-        const el = document.getElementById(nav.id);
-        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+        triggerTransition(nav.id, SECTION_HUD_MAP[nav.id]);
       },
     }));
 
@@ -77,6 +80,39 @@ export function CommandPalette({
     }));
 
     const actionEntries: PaletteItem[] = [
+      {
+        id: "act-replay",
+        group: "actions",
+        label: lang === "vi" ? "Phát lại Boot Intro" : "Replay Boot Intro",
+        meta: "V3.0",
+        keywords: "replay intro boot preloader animation",
+        icon: "replay",
+        onSelect: () => {
+          onClose();
+          replayBoot();
+        },
+      },
+      {
+        id: "act-vfx",
+        group: "actions",
+        label:
+          lang === "vi"
+            ? `Chuyển hiệu ứng VFX (${vfxEnabled ? "Đang BẬT" : "Đang TẮT"})`
+            : `Toggle VFX Motion (${vfxEnabled ? "ON" : "OFF"})`,
+        meta: vfxEnabled ? "ON → OFF" : "OFF → ON",
+        keywords: "vfx motion effects toggle on off performance",
+        icon: "vfx",
+        onSelect: () => {
+          const next = !vfxEnabled;
+          toggleVfx();
+          notify(
+            lang === "vi"
+              ? `Hiệu ứng VFX: ${next ? "BẬT" : "TẮT"}`
+              : `VFX Motion: ${next ? "ON" : "OFF"}`
+          );
+          onClose();
+        },
+      },
       {
         id: "act-discord",
         group: "actions",
@@ -130,7 +166,7 @@ export function CommandPalette({
     ];
 
     return [...navEntries, ...projectEntries, ...actionEntries];
-  }, [lang, notify, onClose, onSelectProject, toggleLang]);
+  }, [lang, notify, onClose, onSelectProject, replayBoot, toggleLang, toggleVfx, triggerTransition, vfxEnabled]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -193,6 +229,10 @@ export function CommandPalette({
         return <Globe className={cls} />;
       case "lang":
         return <Languages className={cls} />;
+      case "replay":
+        return <RotateCcw className={cls} />;
+      case "vfx":
+        return <Sparkles className="h-4 w-4 shrink-0 text-[#DC2626]" />;
     }
   };
 
@@ -244,7 +284,7 @@ export function CommandPalette({
             </div>
 
             {/* Results */}
-            <div className="max-h-[55vh] overflow-y-auto p-2">
+            <div data-lenis-prevent className="max-h-[55vh] overflow-y-auto overscroll-contain p-2">
               {filtered.length === 0 ? (
                 <p className="py-10 text-center font-mono text-[12px] text-[#52525b]">
                   {UI_COPY.commandPalette.empty[lang]}

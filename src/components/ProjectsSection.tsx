@@ -15,6 +15,7 @@ import { useLanguage } from "./LanguageContext";
 import { SpotlightCard } from "./SpotlightCard";
 import { ProjectSchematic } from "./ProjectSchematic";
 import { InlineCodeText } from "./InlineCodeText";
+import { ScrambleText } from "./ScrambleText";
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -63,7 +64,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         >
           <motion.div variants={maskedHeaderReveal}>
             <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">
-              {UI_COPY.projects.eyebrow[lang]}
+              <ScrambleText text={UI_COPY.projects.eyebrow[lang]} mode="hover" />
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
               {UI_COPY.projects.title[lang]}
@@ -131,6 +132,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               >
                 <SpotlightCard
                   variant={project.category === "flagship" ? "crimson" : "default"}
+                  beam={project.category === "flagship"}
                   role="button"
                   tabIndex={0}
                   onClick={() => onSelectProject(project)}

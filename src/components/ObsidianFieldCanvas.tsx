@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { useVfx } from "./VfxContext";
 
 interface GridNode {
   x: number;
@@ -9,13 +10,23 @@ interface GridNode {
   row: number;
 }
 
+interface TapRipple {
+  x: number;
+  y: number;
+  radius: number;
+  alpha: number;
+  maxRadius: number;
+}
+
 /**
- * Lightweight devicePixelRatio-aware interactive telemetry dot-matrix canvas.
- * - Desktop fine pointer: proximity brightness elevation + silver/crimson links + subtle reticle.
- * - Touch / mobile: calm low-CPU ambient pulse wave.
- * - Respects prefers-reduced-motion and pauses when the document tab is hidden.
+ * Interactive devicePixelRatio-aware dot-matrix canvas backdrop:
+ * - Desktop fine pointer: proximity brightness elevation + silver/crimson telemetry links + reticle.
+ * - Mobile & Desktop taps/clicks: expanding crimson/silver shockwave ripples (passive listener).
+ * - Mobile ambient: calm low-CPU pulse wave.
+ * - Respects user VFX: OFF toggle cleanly by rendering a crisp static grid.
  */
 export function ObsidianFieldCanvas() {
+  const { vfxEnabled } = useVfx();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -24,7 +35,6 @@ export function ObsidianFieldCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
     let width = 0;
@@ -32,8 +42,9 @@ export function ObsidianFieldCanvas() {
     let dpr = 1;
     let spacing = 38;
     let nodes: GridNode[] = [];
+    const ripples: TapRipple[] = [];
     let rafId = 0;
-    let running = true;
+    let running = vfxEnabled;
     const pointer = { x: -9999, y: -9999, active: false };
 
     const rebuildGrid = () => {
@@ -71,7 +82,7 @@ export function ObsidianFieldCanvas() {
       for (const n of nodes) {
         const isMajor = n.col % 4 === 0 && n.row % 4 === 0;
         if (isMajor) {
-          ctx.strokeStyle = "rgba(191, 195, 202, 0.12)";
+          ctx.strokeStyle = "rgba(191, 195, 202, 0.11)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(n.x - 3.5, n.y);
@@ -80,7 +91,7 @@ export function ObsidianFieldCanvas() {
           ctx.lineTo(n.x, n.y + 3.5);
           ctx.stroke();
         } else {
-          ctx.fillStyle = "rgba(255, 255, 255, 0.065)";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
           ctx.fillRect(n.x - 0.75, n.y - 0.75, 1.5, 1.5);
         }
       }
@@ -90,25 +101,48 @@ export function ObsidianFieldCanvas() {
       if (!running) return;
       ctx.clearRect(0, 0, width, height);
 
-      const t = time * 0.0011;
-      const linkRadius = 132;
+      const t = time * 0.0012;
+      const linkRadius = 136;
       const linkRadiusSq = linkRadius * linkRadius;
       const nearNodes: Array<{ x: number; y: number; factor: number }> = [];
 
+      // Advance tap ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.radius += 4.2;
+        rp.alpha = Math.max(0, 1 - rp.radius / rp.maxRadius);
+        if (rp.alpha <= 0.01) {
+          ripples.splice(i, 1);
+        }
+      }
+
       for (const n of nodes) {
         const isMajor = n.col % 4 === 0 && n.row % 4 === 0;
-
-        // Calm ambient pulse wave for mobile/idle state
-        let alpha = isMajor ? 0.11 : 0.055;
-        let radius = isMajor ? 1.5 : 0.9;
+        let alpha = isMajor ? 0.115 : 0.055;
+        let radius = isMajor ? 1.55 : 0.92;
         let crimsonMix = 0;
 
+        // Ambient diagonal pulse wave (always gentle on mobile, idle on desktop)
         if (isCoarsePointer || !pointer.active) {
-          const wave = Math.sin(t * 1.4 - (n.col * 0.24 + n.row * 0.2));
-          if (wave > 0.72) {
-            const w = (wave - 0.72) / 0.28;
-            alpha += w * 0.09;
-            crimsonMix = isMajor ? w * 0.65 : 0;
+          const wave = Math.sin(t * 1.55 - (n.col * 0.24 + n.row * 0.2));
+          if (wave > 0.68) {
+            const w = (wave - 0.68) / 0.32;
+            alpha += w * 0.12;
+            crimsonMix = isMajor ? w * 0.78 : w * 0.22;
+          }
+        }
+
+        // Expanding tap ripple illumination (both mobile & desktop)
+        for (const rp of ripples) {
+          const dx = n.x - rp.x;
+          const dy = n.y - rp.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          const ringDiff = Math.abs(d - rp.radius);
+          if (ringDiff < 34) {
+            const boost = (1 - ringDiff / 34) * rp.alpha;
+            alpha = Math.min(0.88, alpha + boost * 0.62);
+            radius += boost * 1.25;
+            crimsonMix = Math.max(crimsonMix, boost * 0.92);
           }
         }
 
@@ -118,9 +152,9 @@ export function ObsidianFieldCanvas() {
           const distSq = dx * dx + dy * dy;
           if (distSq < linkRadiusSq) {
             const factor = 1 - Math.sqrt(distSq) / linkRadius;
-            alpha = Math.min(0.82, alpha + factor * 0.56);
-            radius += factor * 1.15;
-            crimsonMix = Math.max(crimsonMix, factor > 0.52 ? (factor - 0.52) / 0.48 : 0);
+            alpha = Math.min(0.85, alpha + factor * 0.58);
+            radius += factor * 1.2;
+            crimsonMix = Math.max(crimsonMix, factor > 0.5 ? (factor - 0.5) / 0.5 : 0);
             nearNodes.push({ x: n.x, y: n.y, factor });
           }
         }
@@ -128,10 +162,10 @@ export function ObsidianFieldCanvas() {
         if (isMajor) {
           ctx.strokeStyle =
             crimsonMix > 0.18
-              ? `rgba(220, 38, 38, ${Math.min(0.75, alpha + 0.1)})`
+              ? `rgba(220, 38, 38, ${Math.min(0.8, alpha + 0.1)})`
               : `rgba(191, 195, 202, ${alpha})`;
           ctx.lineWidth = 1;
-          const arm = crimsonMix > 0.18 ? 4.5 : 3.2;
+          const arm = crimsonMix > 0.18 ? 4.8 : 3.2;
           ctx.beginPath();
           ctx.moveTo(n.x - arm, n.y);
           ctx.lineTo(n.x + arm, n.y);
@@ -149,7 +183,22 @@ export function ObsidianFieldCanvas() {
         }
       }
 
-      // Draw subtle telemetry connections around desktop cursor
+      // Draw crisp expanding ripple rings
+      for (const rp of ripples) {
+        ctx.strokeStyle = `rgba(220, 38, 38, ${rp.alpha * 0.34})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(191, 195, 202, ${rp.alpha * 0.16})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, Math.max(0, rp.radius - 10), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Desktop proximity links + reticle
       if (nearNodes.length > 0 && pointer.active) {
         const cap = Math.min(nearNodes.length, 16);
         for (let i = 0; i < cap; i++) {
@@ -165,8 +214,7 @@ export function ObsidianFieldCanvas() {
           ctx.stroke();
         }
 
-        // Faint precision reticle ring
-        ctx.strokeStyle = "rgba(220, 38, 38, 0.26)";
+        ctx.strokeStyle = "rgba(220, 38, 38, 0.28)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, 12, 0, Math.PI * 2);
@@ -183,6 +231,18 @@ export function ObsidianFieldCanvas() {
       pointer.active = true;
     };
 
+    const onPointerDown = (e: PointerEvent) => {
+      if (!vfxEnabled) return;
+      if (ripples.length > 4) ripples.shift();
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        radius: 6,
+        alpha: 0.9,
+        maxRadius: isCoarsePointer ? 185 : 220,
+      });
+    };
+
     const onPointerLeave = () => {
       pointer.active = false;
     };
@@ -191,7 +251,7 @@ export function ObsidianFieldCanvas() {
       if (document.hidden) {
         running = false;
         window.cancelAnimationFrame(rafId);
-      } else if (!prefersReduced) {
+      } else if (vfxEnabled) {
         running = true;
         rafId = window.requestAnimationFrame(renderFrame);
       }
@@ -199,7 +259,7 @@ export function ObsidianFieldCanvas() {
 
     rebuildGrid();
 
-    if (prefersReduced) {
+    if (!vfxEnabled) {
       drawStatic();
     } else {
       rafId = window.requestAnimationFrame(renderFrame);
@@ -207,6 +267,7 @@ export function ObsidianFieldCanvas() {
 
     window.addEventListener("resize", rebuildGrid);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.addEventListener("mouseleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibilityChange);
 
@@ -215,16 +276,17 @@ export function ObsidianFieldCanvas() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", rebuildGrid);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("mouseleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, []);
+  }, [vfxEnabled]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-90"
+      className="pointer-events-none fixed inset-0 z-0 opacity-95"
     />
   );
 }

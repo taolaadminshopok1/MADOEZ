@@ -142,7 +142,8 @@ export function ProjectModal({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, ease: EASE_OBSIDIAN }}
-              className="flex-1 space-y-6 overflow-y-auto px-5 py-6 sm:px-7"
+              data-lenis-prevent
+              className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7"
             >
               {/* Embedded Interactive Architecture Diagram for Flagship Systems */}
               <div>

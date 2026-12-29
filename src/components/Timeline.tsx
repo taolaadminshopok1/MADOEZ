@@ -7,6 +7,7 @@ import { EASE_OBSIDIAN, maskedHeaderReveal } from "@/lib/motion";
 import { useLanguage } from "./LanguageContext";
 import { SpotlightCard } from "./SpotlightCard";
 import { InlineCodeText } from "./InlineCodeText";
+import { ScrambleText } from "./ScrambleText";
 
 export function Timeline() {
   const { lang } = useLanguage();
@@ -32,7 +33,7 @@ export function Timeline() {
       >
         <motion.div variants={maskedHeaderReveal}>
           <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">
-            {UI_COPY.timeline.eyebrow[lang]}
+            <ScrambleText text={UI_COPY.timeline.eyebrow[lang]} mode="hover" />
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
             {UI_COPY.timeline.title[lang]}

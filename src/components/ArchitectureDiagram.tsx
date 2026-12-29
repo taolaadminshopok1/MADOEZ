@@ -509,7 +509,7 @@ export function ArchitectureShowcase() {
       viewport={{ once: true, amount: "some" }}
       className="mt-5"
     >
-      <SpotlightCard variant="crimson" tilt={false} className="rounded-2xl p-6 sm:p-7">
+      <SpotlightCard variant="crimson" tilt={false} beam className="rounded-2xl p-6 sm:p-7">
         <div className="relative z-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.18em] text-[#DC2626]">

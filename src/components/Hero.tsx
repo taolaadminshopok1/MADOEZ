@@ -11,6 +11,8 @@ import { GitHubIcon } from "./SocialIcons";
 import { InlineCodeText } from "./InlineCodeText";
 import { MagneticButton } from "./MagneticButton";
 import { InteractiveTerminal } from "./InteractiveTerminal";
+import { ScrambleText } from "./ScrambleText";
+import { SECTION_HUD_MAP, useVfx } from "./VfxContext";
 
 interface HeroProps {
   onOpenProjectById: (id: string) => void;
@@ -21,6 +23,7 @@ const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export function Hero({ onOpenProjectById }: HeroProps) {
   const { lang } = useLanguage();
   const { notify } = useToast();
+  const { triggerTransition } = useVfx();
   const [copiedDiscord, setCopiedDiscord] = useState(false);
 
   const handleCopyDiscord = async () => {
@@ -62,14 +65,14 @@ export function Hero({ onOpenProjectById }: HeroProps) {
             {PROFILE.fullName}
           </motion.h1>
 
-          {/* Mono Subtitle */}
+          {/* Mono Subtitle with kinetic scramble decode */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.72, delay: 0.28, ease: EASE_EXPO }}
             className="mt-3 font-mono text-[13px] tracking-[-0.01em] text-[#DC2626] sm:text-[14px]"
           >
-            {PROFILE.aka}
+            <ScrambleText text={PROFILE.aka} mode="both" delay={420} />
           </motion.p>
 
           {/* Bio */}
@@ -93,6 +96,10 @@ export function Hero({ onOpenProjectById }: HeroProps) {
               <a
                 id="hero-explore-projects"
                 href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  triggerTransition("projects", SECTION_HUD_MAP.projects);
+                }}
                 className="btn-roll"
               >
                 <span className="btn-roll__label">

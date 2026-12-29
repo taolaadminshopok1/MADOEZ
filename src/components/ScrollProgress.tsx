@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
+import { SECTION_HUD_MAP, useVfx } from "./VfxContext";
+
 const TELEMETRY_SECTIONS = [
   { id: "overview", code: "01", label: "HERO" },
   { id: "architecture", code: "02", label: "LAB" },
@@ -12,6 +14,7 @@ const TELEMETRY_SECTIONS = [
 ] as const;
 
 export function ScrollProgress() {
+  const { triggerTransition } = useVfx();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -47,7 +50,7 @@ export function ScrollProgress() {
     TELEMETRY_SECTIONS.find((s) => s.id === activeId) ?? TELEMETRY_SECTIONS[0];
 
   const jumpTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    triggerTransition(id, SECTION_HUD_MAP[id]);
   };
 
   return (

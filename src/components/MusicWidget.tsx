@@ -78,13 +78,13 @@ export function MusicWidget() {
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9.5px] tracking-[0.1em] ${
               isPlaying
-                ? "border-[#e11d48]/45 bg-[#e11d48]/10 text-[#f43f5e]"
+                ? "border-[#dc2626]/45 bg-[#dc2626]/10 text-[#ef4444]"
                 : "border-white/[0.08] bg-white/[0.02] text-[#8e8e93]"
             }`}
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                isPlaying ? "animate-pulse bg-[#e11d48]" : "bg-[#52525b]"
+                isPlaying ? "animate-pulse bg-[#dc2626]" : "bg-[#52525b]"
               }`}
             />
             {isPlaying ? UI_COPY.music.playing[lang] : UI_COPY.music.paused[lang]}
@@ -99,8 +99,8 @@ export function MusicWidget() {
               className={`h-11 w-11 text-white/20 ${isPlaying ? "vinyl-spinning" : ""}`}
               strokeWidth={1.2}
             />
-            <span className="absolute h-4 w-4 rounded-full border border-[#e11d48]/70 bg-[#1a0a0f]" />
-            <span className="absolute h-1.5 w-1.5 rounded-full bg-[#e11d48]" />
+            <span className="absolute h-4 w-4 rounded-full border border-[#dc2626]/70 bg-[#1a0a0f]" />
+            <span className="absolute h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
           </div>
 
           <div className="min-w-0 flex-1">
@@ -119,7 +119,7 @@ export function MusicWidget() {
               <span
                 key={cls}
                 className={`w-[3px] rounded-full ${
-                  isPlaying ? `${cls} bg-[#e11d48]` : "bg-white/20"
+                  isPlaying ? `${cls} bg-[#dc2626]` : "bg-white/20"
                 }`}
                 style={{
                   height: isPlaying ? "100%" : `${35 + i * 14}%`,
@@ -138,7 +138,7 @@ export function MusicWidget() {
               <span
                 key={`${track.id}-bar-${i}`}
                 className={`flex-1 rounded-sm transition-all duration-300 ${
-                  passed ? "bg-[#e11d48]/85" : "bg-white/[0.09]"
+                  passed ? "bg-[#dc2626]/85" : "bg-white/[0.09]"
                 } ${isPlaying ? `eq-bar-${(i % 4) + 1}` : ""}`}
                 style={{ height: `${Math.max(18, Math.round(val * 100))}%` }}
               />
@@ -194,7 +194,7 @@ export function MusicWidget() {
                 onClick={() => selectTrack(i)}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left transition-colors ${
                   active
-                    ? "border border-[#e11d48]/30 bg-[#e11d48]/[0.08] text-[#f5f5f7]"
+                    ? "border border-[#dc2626]/30 bg-[#dc2626]/[0.08] text-[#f5f5f7]"
                     : "border border-transparent text-[#8e8e93] hover:bg-white/[0.04] hover:text-[#d4d4d8]"
                 }`}
               >
@@ -224,7 +224,7 @@ export function MusicWidget() {
             href={track.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-white/[0.1] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-[#d4d4d8] transition-colors hover:border-[#e11d48]/50 hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-white/[0.1] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-[#d4d4d8] transition-colors hover:border-[#dc2626]/50 hover:text-white"
           >
             {UI_COPY.music.openYoutube[lang]}
             <ExternalLink className="h-2.5 w-2.5 shrink-0" />

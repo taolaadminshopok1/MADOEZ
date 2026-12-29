@@ -69,7 +69,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] bg-[#09090d] px-5 py-5 sm:px-7">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-[#e11d48]/40 bg-[#e11d48]/12 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[#f43f5e]">
+                  <span className="rounded-full border border-[#dc2626]/40 bg-[#dc2626]/12 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[#ef4444]">
                     {project.status[lang]}
                   </span>
                   <span className="font-mono text-[11px] text-[#52525b]">
@@ -131,7 +131,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {/* Architecture Overview */}
               <div className="rounded-2xl border border-white/[0.08] bg-[#0b0b0e] p-5">
-                <div className="mb-2.5 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#e11d48]">
+                <div className="mb-2.5 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#dc2626]">
                   <Cpu className="h-3.5 w-3.5" />
                   {UI_COPY.projects.caseStudyLabels.architecture[lang].toUpperCase()}
                 </div>
@@ -143,7 +143,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {/* Engineering Highlights */}
               <div>
                 <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#8e8e93]">
-                  <Layers className="h-3.5 w-3.5 text-[#e11d48]" />
+                  <Layers className="h-3.5 w-3.5 text-[#dc2626]" />
                   {UI_COPY.projects.caseStudyLabels.highlights[lang].toUpperCase()}
                 </div>
                 <ul className="space-y-2.5">
@@ -152,7 +152,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       key={idx}
                       className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-[#0b0b0e]/70 px-4 py-3 text-[13.5px] leading-[1.6] text-[#d4d4d8]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#e11d48]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#dc2626]" />
                       <span>
                         <InlineCodeText text={point} />
                       </span>
@@ -190,7 +190,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     rel="noopener noreferrer"
                     className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[13px] font-medium transition-colors ${
                       link.primary
-                        ? "bg-[#e11d48] text-white hover:bg-[#f43f5e]"
+                        ? "bg-[#dc2626] text-white hover:bg-[#ef4444]"
                         : "border border-white/[0.12] bg-[#0b0b0e] text-[#f5f5f7] hover:border-white/30"
                     }`}
                   >

@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Command, Menu, Search, X } from "lucide-react";
-import { NAV_ITEMS, PROFILE } from "@/data/profile";
-import { BrandMark } from "./BrandMark";
+import { NAV_ITEMS } from "@/data/profile";
+import { BakicodeLogo } from "./BakicodeLogo";
 import { useLanguage } from "./LanguageContext";
 
 interface NavbarProps {
@@ -60,17 +60,13 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             e.preventDefault();
             handleNavClick("overview");
           }}
-          className="group flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e11d48] rounded-lg"
+          className="group flex shrink-0 items-center rounded-lg focus:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
         >
-          <BrandMark className="h-8 w-8 transition-transform duration-300 group-hover:scale-105" />
-          <div className="flex flex-col leading-none">
-            <span className="text-[13px] font-bold tracking-[0.12em] text-[#f5f5f7]">
-              BAKICODE
-            </span>
-            <span className="mt-0.5 font-mono text-[9.5px] tracking-[0.16em] text-[#8e8e93]">
-              {PROFILE.lab}
-            </span>
-          </div>
+          <BakicodeLogo
+            variant="lockup"
+            size={36}
+            className="transition-transform duration-300 group-hover:scale-[1.02]"
+          />
         </a>
 
         {/* Center: Desktop Links */}
@@ -137,7 +133,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     <motion.span
                       layoutId="lang-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-[6px] bg-[#e11d48]/90"
+                      className="absolute inset-0 -z-10 rounded-[6px] bg-[#dc2626]/90"
                     />
                   )}
                   {code}
@@ -183,7 +179,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       }`}
                     >
                       <span>{item.label[lang]}</span>
-                      {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#e11d48]" />}
+                      {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />}
                     </button>
                   </li>
                 );

@@ -31,7 +31,7 @@ import { SpotlightCard } from "./SpotlightCard";
 import { MusicWidget } from "./MusicWidget";
 
 function renderTechIcon(name: string) {
-  const cls = "h-3.5 w-3.5 text-[#e11d48]";
+  const cls = "h-3.5 w-3.5 text-[#dc2626]";
   switch (name) {
     case "cpu":
       return <Cpu className={cls} />;
@@ -103,7 +103,7 @@ export function BentoGrid() {
             className="flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7"
           >
             <div className="relative z-10">
-              <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#e11d48]">
+              <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#dc2626]">
                 {UI_COPY.metrics.eyebrow[lang]}
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-[-0.025em] text-[#f5f5f7] sm:text-[28px]">
@@ -181,7 +181,7 @@ export function BentoGrid() {
                     onClick={() => setStackTab(category.id)}
                     className={`relative rounded-lg border px-3 py-1.5 font-mono text-[11px] transition-colors ${
                       selected
-                        ? "border-[#e11d48]/50 bg-[#e11d48]/12 text-[#f5f5f7]"
+                        ? "border-[#dc2626]/50 bg-[#dc2626]/12 text-[#f5f5f7]"
                         : "border-white/[0.08] bg-white/[0.02] text-[#8e8e93] hover:border-white/20 hover:text-[#f5f5f7]"
                     }`}
                   >
@@ -304,7 +304,7 @@ export function BentoGrid() {
                       <span className="text-[13.5px] font-semibold text-[#f5f5f7]">
                         {item.name}
                       </span>
-                      <span className="shrink-0 font-mono text-[9.5px] tracking-[0.12em] text-[#e11d48]">
+                      <span className="shrink-0 font-mono text-[9.5px] tracking-[0.12em] text-[#dc2626]">
                         {item.slot}
                       </span>
                     </div>

@@ -14,6 +14,7 @@ import { useLanguage } from "./LanguageContext";
 import { useToast } from "./ToastContext";
 import { SpotlightCard } from "./SpotlightCard";
 import { GitHubIcon } from "./SocialIcons";
+import { InlineCodeText } from "./InlineCodeText";
 
 export function Hero() {
   const { lang } = useLanguage();
@@ -36,21 +37,21 @@ export function Hero() {
     if (activeTab === "identity") {
       return JSON.stringify(
         {
-          name: PROFILE.fullName,
-          alias: ["Bakicode", "MADOEZVN"],
+          handle: "bakicode",
+          lab: "MADOEZVN",
           location: "Ho Chi Minh City, VN",
-          age: PROFILE.age,
-          focus: ["Anti-Cheat", "WinDivert", "Full-Stack"],
-          test_status: "123/123 PASSING",
+          core_focus: ["Combat Anti-Cheat", "WinDivert", "Full-Stack"],
+          active_build: "VNIAC v2.2.0 • HyperXDLD v7.0 Pro",
+          verification: "96/96 Core Unit Tests Passed",
         },
         null,
         2
       );
     }
     if (activeTab === "vniac") {
-      return `running 123 tests\ntest checks::aim_variance ... ok\ntest checks::crystal_aura_a ... ok\ntest checks::mace_swap_a ... ok\ntest checks::reach_hitbox_ray ... ok\ntest result: ok. 123 passed; 0 failed`;
+      return `running 96 core unit tests (v1.0.1)\ntest checks::sync_integrity_a ... ok\ntest checks::velocity_reach_hitbox ... ok\ntest checks::aim_a_d ... ok\ntest checks::crystal_aura_mace_swap ... ok\ntest checks::autoclicker_trigger_bot ... ok\ntest result: ok. 96 passed; 0 failed (expanding in v2.2.0)`;
     }
-    return `region: vn-hcmc\nflagship: VNIAC v2.2.0 | HyperXDLD v7.0 Pro | BakiFs Client\nstatus: AVAILABLE_FOR_COLLABORATION`;
+    return `region: vn-hcmc\nactive_build: VNIAC v2.2.0 | HyperXDLD v7.0 Pro\n3d_catalog: BakiFs Client (60 models)\nverification: 96/96 Core Unit Tests Passed`;
   };
 
   const handleCopyTerminal = async () => {
@@ -79,27 +80,27 @@ export function Hero() {
           className="flex flex-col items-start lg:col-span-7"
         >
           {/* Availability Pill */}
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-2xl border border-white/[0.1] bg-[#0b0b0e]/90 px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.12em] text-[#d4d4d8] sm:rounded-full">
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-2xl border border-white/[0.1] bg-[#0b0b0e]/90 px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.12em] text-[#bfc3ca] sm:rounded-full">
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#dc2626] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
             <span>{PROFILE.statusBadge[lang]}</span>
           </div>
 
           {/* Primary H1 */}
-          <h1 className="text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-[#f5f5f7] sm:text-5xl lg:text-[58px]">
+          <h1 className="text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-[#ffffff] sm:text-5xl lg:text-[58px]">
             {PROFILE.fullName}
           </h1>
 
           {/* Mono Subtitle */}
-          <p className="mt-3 font-mono text-[13px] tracking-[-0.01em] text-[#e11d48] sm:text-[14.5px]">
+          <p className="mt-3 font-mono text-[13px] tracking-[-0.01em] text-[#dc2626] sm:text-[14.5px]">
             {PROFILE.aka}
           </p>
 
           {/* Bio */}
           <p className="mt-5 max-w-xl text-[15px] leading-[1.7] text-[#8e8e93] sm:text-[16px]">
-            {PROFILE.bio[lang]}
+            <InlineCodeText text={PROFILE.bio[lang]} />
           </p>
 
           {/* CTA Trio */}
@@ -107,7 +108,7 @@ export function Hero() {
             <a
               id="hero-explore-projects"
               href="#projects"
-              className="group inline-flex h-11 items-center gap-2 rounded-xl bg-[#e11d48] px-5 text-[13.5px] font-semibold text-white shadow-[0_0_28px_rgba(225,29,72,0.28)] transition-all duration-200 hover:bg-[#f43f5e] hover:shadow-[0_0_34px_rgba(225,29,72,0.42)]"
+              className="group inline-flex h-11 items-center gap-2 rounded-xl bg-[#dc2626] px-5 text-[13.5px] font-semibold text-white shadow-[0_0_28px_rgba(220,38,38,0.28)] transition-all duration-200 hover:bg-[#ef4444] hover:shadow-[0_0_34px_rgba(220,38,38,0.42)]"
             >
               <span>{UI_COPY.hero.primaryCta[lang]}</span>
               <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -120,7 +121,7 @@ export function Hero() {
               rel="noopener noreferrer"
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/[0.12] bg-[#0b0b0e] px-4 text-[13.5px] font-medium text-[#f5f5f7] transition-all duration-200 hover:border-white/30 hover:bg-[#121217]"
             >
-              <GitHubIcon className="h-4 w-4 text-[#d4d4d8]" />
+              <GitHubIcon className="h-4 w-4 text-[#bfc3ca]" />
               <span>{UI_COPY.hero.secondaryCta[lang]}</span>
             </a>
 
@@ -140,7 +141,7 @@ export function Hero() {
           </div>
 
           {/* Subtle Build Philosophy Footnote */}
-          <div className="mt-9 flex items-start gap-3 border-l border-[#e11d48]/50 pl-4">
+          <div className="mt-9 flex items-start gap-3 border-l border-[#dc2626]/60 pl-4">
             <div>
               <span className="font-mono text-[10px] tracking-[0.18em] text-[#52525b]">
                 {UI_COPY.hero.uptimeNote[lang]}
@@ -161,9 +162,9 @@ export function Hero() {
         >
           <SpotlightCard variant="crimson" className="overflow-hidden rounded-2xl">
             {/* Terminal Chrome Header */}
-            <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] bg-[#08080b]/90 px-4 py-3">
+            <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] bg-[#0a0a0c]/95 px-4 py-3">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#e11d48]/85" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#dc2626]/90" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/12" />
                 <span className="ml-2 flex items-center gap-1.5 font-mono text-[11px] text-[#8e8e93]">
@@ -211,67 +212,66 @@ export function Hero() {
             {/* Command Line + Content */}
             <div className="relative z-10 p-4 font-mono text-[11.5px] leading-[1.7] sm:p-5 sm:text-[12px]">
               <div className="mb-3 flex items-center gap-2 text-[#8e8e93]">
-                <span className="text-[#e11d48]">$</span>
-                <span className="truncate text-[#d4d4d8]">{currentTabMeta.command}</span>
-                <span className="inline-block h-3.5 w-1.5 animate-pulse bg-[#e11d48]" />
+                <span className="text-[#dc2626]">$</span>
+                <span className="truncate text-[#bfc3ca]">{currentTabMeta.command}</span>
+                <span className="inline-block h-3.5 w-1.5 animate-pulse bg-[#dc2626]" />
               </div>
 
               {activeTab === "identity" && (
-                <pre className="overflow-x-auto text-[#d4d4d8]">
+                <pre className="overflow-x-auto text-[#bfc3ca]">
                   <code>
                     <span className="text-[#52525b]">{"{\n"}</span>
                     {"  "}
-                    <span className="text-[#e11d48]">&quot;name&quot;</span>
+                    <span className="text-[#dc2626]">&quot;handle&quot;</span>
                     <span className="text-[#52525b]">: </span>
-                    <span className="text-[#f5f5f7]">&quot;Lê Khả Định Quốc&quot;</span>
+                    <span className="text-[#f5f5f7]">&quot;bakicode&quot;</span>
                     <span className="text-[#52525b]">,{"\n"}</span>
                     {"  "}
-                    <span className="text-[#e11d48]">&quot;handle&quot;</span>
+                    <span className="text-[#dc2626]">&quot;lab&quot;</span>
                     <span className="text-[#52525b]">: </span>
-                    <span className="text-[#f5f5f7]">&quot;Bakicode // MADOEZVN&quot;</span>
+                    <span className="text-[#f5f5f7]">&quot;MADOEZVN&quot;</span>
                     <span className="text-[#52525b]">,{"\n"}</span>
                     {"  "}
-                    <span className="text-[#e11d48]">&quot;location&quot;</span>
+                    <span className="text-[#dc2626]">&quot;location&quot;</span>
                     <span className="text-[#52525b]">: </span>
-                    <span className="text-[#d4d4d8]">&quot;HCMC, VN&quot;</span>
+                    <span className="text-[#bfc3ca]">&quot;Ho Chi Minh City, VN&quot;</span>
                     <span className="text-[#52525b]">,{"\n"}</span>
                     {"  "}
-                    <span className="text-[#e11d48]">&quot;focus&quot;</span>
+                    <span className="text-[#dc2626]">&quot;core_focus&quot;</span>
                     <span className="text-[#52525b]">: [</span>
-                    <span className="text-[#d4d4d8]">&quot;Anti-Cheat&quot;</span>
+                    <span className="text-[#bfc3ca]">&quot;Combat Anti-Cheat&quot;</span>
                     <span className="text-[#52525b]">, </span>
-                    <span className="text-[#d4d4d8]">&quot;WinDivert&quot;</span>
+                    <span className="text-[#bfc3ca]">&quot;WinDivert&quot;</span>
                     <span className="text-[#52525b]">, </span>
-                    <span className="text-[#d4d4d8]">&quot;Full-Stack&quot;</span>
+                    <span className="text-[#bfc3ca]">&quot;Full-Stack&quot;</span>
                     <span className="text-[#52525b]">],{"\n"}</span>
                     {"  "}
-                    <span className="text-[#e11d48]">&quot;stack&quot;</span>
-                    <span className="text-[#52525b]">: [</span>
-                    <span className="text-[#d4d4d8]">&quot;Rust&quot;</span>
-                    <span className="text-[#52525b]">, </span>
-                    <span className="text-[#d4d4d8]">&quot;Java 21&quot;</span>
-                    <span className="text-[#52525b]">, </span>
-                    <span className="text-[#d4d4d8]">&quot;TS&quot;</span>
-                    <span className="text-[#52525b]">, </span>
-                    <span className="text-[#d4d4d8]">&quot;C#&quot;</span>
-                    <span className="text-[#52525b]">],{"\n"}</span>
-                    {"  "}
-                    <span className="text-[#e11d48]">&quot;tests&quot;</span>
+                    <span className="text-[#dc2626]">&quot;active_build&quot;</span>
                     <span className="text-[#52525b]">: </span>
-                    <span className="text-emerald-400">&quot;123/123 PASSING&quot;</span>
+                    <span className="text-[#f5f5f7]">&quot;VNIAC v2.2.0 • HyperXDLD v7.0 Pro&quot;</span>
                     <span className="text-[#52525b]">,{"\n"}</span>
                     {"  "}
-                    <span className="text-[#e11d48]">&quot;discord&quot;</span>
+                    <span className="text-[#dc2626]">&quot;verification&quot;</span>
                     <span className="text-[#52525b]">: </span>
-                    <span className="text-[#f5f5f7]">&quot;bakicodevn&quot;</span>
+                    <span className="text-emerald-400">&quot;96/96 Core Unit Tests Passed&quot;</span>
                     <span className="text-[#52525b]">{"\n}"}</span>
                   </code>
                 </pre>
               )}
 
               {activeTab === "vniac" && (
-                <div className="space-y-1 text-[#d4d4d8]">
-                  <p className="text-[#8e8e93]">Compiling vniac-native v2.2.0 (#![no_std])</p>
+                <div className="space-y-1 text-[#bfc3ca]">
+                  <p className="text-[#8e8e93]">VNIAC v1.0.1 core suite (expanding in v2.2.0)</p>
+                  <p>
+                    <span className="text-[#52525b]">test </span>
+                    checks::sync_integrity_a <span className="text-[#52525b]">...</span>{" "}
+                    <span className="text-emerald-400">ok</span>
+                  </p>
+                  <p>
+                    <span className="text-[#52525b]">test </span>
+                    checks::velocity_reach_hitbox <span className="text-[#52525b]">...</span>{" "}
+                    <span className="text-emerald-400">ok</span>
+                  </p>
                   <p>
                     <span className="text-[#52525b]">test </span>
                     checks::aim_a_d <span className="text-[#52525b]">...</span>{" "}
@@ -279,39 +279,29 @@ export function Hero() {
                   </p>
                   <p>
                     <span className="text-[#52525b]">test </span>
-                    checks::crystal_aura_a <span className="text-[#52525b]">...</span>{" "}
+                    checks::crystal_aura_mace_swap <span className="text-[#52525b]">...</span>{" "}
                     <span className="text-emerald-400">ok</span>
                   </p>
                   <p>
                     <span className="text-[#52525b]">test </span>
-                    checks::mace_swap_a <span className="text-[#52525b]">...</span>{" "}
-                    <span className="text-emerald-400">ok</span>
-                  </p>
-                  <p>
-                    <span className="text-[#52525b]">test </span>
-                    checks::reach_hitbox_ray <span className="text-[#52525b]">...</span>{" "}
-                    <span className="text-emerald-400">ok</span>
-                  </p>
-                  <p>
-                    <span className="text-[#52525b]">test </span>
-                    checks::autoclicker_trigger <span className="text-[#52525b]">...</span>{" "}
+                    checks::autoclicker_trigger_bot <span className="text-[#52525b]">...</span>{" "}
                     <span className="text-emerald-400">ok</span>
                   </p>
                   <p className="mt-2 border-t border-white/[0.06] pt-2 text-emerald-400">
-                    test result: ok. 123 passed; 0 failed; 0 ignored
+                    test result: ok. 96 passed; 0 failed
                   </p>
                 </div>
               )}
 
               {activeTab === "net" && (
-                <div className="space-y-1.5 text-[#d4d4d8]">
+                <div className="space-y-1.5 text-[#bfc3ca]">
                   <div className="flex items-center justify-between border-b border-white/[0.05] pb-1">
                     <span className="text-[#8e8e93]">NODE</span>
-                    <span>vn-hcmc // 10.8231N</span>
+                    <span>vn-hcmc // MADOEZVN</span>
                   </div>
                   <div className="flex items-center justify-between border-b border-white/[0.05] pb-1">
                     <span className="text-[#8e8e93]">ENGINE</span>
-                    <span className="text-[#e11d48]">Java 21 + Rust JNI</span>
+                    <span className="text-[#dc2626]">Java 21 + Rust JNI</span>
                   </div>
                   <div className="flex items-center justify-between border-b border-white/[0.05] pb-1">
                     <span className="text-[#8e8e93]">WINDOWS SUITE</span>
@@ -319,7 +309,7 @@ export function Hero() {
                   </div>
                   <div className="flex items-center justify-between border-b border-white/[0.05] pb-1">
                     <span className="text-[#8e8e93]">3D CATALOG</span>
-                    <span>BakiFs (60+ models)</span>
+                    <span>BakiFs (60 models)</span>
                   </div>
                   <div className="flex items-center justify-between pt-0.5">
                     <span className="text-[#8e8e93]">NEXT LAUNCH</span>
@@ -331,10 +321,10 @@ export function Hero() {
               {/* Bottom Terminal Status Bar */}
               <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-[10.5px] text-[#52525b]">
                 <span className="inline-flex items-center gap-1.5 text-[#8e8e93]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#e11d48]" />
-                  ZERO-GC VERIFIED
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#dc2626]" />
+                  VERIFIED CORE
                 </span>
-                <span className="tabular-nums text-emerald-400/90">123/123 PASS</span>
+                <span className="tabular-nums text-emerald-400/90">96/96 PASS</span>
               </div>
             </div>
           </SpotlightCard>

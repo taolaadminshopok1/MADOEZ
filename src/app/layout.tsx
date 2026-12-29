@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bakivfac.info"),
   title: "Lê Khả Định Quốc (Bakicode) — Systems, Anti-Cheat Protocol & Full-Stack",
   description:
-    "Portfolio của Lê Khả Định Quốc (Bakicode / MADOEZVN) tại TP. Hồ Chí Minh. Thiết kế hệ thống chống gian lận tầng gói tin (Java 21 + Rust JNI), tối ưu mạng Windows WinDivert, BakiFs Client 3D và hạ tầng cộng đồng.",
+    "Portfolio của Lê Khả Định Quốc (Bakicode / MADOEZVN) tại TP. Hồ Chí Minh. Thiết kế hệ thống chống gian lận tầng gói tin (Java 21 + #![no_std] Rust JNI), tối ưu mạng Windows tầng WinDivert, BakiFs Client 3D và hạ tầng cộng đồng.",
   keywords: [
     "Lê Khả Định Quốc",
     "Bakicode",
@@ -69,7 +69,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: ["/icon.svg"],
+    shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
   robots: {
     index: true,

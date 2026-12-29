@@ -24,7 +24,7 @@ export function Timeline() {
       className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
     >
       <div className="max-w-2xl">
-        <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#e11d48]">
+        <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#dc2626]">
           {UI_COPY.timeline.eyebrow[lang]}
         </p>
         <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#f5f5f7] sm:text-4xl">
@@ -45,7 +45,7 @@ export function Timeline() {
         <motion.div
           aria-hidden="true"
           style={{ scaleY: lineScaleY }}
-          className="absolute bottom-2 left-[11px] top-2 w-px origin-top bg-gradient-to-b from-[#e11d48] via-[#dc2626] to-white/40 sm:left-[15px]"
+          className="absolute bottom-2 left-[11px] top-2 w-px origin-top bg-gradient-to-b from-[#dc2626] via-[#dc2626] to-white/40 sm:left-[15px]"
         />
 
         <div className="space-y-5">
@@ -68,12 +68,12 @@ export function Timeline() {
                 className={`absolute -left-7 top-6 flex h-6 w-6 items-center justify-center rounded-full border bg-[#050505] sm:-left-10 sm:h-8 sm:w-8 ${
                   entry.future
                     ? "border-dashed border-white/30"
-                    : "border-[#e11d48]/55 shadow-[0_0_14px_rgba(225,29,72,0.3)]"
+                    : "border-[#dc2626]/55 shadow-[0_0_14px_rgba(220,38,38,0.3)]"
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    entry.future ? "bg-white/45" : "bg-[#e11d48]"
+                    entry.future ? "bg-white/45" : "bg-[#dc2626]"
                   }`}
                 />
               </span>
@@ -86,7 +86,7 @@ export function Timeline() {
               >
                 <div className="relative z-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-md border border-[#e11d48]/35 bg-[#e11d48]/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#f43f5e] tabular-nums">
+                    <span className="rounded-md border border-[#dc2626]/35 bg-[#dc2626]/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#ef4444] tabular-nums">
                       {entry.period}
                     </span>
                     <span className="font-mono text-[10px] tracking-[0.14em] text-[#52525b]">
@@ -107,7 +107,7 @@ export function Timeline() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#e11d48]/80"
+                        className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#dc2626]/80"
                       />
                       <span>
                         <InlineCodeText text={point} />

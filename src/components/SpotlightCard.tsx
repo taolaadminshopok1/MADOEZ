@@ -37,8 +37,8 @@ export function SpotlightCard({
   const styleVars =
     variant === "crimson"
       ? ({
-          "--spotlight-color": "rgba(225, 29, 72, 0.13)",
-          "--spotlight-border": "rgba(225, 29, 72, 0.62)",
+          "--spotlight-color": "rgba(220, 38, 38, 0.13)",
+          "--spotlight-border": "rgba(220, 38, 38, 0.62)",
         } as React.CSSProperties)
       : ({
           "--spotlight-color": "rgba(255, 255, 255, 0.065)",

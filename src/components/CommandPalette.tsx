@@ -184,7 +184,7 @@ export function CommandPalette({
       case "nav":
         return <ArrowRight className={cls} />;
       case "project":
-        return <Layers className="h-4 w-4 shrink-0 text-[#e11d48]" />;
+        return <Layers className="h-4 w-4 shrink-0 text-[#dc2626]" />;
       case "copy":
         return <Copy className={cls} />;
       case "github":

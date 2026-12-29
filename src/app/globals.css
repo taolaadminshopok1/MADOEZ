@@ -2,29 +2,33 @@
 
 :root {
   --bg-obsidian: #050505;
+  --depth-matte: #0a0a0c;
   --surface-card: #0b0b0e;
   --surface-elevated: #111116;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.22);
-  --border-crimson: rgba(225, 29, 72, 0.45);
+  --border-crimson: rgba(220, 38, 38, 0.45);
   --text-primary: #f5f5f7;
+  --text-silver: #bfc3ca;
   --text-secondary: #8e8e93;
   --text-muted: #52525b;
-  --accent-crimson: #e11d48;
-  --accent-crimson-deep: #dc2626;
+  --accent-crimson: #dc2626;
+  --accent-crimson-bright: #ef4444;
   --accent-emerald: #10b981;
   --noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
 @theme inline {
   --color-background: var(--bg-obsidian);
+  --color-depth: var(--depth-matte);
   --color-surface: var(--surface-card);
   --color-elevated: var(--surface-elevated);
   --color-foreground: var(--text-primary);
+  --color-silver: var(--text-silver);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
   --color-crimson: var(--accent-crimson);
-  --color-crimson-deep: var(--accent-crimson-deep);
+  --color-crimson-bright: var(--accent-crimson-bright);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
@@ -46,8 +50,8 @@ body {
 }
 
 ::selection {
-  background: rgba(225, 29, 72, 0.32);
-  color: #f5f5f7;
+  background: rgba(220, 38, 38, 0.34);
+  color: #ffffff;
 }
 
 /* Thin monochrome scrollbar */
@@ -66,7 +70,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(225, 29, 72, 0.5);
+  background: rgba(220, 38, 38, 0.55);
 }
 
 /* Background layers: 24px technical dot-grid + subtle grain + ambient glow */
@@ -98,8 +102,8 @@ body {
 
 .ambient-spotlight {
   background:
-    radial-gradient(640px circle at 24% 12%, rgba(225, 29, 72, 0.11), transparent 62%),
-    radial-gradient(760px circle at 78% 18%, rgba(255, 255, 255, 0.045), transparent 60%),
+    radial-gradient(640px circle at 24% 12%, rgba(220, 38, 38, 0.1), transparent 62%),
+    radial-gradient(760px circle at 78% 18%, rgba(191, 195, 202, 0.045), transparent 60%),
     radial-gradient(520px circle at 50% 85%, rgba(220, 38, 38, 0.05), transparent 65%);
   animation: ambientDrift 18s ease-in-out infinite;
   will-change: transform, opacity;
@@ -126,7 +130,7 @@ body {
   transition: opacity 280ms ease;
   background: radial-gradient(
     420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--spotlight-color, rgba(225, 29, 72, 0.11)),
+    var(--spotlight-color, rgba(220, 38, 38, 0.11)),
     transparent 65%
   );
   z-index: 0;
@@ -143,7 +147,7 @@ body {
   transition: opacity 280ms ease;
   background: radial-gradient(
     260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--spotlight-border, rgba(225, 29, 72, 0.52)),
+    var(--spotlight-border, rgba(220, 38, 38, 0.52)),
     transparent 70%
   );
   -webkit-mask:
@@ -159,7 +163,7 @@ body {
 }
 
 .spotlight-card.spotlight-crimson:hover {
-  border-color: rgba(225, 29, 72, 0.38);
+  border-color: rgba(220, 38, 38, 0.45);
 }
 
 .spotlight-card:hover::before,
@@ -222,7 +226,7 @@ body {
 
 /* Glass header hairline */
 .glass-nav {
-  background: rgba(8, 8, 11, 0.74);
+  background: rgba(10, 10, 12, 0.78);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, 0.09);

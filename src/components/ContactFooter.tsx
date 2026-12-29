@@ -13,7 +13,7 @@ import { PROFILE, UI_COPY } from "@/data/profile";
 import { useLanguage } from "./LanguageContext";
 import { useToast } from "./ToastContext";
 import { SpotlightCard } from "./SpotlightCard";
-import { BrandMark } from "./BrandMark";
+import { BakicodeLogo } from "./BakicodeLogo";
 import { FacebookIcon, GitHubIcon, TikTokIcon } from "./SocialIcons";
 
 export function ContactFooter() {
@@ -41,7 +41,7 @@ export function ContactFooter() {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="mb-8 max-w-2xl">
-          <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#e11d48]">
+          <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#dc2626]">
             {UI_COPY.contact.eyebrow[lang]}
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#f5f5f7] sm:text-4xl">
@@ -68,10 +68,10 @@ export function ContactFooter() {
                 copyValue("discord", PROFILE.discordHandle, UI_COPY.hero.discordCopied[lang]);
               }
             }}
-            className="group flex cursor-pointer flex-col justify-between rounded-2xl p-5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e11d48]"
+            className="group flex cursor-pointer flex-col justify-between rounded-2xl p-5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
           >
             <div className="relative z-10 flex items-center justify-between">
-              <MessageSquare className="h-5 w-5 text-[#e11d48]" />
+              <MessageSquare className="h-5 w-5 text-[#dc2626]" />
               {copiedId === "discord" ? (
                 <Check className="h-4 w-4 text-emerald-400" />
               ) : (
@@ -98,7 +98,7 @@ export function ContactFooter() {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e11d48]"
+            className="group block rounded-2xl focus:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
           >
             <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl p-5">
               <div className="relative z-10 flex items-center justify-between">
@@ -124,7 +124,7 @@ export function ContactFooter() {
             href={PROFILE.tiktokUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e11d48]"
+            className="group block rounded-2xl focus:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
           >
             <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl p-5">
               <div className="relative z-10 flex items-center justify-between">
@@ -150,7 +150,7 @@ export function ContactFooter() {
             href={PROFILE.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e11d48]"
+            className="group block rounded-2xl focus:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
           >
             <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl p-5">
               <div className="relative z-10 flex items-center justify-between">
@@ -176,7 +176,7 @@ export function ContactFooter() {
             href={PROFILE.domainUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl sm:col-span-2 lg:col-span-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e11d48]"
+            className="group block rounded-2xl sm:col-span-2 lg:col-span-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
           >
             <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl p-5">
               <div className="relative z-10 flex items-center justify-between">
@@ -201,7 +201,7 @@ export function ContactFooter() {
         {/* Minimalist Monochrome Footer Bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <BrandMark className="h-6 w-6 opacity-90" />
+            <BakicodeLogo variant="mark" size={24} />
             <p className="text-[12.5px] text-[#8e8e93]">
               {UI_COPY.contact.footerLine[lang]}
             </p>
@@ -211,7 +211,7 @@ export function ContactFooter() {
             <span>{UI_COPY.contact.footerMeta[lang]}</span>
             {/*
               // Optional personal dedication badge: Kin Yêna
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#e11d48]/25 bg-[#e11d48]/[0.06] px-2.5 py-0.5 font-mono text-[10px] text-[#f43f5e]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#dc2626]/25 bg-[#dc2626]/[0.06] px-2.5 py-0.5 font-mono text-[10px] text-[#ef4444]">
                 <svg viewBox="0 0 24 24" className="h-2.5 w-2.5 fill-current" aria-hidden="true">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>

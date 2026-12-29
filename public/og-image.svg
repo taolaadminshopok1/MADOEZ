@@ -1,38 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
     <radialGradient id="crimsonGlow" cx="25%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
     </radialGradient>
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#FFFFFF" fill-opacity="0.08"/>
     </pattern>
+    <linearGradient id="og-bg" x1="32" y1="3" x2="32" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16161B" />
+      <stop offset="55%" stop-color="#0A0A0C" />
+      <stop offset="100%" stop-color="#050506" />
+    </linearGradient>
+    <linearGradient id="og-rim" x1="32" y1="3" x2="32" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BFC3CA" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#3F3F46" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="og-metal" x1="21" y1="17" x2="43" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F4F4F5" />
+      <stop offset="100%" stop-color="#BFC3CA" />
+    </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="#050505"/>
   <rect width="1200" height="630" fill="url(#dotGrid)"/>
   <rect width="1200" height="630" fill="url(#crimsonGlow)"/>
-  <rect x="44" y="44" width="1112" height="542" rx="24" fill="#0B0B0E" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect x="44" y="44" width="1112" height="542" rx="24" fill="#0B0B0E" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
 
-  <!-- Emblem -->
-  <g transform="translate(104, 128)">
-    <rect width="72" height="72" rx="16" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
-    <path d="M36 12L57 20.6V35.8C57 48.8 48 57.6 36 62C24 57.6 15 48.8 15 35.8V20.6L36 12Z" stroke="#F5F5F7" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M27 25.5H37.8C41.8 25.5 44.2 27.6 44.2 30.6C44.2 33 42.6 34.6 40.3 35.2C43.3 35.8 45.4 37.8 45.4 40.9C45.4 44.6 42.4 46.9 37.9 46.9H27V25.5Z" stroke="#F5F5F7" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M27 35.3H38.8" stroke="#F5F5F7" stroke-width="2"/>
-    <path d="M26.5 52L36 57.2L45.5 52" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bakicode Shield Lockup -->
+  <g transform="translate(104, 124) scale(1.22)">
+    <path
+      d="M32 3L55 11.5V33.5L44.5 49.5L32 61L19.5 49.5L9 33.5V11.5L32 3Z"
+      fill="url(#og-bg)"
+      stroke="url(#og-rim)"
+      stroke-width="1.75"
+    />
+    <path
+      d="M32 7.5L51 14.5V32.5L41.5 46.8L32 55.8L22.5 46.8L13 32.5V14.5L32 7.5Z"
+      stroke="#FFFFFF"
+      stroke-opacity="0.09"
+      stroke-width="1"
+    />
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M21 17H37L41.5 21.5V26L38 29.5L43 34.5V41L38 46H21V17ZM26.5 21.5V27.5H34.5L36 26V23L34.5 21.5H26.5ZM26.5 32.5V41.5H35.5L37.5 39.5V34.5L35.5 32.5H26.5Z"
+      fill="url(#og-metal)"
+    />
+    <path d="M21 28.6H34.2L35.8 30L34.2 31.4H21V28.6Z" fill="#DC2626" />
+    <path d="M23.2 47.6L32 56L40.8 47.6H38L32 53.3L26 47.6H23.2Z" fill="#DC2626" />
   </g>
 
-  <text x="198" y="159" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="20" font-weight="700" letter-spacing="4">BAKICODE</text>
-  <text x="198" y="185" fill="#8E8E93" font-family="ui-monospace, monospace" font-size="14" letter-spacing="3">MADOEZVN LAB</text>
+  <text x="198" y="159" fill="#F5F5F7" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="3.5">BAKI<tspan fill="#BFC3CA">CODE</tspan></text>
+  <rect x="199" y="170" width="20" height="2.4" fill="#DC2626"/>
+  <text x="228" y="175" fill="#8E8E93" font-family="ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="3">MADOEZVN LAB</text>
 
-  <text x="104" y="308" fill="#F5F5F7" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">Lê Khả Định Quốc</text>
-  <text x="104" y="362" fill="#E11D48" font-family="ui-monospace, monospace" font-size="23" font-weight="500">Systems, Anti-Cheat Protocol &amp; Full-Stack Builder</text>
+  <text x="104" y="308" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">Lê Khả Định Quốc</text>
+  <text x="104" y="362" fill="#DC2626" font-family="ui-monospace, monospace" font-size="23" font-weight="600">Systems, Anti-Cheat Protocol &amp; Full-Stack Builder</text>
   <text x="104" y="422" fill="#8E8E93" font-family="system-ui, -apple-system, sans-serif" font-size="24">Java 21 • #![no_std] Rust JNI • WinDivert • Tauri v2 • Next.js 15</text>
 
   <!-- Bottom Metrics Strip -->
   <line x1="104" y1="472" x2="1096" y2="472" stroke="#FFFFFF" stroke-opacity="0.08"/>
   <text x="104" y="518" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="20" font-weight="700">100+ BUILDS</text>
-  <text x="310" y="518" fill="#10B981" font-family="ui-monospace, monospace" font-size="20" font-weight="700">123/123 TESTS</text>
-  <text x="560" y="518" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="20" font-weight="700">60+ 3D MODELS</text>
+  <text x="310" y="518" fill="#10B981" font-family="ui-monospace, monospace" font-size="20" font-weight="700">96/96 CORE TESTS</text>
+  <text x="580" y="518" fill="#BFC3CA" font-family="ui-monospace, monospace" font-size="20" font-weight="700">60+ 3D MODELS</text>
   <text x="1096" y="518" text-anchor="end" fill="#8E8E93" font-family="ui-monospace, monospace" font-size="18">HCMC, VIETNAM</text>
 </svg>

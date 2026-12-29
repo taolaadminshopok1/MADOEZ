@@ -19,7 +19,7 @@ interface ProjectsSectionProps {
 }
 
 function CategoryIcon({ category }: { category: ProjectItem["category"] }) {
-  if (category === "flagship") return <Sparkles className="h-3 w-3 text-[#e11d48]" />;
+  if (category === "flagship") return <Sparkles className="h-3 w-3 text-[#dc2626]" />;
   if (category === "security") return <Shield className="h-3 w-3 text-emerald-400" />;
   return <Layers className="h-3 w-3 text-[#d4d4d8]" />;
 }
@@ -41,7 +41,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="min-w-0">
-          <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#e11d48]">
+          <p className="font-mono text-[10.5px] tracking-[0.18em] text-[#dc2626]">
             {UI_COPY.projects.eyebrow[lang]}
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#f5f5f7] sm:text-4xl">
@@ -75,7 +75,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   <motion.span
                     layoutId="project-filter-pill"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 -z-0 rounded-lg border border-[#e11d48]/40 bg-[#e11d48]/15"
+                    className="absolute inset-0 -z-0 rounded-lg border border-[#dc2626]/40 bg-[#dc2626]/15"
                   />
                 )}
                 <span className="relative z-10">{tab.label[lang]}</span>
@@ -119,7 +119,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     }
                   }}
                   aria-label={`${project.title} — ${UI_COPY.projects.inspectCaseStudy[lang]}`}
-                  className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e11d48] sm:p-6"
+                  className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] sm:p-6"
                 >
                   <div className="relative z-10">
                     {/* Meta Bar */}
@@ -139,7 +139,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                           <h3 className="text-2xl font-bold tracking-[-0.025em] text-[#f5f5f7] transition-colors group-hover:text-white sm:text-[26px]">
                             {project.title}
                           </h3>
-                          <p className="mt-1 font-mono text-[12px] text-[#e11d48]">
+                          <p className="mt-1 font-mono text-[12px] text-[#dc2626]">
                             {project.stackTag}
                           </p>
                           <p className="mt-3 text-[14px] leading-[1.68] text-[#8e8e93]">
@@ -175,7 +175,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                               {project.version}
                             </span>
                           </div>
-                          <p className="mt-1 font-mono text-[11px] text-[#e11d48]/90">
+                          <p className="mt-1 font-mono text-[11px] text-[#dc2626]/90">
                             {project.stackTag}
                           </p>
                           <p className="mt-2.5 text-[13.5px] leading-[1.62] text-[#8e8e93]">
@@ -199,7 +199,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       ))}
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-[#d4d4d8] transition-colors group-hover:text-[#e11d48]">
+                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-[#d4d4d8] transition-colors group-hover:text-[#dc2626]">
                       {UI_COPY.projects.inspectCaseStudy[lang]}
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>

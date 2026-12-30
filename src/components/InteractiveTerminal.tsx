@@ -203,12 +203,12 @@ function buildOutput(
 
   if (cmd === "vniac") {
     return [
-      [{ text: "VNIAC v2.2.0 ", tone: "white" }, { text: "// Combat-Only Anti-Cheat (Movement Excluded)", tone: "muted" }],
-      [{ text: "  layer   ", tone: "muted" }, { text: "MC 1.20–1.21.11+ -> PacketEvents (Java 21) -> JNI -> #![no_std] Rust", tone: "silver" }],
-      [{ text: "  checks  ", tone: "muted" }, { text: "SyncIntegrityA, VelocityA, ReachA, HitboxA, AimA-D", tone: "white" }],
-      [{ text: "          ", tone: "muted" }, { text: "CrystalAuraA, MaceSwapA, AutoClickerA, TriggerBotA", tone: "white" }],
-      [{ text: "  audit   ", tone: "muted" }, { text: "Binary/bytecode hardening + red-team checks", tone: "silver" }],
-      [{ text: "  tests   ", tone: "muted" }, { text: "96/96 Core Unit Tests Passed (v1.0.1) • expanding in v2.2.0", tone: "emerald" }],
+      [{ text: "VNIAC v2.2.0 ", tone: "white" }, { text: "// Commercial Minecraft Combat Anti-Cheat", tone: "muted" }],
+      [{ text: "  core    ", tone: "muted" }, { text: "MC 1.20–1.21.11+ -> PacketEvents (Java 21+) -> #![no_std] Rust", tone: "silver" }],
+      [{ text: "  perf    ", tone: "muted" }, { text: "Zero-GC hot path • Paper / Purpur / Folia • stable 20 TPS", tone: "emerald" }],
+      [{ text: "  checks  ", tone: "muted" }, { text: "Reach & Hitbox, Aim A–D, Velocity Swept-AABB, KillAura", tone: "white" }],
+      [{ text: "          ", tone: "muted" }, { text: "Crystal & Anchor Meta, MaceSwap, AutoTotem, BadCombat", tone: "white" }],
+      [{ text: "  license ", tone: "muted" }, { text: "Proprietary — All Rights Reserved by Bakicode / MADOEZVN", tone: "crimson" }],
     ];
   }
 

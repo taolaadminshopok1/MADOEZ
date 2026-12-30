@@ -7,7 +7,7 @@ export interface LocalizedText {
 
 export type ProjectCategory = "all" | "flagship" | "security" | "ecosystem";
 
-export type ProjectStatusBadge = "Active R&D" | "Shipped" | "Open-Source" | "2027 Launch";
+export type ProjectStatusBadge = "Commercial" | "Active R&D" | "Shipped" | "Open-Source" | "2027 Launch";
 
 export type SchematicKind =
   | "vniac"
@@ -47,7 +47,7 @@ export interface ProjectItem {
     label: LocalizedText;
     url: string;
     primary?: boolean;
-    kind: "github" | "external";
+    kind: "github" | "external" | "trailer";
   }>;
 }
 
@@ -147,7 +147,7 @@ export const UI_COPY = {
       {
         value: "100+",
         label: { vi: "Phiên bản Anti-Cheat", en: "Anti-Cheat Iterations" },
-        detail: { vi: "BakiVF v105.38 → VNIAC v2.2.0", en: "BakiVF v105.38 → VNIAC v2.2.0" },
+        detail: { vi: "Combat-Only Core → VNIAC v2.2.0", en: "Combat-Only Core → VNIAC v2.2.0" },
       },
       {
         value: "96/96",
@@ -249,6 +249,7 @@ export const UI_COPY = {
       { id: "ecosystem", label: { vi: "Ecosystem & Tools", en: "Ecosystem & Tools" } },
     ] as Array<{ id: ProjectCategory; label: LocalizedText }>,
     inspectCaseStudy: { vi: "Xem Case Study", en: "Inspect Case Study" },
+    watchIntro: { vi: "Watch VNIAC Intro", en: "Watch VNIAC Intro" },
     caseStudyLabels: {
       challenge: { vi: "Bài toán kỹ thuật", en: "Engineering Challenge" },
       architecture: { vi: "Thiết kế kiến trúc", en: "System Architecture" },
@@ -376,59 +377,64 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "vniac",
     title: "VNIAC v2.2.0",
-    subtitle: { vi: "Combat Anti-Cheat Core", en: "Combat Anti-Cheat Core" },
+    subtitle: { vi: "Commercial Minecraft Combat Anti-Cheat", en: "Commercial Minecraft Combat Anti-Cheat" },
     version: "v2.2.0",
     category: "flagship",
     featured: true,
-    statusBadge: "Active R&D",
-    status: { vi: "FLAGSHIP • 96/96 CORE TESTS", en: "FLAGSHIP • 96/96 CORE TESTS" },
+    statusBadge: "Commercial",
+    status: { vi: "COMMERCIAL • ALL RIGHTS RESERVED", en: "COMMERCIAL • ALL RIGHTS RESERVED" },
     year: "2026",
-    stackTag: "Java 21 • #![no_std] Rust JNI • PacketEvents • Paper / Purpur / Folia",
+    stackTag: "Native Rust #![no_std] • PacketEvents • Zero-GC • Paper / Purpur / Folia",
     stack: [
-      "Java 21",
-      "#![no_std] Rust JNI",
-      "PacketEvents",
+      "#![no_std] Rust Core",
+      "PacketEvents (Java 21+)",
+      "Zero-GC Hot Path",
       "Paper / Purpur / Folia",
-      "Binary/Bytecode Hardening",
+      "Proprietary License",
     ],
     summary: {
-      vi: "Hệ thống Combat Anti-Cheat chuyên sâu cho Minecraft 1.20–1.21.11+ tách biệt hoàn toàn khỏi Movement checks. Kết hợp tầng gói tin Java 21 với lõi toán học combat `#![no_std]` Rust native (`SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`).",
-      en: "Dedicated Combat Anti-Cheat for Minecraft 1.20–1.21.11+, strictly decoupled from movement checks. Pairs a Java 21 PacketEvents layer with a `#![no_std]` Rust native combat math core (`SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`).",
+      vi: "Hệ thống Minecraft Combat Anti-Cheat thương mại cho `1.20–1.21.11+` (`Paper / Purpur / Folia`). Vận hành bởi lõi native Rust `#![no_std]`, tầng gói tin PacketEvents và luồng xử lý Zero-GC giữ ổn định `20 TPS` — bản quyền độc quyền All Rights Reserved bởi Bakicode / MADOEZVN.",
+      en: "Commercial Minecraft Combat Anti-Cheat engineered for `1.20–1.21.11+` (`Paper / Purpur / Folia`). Powered by a native `#![no_std]` Rust core, PacketEvents, and a Zero-GC hot path delivering rock-solid `20 TPS` — proprietary, All Rights Reserved by Bakicode / MADOEZVN.",
     },
     challenge: {
-      vi: "Phần lớn anti-cheat gom chung Movement và Combat khiến dễ xung đột trên server đa phiên bản, gây áp lực GC khi PvP đông người và dễ bị dịch ngược các ngưỡng phát hiện gian lận trên JVM thuần.",
-      en: "All-in-one anti-cheats tightly couple movement and combat engines, causing compatibility friction across server stacks, JVM GC jitter during heavy PvP, and trivial reverse-engineering of detection math.",
+      vi: "Các giải pháp anti-cheat gom chung Movement và Combat thường gây xung đột trên server đa luồng, tạo áp lực GC khi PvP cường độ cao và dễ bị dịch ngược logic phát hiện trên JVM thuần.",
+      en: "Monolithic anti-cheats tightly couple movement and combat engines, causing friction across modern server forks, JVM GC jitter during heavy PvP, and trivial reverse-engineering of detection math.",
     },
     architecture: {
-      vi: "Tách rời hoàn toàn Movement checks. Java 21 đảm nhiệm thu thập khung gói tin từ PacketEvents và tôn trọng lịch trình Paper/Purpur/Folia; dữ liệu combat đi qua cầu nối JNI sang lõi `#![no_std]` Rust native xử lý toán học thống kê và ghi telemetry kiểm toán.",
-      en: "Strictly excludes movement checks. Java 21 captures PacketEvents frames respecting Paper/Purpur/Folia scheduling, then crosses a compact JNI bridge into a `#![no_std]` Rust native combat core executing statistical detectors and flag/audit telemetry.",
+      vi: "Tầng PacketEvents (`Java 21+`) bắt khung gói tin combat bất đồng bộ tôn trọng lịch trình `Paper / Purpur / Folia`, chuyển trực tiếp qua cầu nối FFI/JNI zero-copy sang lõi native Rust `#![no_std]` Zero-GC (không cấp phát heap theo từng gói tin) để thực thi toán học phát hiện và telemetry kiểm toán.",
+      en: "A `Java 21+` PacketEvents layer intercepts combat packet frames respecting `Paper / Purpur / Folia` region scheduling, passing compact snapshots across a zero-copy FFI/JNI bridge into a `#![no_std]` Rust native core with zero per-packet heap allocation and deterministic audit telemetry.",
     },
     highlights: {
       vi: [
-        "100+ bản lặp tiến hóa từ BakiVF v105.38 lên kiến trúc Combat-Only VNIAC v2.2.0.",
-        "96/96 Unit Tests cốt lõi đạt chuẩn trên VNIAC v1.0.1 và tiếp tục mở rộng hardening / red-team audits ở Checkpoint v2.2.0.",
-        "Tập hợp check chuyên biệt: `SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, `TriggerBotA`.",
-        "Tích hợp quy trình binary/bytecode hardening bảo vệ lõi thuật toán khỏi dịch ngược.",
+        "Commercial Minecraft Combat Anti-Cheat hỗ trợ `Paper`, `Purpur` và `Folia` trên `1.20–1.21.11+`.",
+        "Lõi native Rust `#![no_std]` + PacketEvents với Zero-GC hot path (0 B cấp phát/packet, giữ ổn định `20 TPS`).",
+        "Hệ thống module chuyên sâu: `Reach & Hitbox`, `Aim A–D Forensics`, `Velocity Swept-AABB`, `KillAura / SwitchAura`, `Crystal & Anchor Meta`, `MaceSwap`, `AutoTotem`, `BadCombat`.",
+        "Phần mềm thương mại độc quyền — All Rights Reserved by Bakicode / MADOEZVN.",
       ],
       en: [
-        "100+ iterations evolving from BakiVF v105.38 to the Combat-Only VNIAC v2.2.0 architecture.",
-        "96/96 core unit tests verified on VNIAC v1.0.1, alongside expanded v2.2.0 hardening and red-team audits.",
-        "Dedicated check suite: `SyncIntegrityA`, `VelocityA`, `ReachA`, `HitboxA`, `AimA-D`, `CrystalAuraA`, `MaceSwapA`, `AutoClickerA`, and `TriggerBotA`.",
-        "Hardened with binary/bytecode anti-reverse protections around the detection core.",
+        "Commercial Minecraft Combat Anti-Cheat supporting `Paper`, `Purpur`, and region-threaded `Folia` on `1.20–1.21.11+`.",
+        "Native `#![no_std]` Rust core & PacketEvents (`Java 21+`) with a Zero-GC hot path (zero per-packet allocation, stable `20 TPS`).",
+        "Specialized combat suite: `Reach & Hitbox`, `Aim A–D Forensics`, `Velocity Swept-AABB`, `KillAura / SwitchAura`, `Crystal & Anchor Meta`, `MaceSwap`, `AutoTotem`, and `BadCombat`.",
+        "Proprietary commercial software — All Rights Reserved by Bakicode / MADOEZVN.",
       ],
     },
     metrics: [
-      { label: { vi: "Core Tests (v1.0.1)", en: "Core Tests (v1.0.1)" }, value: "96/96" },
-      { label: { vi: "Lõi Native", en: "Native Core" }, value: "#![no_std] Rust" },
+      { label: { vi: "Native Core", en: "Native Core" }, value: "#![no_std] Rust" },
+      { label: { vi: "Hot Path", en: "Hot Path" }, value: "Zero-GC · 20 TPS" },
       { label: { vi: "MC Support", en: "MC Support" }, value: "1.20–1.21.11+" },
-      { label: { vi: "Tiến hóa", en: "Lineage" }, value: "100+ builds" },
+      { label: { vi: "License", en: "License" }, value: "All Rights Reserved" },
     ],
     schematic: "vniac",
     links: [
       {
+        label: { vi: "Watch VNIAC Intro", en: "Watch VNIAC Intro" },
+        url: "/vniac-trailer.html",
+        primary: true,
+        kind: "trailer",
+      },
+      {
         label: { vi: "Showcase Repo (vniac-web)", en: "Showcase Repo (vniac-web)" },
         url: "https://github.com/taolaadminshopok1/vniac-web",
-        primary: true,
         kind: "github",
       },
       {

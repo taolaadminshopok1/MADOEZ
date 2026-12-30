@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   },
   basePath: isGhPages ? "/MADOEZ" : "",
   assetPrefix: isGhPages ? "/MADOEZ/" : "",
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGhPages ? "/MADOEZ" : "",
+  },
 };
 
 export default nextConfig;

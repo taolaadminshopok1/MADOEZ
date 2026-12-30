@@ -1,0 +1,3645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNIAC v2.2.0 — Product Showcase Trailer</title>
+  <meta name="description" content="Studio-grade 30-second motion-graphics product showcase trailer for VNIAC v2.2.0 Combat Anti-Cheat." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 56,12 56,34 45,49 32,61 19,49 8,34 8,12' fill='%230A0A0C' stroke='%23DC2626' stroke-width='2.5'/%3E%3Cpolygon points='19,20 27,20 32,37 37,20 45,20 34,47 30,47' fill='%23F4F4F5'/%3E%3Cpolygon points='32,20 35,26 32,32 29,26' fill='%23DC2626'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-void: #050506;
+      --obsidian: #0a0a0c;
+      --carbon: #121216;
+      --carbon-elev: #18181e;
+      --hairline: rgba(244, 244, 245, 0.1);
+      --hairline-strong: rgba(244, 244, 245, 0.2);
+      --white: #f4f4f5;
+      --slate: #a1a1aa;
+      --muted: #63636e;
+      --crimson: #dc2626;
+      --crimson-soft: rgba(220, 38, 38, 0.18);
+      --crimson-glow: rgba(220, 38, 38, 0.45);
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", ui-monospace, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-void);
+      color: var(--white);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(24, 24, 30, 0.35) 0%, var(--bg-void) 75%);
+    }
+
+    .canvas-shell {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      background: var(--obsidian);
+      box-shadow:
+        0 0 0 1px rgba(244, 244, 245, 0.06),
+        0 32px 96px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #trailerCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: auto;
+    }
+
+    /* Unobtrusive floating dark control bar */
+    .controls {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(0);
+      width: min(920px, calc(100vw - 28px));
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(12, 12, 16, 0.84);
+      border: 1px solid rgba(244, 244, 245, 0.11);
+      border-top-color: rgba(244, 244, 245, 0.18);
+      border-radius: 12px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 40;
+    }
+
+    .controls.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(18px);
+      pointer-events: none;
+    }
+
+    body.exporting .controls {
+      opacity: 0 !important;
+      transform: translateX(-50%) translateY(24px) !important;
+      pointer-events: none !important;
+    }
+
+    body.exporting .canvas-shell {
+      cursor: default;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(244, 244, 245, 0.11);
+      background: rgba(24, 24, 30, 0.78);
+      color: var(--white);
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      background: rgba(34, 34, 42, 0.95);
+      border-color: rgba(244, 244, 245, 0.24);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      width: 36px;
+      padding: 0;
+    }
+
+    .btn-export {
+      border-color: rgba(220, 38, 38, 0.55);
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.22) 0%, rgba(160, 22, 22, 0.24) 100%);
+      color: var(--white);
+      padding: 0 13px;
+    }
+
+    .btn-export:hover {
+      border-color: rgba(220, 38, 38, 0.92);
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.34) 0%, rgba(185, 28, 28, 0.38) 100%);
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.24);
+    }
+
+    .btn-export .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 8px var(--crimson);
+    }
+
+    .timeline-wrap {
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 4px;
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+      line-height: 1;
+    }
+
+    .scene-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .scene-tag .pip {
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--crimson);
+    }
+
+    .time-readout {
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-readout strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .scrubber {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .scrubber-track {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(244, 244, 245, 0.12);
+      overflow: visible;
+    }
+
+    .scrubber-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.45);
+    }
+
+    .scrubber-marker {
+      position: absolute;
+      top: -3px;
+      width: 1px;
+      height: 10px;
+      background: rgba(244, 244, 245, 0.3);
+      pointer-events: none;
+    }
+
+    .scrubber-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--crimson);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.55);
+      pointer-events: none;
+      transition: transform 100ms ease;
+    }
+
+    .scrubber:hover .scrubber-thumb {
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+
+    .scrubber-tip {
+      position: absolute;
+      bottom: 46px;
+      left: 0;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: rgba(10, 10, 12, 0.96);
+      border: 1px solid rgba(244, 244, 245, 0.18);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 120ms ease;
+      z-index: 50;
+    }
+
+    .scrubber:hover .scrubber-tip,
+    .scrubber.scrubbing .scrubber-tip {
+      opacity: 1;
+    }
+
+    /* Export progress HUD (strictly outside canvas so captured WebM stays 100% pure) */
+    .export-hud {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(12, 12, 16, 0.9);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      border-radius: 10px;
+      backdrop-filter: blur(14px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      z-index: 60;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    body.exporting .export-hud {
+      display: flex;
+    }
+
+    .export-rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: pulseRec 1s ease-in-out infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .export-bar {
+      width: 96px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(244, 244, 245, 0.14);
+      overflow: hidden;
+    }
+
+    .export-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--crimson);
+      transition: width 90ms linear;
+    }
+
+    .export-cancel {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(244, 244, 245, 0.18);
+      color: var(--slate);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .export-cancel:hover {
+      color: var(--white);
+      border-color: rgba(244, 244, 245, 0.4);
+    }
+
+    /* Subtle completion/status toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: rgba(14, 14, 18, 0.94);
+      border: 1px solid rgba(244, 244, 245, 0.14);
+      border-left: 3px solid var(--crimson);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+      z-index: 70;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .audio-unlock {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(12, 12, 16, 0.8);
+      border: 1px solid rgba(244, 244, 245, 0.12);
+      color: var(--slate);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      z-index: 45;
+      transition: color 150ms ease, border-color 150ms ease, opacity 240ms ease;
+    }
+
+    .audio-unlock:hover {
+      color: var(--white);
+      border-color: rgba(220, 38, 38, 0.65);
+    }
+
+    .audio-unlock.visible {
+      display: inline-flex;
+    }
+
+    body.exporting .audio-unlock {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .controls {
+        bottom: 12px;
+        gap: 6px;
+        padding: 8px 10px;
+      }
+      .btn-export span.label-long {
+        display: none;
+      }
+      .btn-export span.label-short {
+        display: inline;
+      }
+      .scene-tag span.scene-name {
+        display: none;
+      }
+    }
+    .btn-export span.label-short {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="canvas-shell" id="canvasShell" title="Click to Play / Pause (Space)">
+      <canvas id="trailerCanvas" width="1920" height="1080" aria-label="VNIAC v2.2.0 30-second product showcase trailer"></canvas>
+    </div>
+
+    <button class="audio-unlock" id="audioUnlockBtn" type="button" title="Enable synthesized soundtrack">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <span>ENABLE AUDIO</span>
+    </button>
+
+    <div class="export-hud" id="exportHud" role="status" aria-live="polite">
+      <span class="export-rec-dot"></span>
+      <span>REC 1080P60</span>
+      <div class="export-bar"><div class="export-bar-fill" id="exportBarFill"></div></div>
+      <span id="exportPercent">0%</span>
+      <span id="exportClock" style="color:var(--slate)">00.0s</span>
+      <button class="export-cancel" id="exportCancelBtn" type="button">CANCEL</button>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <nav class="controls" id="controlsBar" aria-label="Trailer Playback Controls">
+      <button class="btn btn-icon" id="playBtn" type="button" aria-label="Play or Pause" title="Play / Pause (Space)">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+        </svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+          <rect x="6" y="4" width="4.5" height="16" rx="1" />
+          <rect x="13.5" y="4" width="4.5" height="16" rx="1" />
+        </svg>
+      </button>
+
+      <button class="btn btn-icon" id="restartBtn" type="button" aria-label="Restart trailer" title="Restart (R)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+
+      <div class="timeline-wrap">
+        <div class="timeline-meta">
+          <span class="scene-tag"><span class="pip"></span><span id="sceneCode">S1</span><span class="scene-name" id="sceneName">IDENTITY REVEAL</span></span>
+          <span class="time-readout"><strong id="timeCurrent">00.00</strong> / 30.00s</span>
+        </div>
+        <div class="scrubber" id="scrubber" role="slider" aria-label="Timeline Scrubber" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" tabindex="0">
+          <div class="scrubber-track">
+            <div class="scrubber-fill" id="scrubberFill"></div>
+            <div class="scrubber-marker" style="left:16.667%" title="Scene 2 — 5.0s"></div>
+            <div class="scrubber-marker" style="left:41.667%" title="Scene 3 — 12.5s"></div>
+            <div class="scrubber-marker" style="left:66.667%" title="Scene 4 — 20.0s"></div>
+            <div class="scrubber-marker" style="left:85%" title="Scene 5 — 25.5s"></div>
+            <div class="scrubber-thumb" id="scrubberThumb"></div>
+          </div>
+          <div class="scrubber-tip" id="scrubberTip">00.0s · S1</div>
+        </div>
+      </div>
+
+      <button class="btn btn-icon" id="muteBtn" type="button" aria-label="Mute or Unmute" title="Mute / Unmute (M)">
+        <svg id="volOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg id="volOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+
+      <button class="btn btn-export" id="exportBtn" type="button" title="Record 0.0s to 30.0s at 1920x1080 60fps WebM">
+        <span class="dot"></span>
+        <span class="label-long">Export 1080p 60fps Video</span>
+        <span class="label-short">Export</span>
+      </button>
+    </nav>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // =========================================================================
+    // CONSTANTS & BRAND TOKENS
+    // =========================================================================
+    const W = 1920;
+    const H = 1080;
+    const DURATION = 30.0;
+
+    const COLORS = {
+      obsidian: "#0A0A0C",
+      carbon: "#121216",
+      carbonDeep: "#0E0E12",
+      carbonHigh: "#17171D",
+      white: "#F4F4F5",
+      pureWhite: "#FFFFFF",
+      silver: "#D4D4D8",
+      slate: "#A1A1AA",
+      muted: "#64646F",
+      dim: "#3F3F46",
+      crimson: "#DC2626",
+      crimsonBright: "#EF4444",
+      crimsonDark: "#7F1D1D",
+    };
+
+    const FONT_SANS = '"Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
+    const FONT_MONO = '"JetBrains Mono", "Cascadia Code", "SFMono-Regular", ui-monospace, Consolas, monospace';
+
+    const SCENES = [
+      { id: "S1", start: 0.0,  end: 5.0,  name: "IDENTITY REVEAL" },
+      { id: "S2", start: 5.0,  end: 12.5, name: "CORE ARCHITECTURE" },
+      { id: "S3", start: 12.5, end: 20.0, name: "COMBAT RAYCAST" },
+      { id: "S4", start: 20.0, end: 25.5, name: "COMPATIBILITY" },
+      { id: "S5", start: 25.5, end: 30.0, name: "FINALE LOCKUP" },
+    ];
+
+    const canvas = document.getElementById("trailerCanvas");
+    const ctx = canvas.getContext("2d", { alpha: false });
+
+    // =========================================================================
+    // DETERMINISTIC MATH & EASING UTILITIES
+    // =========================================================================
+    const clamp = (v, min = 0, max = 1) => (v < min ? min : v > max ? max : v);
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const invLerp = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInCubic = (x) => { const c = clamp(x); return c * c * c; };
+    const easeInOutCubic = (x) => {
+      const c = clamp(x);
+      return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+    };
+    const easeOutExpo = (x) => {
+      const c = clamp(x);
+      return c >= 1 ? 1 : 1 - Math.pow(2, -10 * c);
+    };
+    const easeOutQuint = (x) => 1 - Math.pow(1 - clamp(x), 5);
+    const easeInOutQuart = (x) => {
+      const c = clamp(x);
+      return c < 0.5 ? 8 * Math.pow(c, 4) : 1 - Math.pow(-2 * c + 2, 4) / 2;
+    };
+
+    // Critically/slightly underdamped spring curve (deterministic, crisp snap)
+    function springOut(x, stiffness = 9.5, damping = 5.4) {
+      const c = clamp(x);
+      if (c <= 0) return 0;
+      if (c >= 1) return 1;
+      const env = Math.exp(-damping * c);
+      return 1 - env * Math.cos(stiffness * c);
+    }
+
+    function getSceneForTime(t) {
+      for (let i = SCENES.length - 1; i >= 0; i--) {
+        if (t >= SCENES[i].start) return SCENES[i];
+      }
+      return SCENES[0];
+    }
+
+    function roundRectPath(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function chamferRectPath(c, x, y, w, h, ch) {
+      const k = Math.min(ch, w * 0.25, h * 0.25);
+      c.beginPath();
+      c.moveTo(x + k, y);
+      c.lineTo(x + w - k, y);
+      c.lineTo(x + w, y + k);
+      c.lineTo(x + w, y + h - k);
+      c.lineTo(x + w - k, y + h);
+      c.lineTo(x + k, y + h);
+      c.lineTo(x, y + h - k);
+      c.lineTo(x, y + k);
+      c.closePath();
+    }
+
+    function tracePartialPolyline(c, pts, progress, closed = true) {
+      const p = clamp(progress);
+      if (p <= 0 || pts.length < 2) return;
+      const segs = [];
+      let total = 0;
+      const count = closed ? pts.length : pts.length - 1;
+      for (let i = 0; i < count; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % pts.length];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        segs.push({ a, b, len });
+        total += len;
+      }
+      let remaining = total * p;
+      c.beginPath();
+      c.moveTo(pts[0][0], pts[0][1]);
+      for (const s of segs) {
+        if (remaining <= 0) break;
+        if (remaining >= s.len) {
+          c.lineTo(s.b[0], s.b[1]);
+          remaining -= s.len;
+        } else {
+          const r = remaining / s.len;
+          c.lineTo(lerp(s.a[0], s.b[0], r), lerp(s.a[1], s.b[1], r));
+          remaining = 0;
+        }
+      }
+    }
+
+    // Subtle film-grain tile (generated once offscreen, zero runtime allocation)
+    const grainCanvas = document.createElement("canvas");
+    grainCanvas.width = 160;
+    grainCanvas.height = 160;
+    {
+      const gCtx = grainCanvas.getContext("2d");
+      const img = gCtx.createImageData(160, 160);
+      let seed = 133791;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      for (let i = 0; i < img.data.length; i += 4) {
+        const n = (rand() * 255) | 0;
+        img.data[i] = n;
+        img.data[i + 1] = n;
+        img.data[i + 2] = n;
+        img.data[i + 3] = 10;
+      }
+      gCtx.putImageData(img, 0, 0);
+    }
+    const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+    // =========================================================================
+    // SHARED BACKDROP, TACTICAL GRID & FRAME CHROME
+    // =========================================================================
+    function drawObsidianBackdrop(t, opts = {}) {
+      const gridAlpha = opts.gridAlpha ?? 0.04;
+      const glowStrength = opts.glowStrength ?? 0.14;
+      const glowX = opts.glowX ?? W * 0.5;
+      const glowY = opts.glowY ?? H * 0.5;
+      const glowRadius = opts.glowRadius ?? 680;
+      const driftX = (t * 8) % 80;
+
+      // Base Obsidian #0A0A0C
+      ctx.fillStyle = COLORS.obsidian;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle atmospheric depth gradient (pure dark neutral, zero rainbow)
+      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.48, 80, W * 0.5, H * 0.5, 1180);
+      bgGrad.addColorStop(0, "#121218");
+      bgGrad.addColorStop(0.55, "#0B0B0E");
+      bgGrad.addColorStop(1, "#060608");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Disciplined crimson ambient anchor bloom
+      if (glowStrength > 0.001) {
+        const cg = ctx.createRadialGradient(glowX, glowY, 10, glowX, glowY, glowRadius);
+        cg.addColorStop(0, `rgba(220, 38, 38, ${(glowStrength * 0.85).toFixed(4)})`);
+        cg.addColorStop(0.35, `rgba(220, 38, 38, ${(glowStrength * 0.25).toFixed(4)})`);
+        cg.addColorStop(1, "rgba(220, 38, 38, 0)");
+        ctx.fillStyle = cg;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Subtle tactical grid + crosshair intersection ticks
+      if (gridAlpha > 0.002) {
+        const step = 80;
+        const startX = -driftX;
+        ctx.save();
+        ctx.strokeStyle = `rgba(244, 244, 245, ${gridAlpha.toFixed(4)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = startX; x <= W + step; x += step) {
+          ctx.moveTo(x + 0.5, 0);
+          ctx.lineTo(x + 0.5, H);
+        }
+        for (let y = 0; y <= H; y += step) {
+          ctx.moveTo(0, y + 0.5);
+          ctx.lineTo(W, y + 0.5);
+        }
+        ctx.stroke();
+
+        // Crosshair ticks at major intersections (every 2 cells)
+        ctx.strokeStyle = `rgba(244, 244, 245, ${(gridAlpha * 2.5).toFixed(4)})`;
+        ctx.beginPath();
+        for (let x = startX; x <= W + step; x += step * 2) {
+          for (let y = 60; y <= H - 40; y += step * 2) {
+            ctx.moveTo(x - 4.5, y + 0.5);
+            ctx.lineTo(x + 5.5, y + 0.5);
+            ctx.moveTo(x + 0.5, y - 4.5);
+            ctx.lineTo(x + 0.5, y + 5.5);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Soft radial vignette so edges stay razor-clean obsidian
+      const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, W * 0.64);
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(0,0,0,0.62)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+
+      // Whisper-subtle film grain (prevents gradient banding on VP9 1080p)
+      if (grainPattern) {
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = grainPattern;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+    }
+
+    function drawCornerBrackets(x, y, w, h, len, color, lineWidth = 1.5) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      // TL
+      ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+      // TR
+      ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+      // BR
+      ctx.moveTo(x + w, y + h - len); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w - len, y + h);
+      // BL
+      ctx.moveTo(x + len, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h - len);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawHudHeader(t, indexLabel, sectionLabel, alpha = 1) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Subtle outer framing hairlines at top and bottom margins
+      const padX = 76;
+      const topY = 54;
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX, topY + 22);
+      ctx.lineTo(W - padX, topY + 22);
+      ctx.stroke();
+
+      // Left index + label
+      ctx.fillStyle = COLORS.crimson;
+      ctx.fillRect(padX, topY + 1, 14, 14);
+      ctx.fillStyle = COLORS.obsidian;
+      ctx.font = `700 8px ${FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = `600 13px ${FONT_MONO}`;
+      let hx = padX + 26;
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText(indexLabel, hx, topY + 12);
+      hx += ctx.measureText(indexLabel).width;
+
+      const sep = "  //  ";
+      ctx.fillStyle = COLORS.muted;
+      ctx.fillText(sep, hx, topY + 12);
+      hx += ctx.measureText(sep).width;
+
+      ctx.fillStyle = COLORS.slate;
+      ctx.fillText(sectionLabel, hx, topY + 12);
+
+      // Right minimal telemetry
+      ctx.textAlign = "right";
+      ctx.font = `500 12px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.muted;
+      ctx.fillText(`VNIAC v2.2.0  ·  ${t.toFixed(2).padStart(5, "0")}s`, W - padX, topY + 12);
+
+      // Tiny crimson progress line tracking 30s timeline right under header rule
+      const progW = (W - padX * 2) * clamp(t / DURATION);
+      ctx.fillStyle = "rgba(220, 38, 38, 0.72)";
+      ctx.fillRect(padX, topY + 21.5, progW, 1.5);
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // OFFICIAL VNIAC VECTOR LOGO (SHIELD-V EMBLEM + GEOMETRIC VNIAC WORDMARK)
+    // =========================================================================
+    const SHIELD_OUTER = [
+      [0, -64], [52, -44], [52, 6], [30, 41], [0, 64], [-30, 41], [-52, 6], [-52, -44],
+    ];
+    const SHIELD_INNER = [
+      [0, -54], [43, -37], [43, 4], [24, 34], [0, 54], [-24, 34], [-43, 4], [-43, -37],
+    ];
+
+    /**
+     * Draws the minimalist geometric Shield emblem housing a sharp stylized V.
+     * Local origin (0,0), outer bounds ~104x128.
+     */
+    function drawShieldVEmblem(c, opts = {}) {
+      const strokeProg = clamp(opts.strokeProg ?? 1);
+      const fillAlpha = clamp(opts.fillAlpha ?? 1);
+      const vProg = clamp(opts.vProg ?? 1);
+      const accentPulse = opts.accentPulse ?? 0.7;
+      const splitOffset = opts.splitOffset ?? 0;
+
+      c.save();
+
+      // Subtle back halo behind shield
+      if (fillAlpha > 0.01) {
+        const halo = c.createRadialGradient(0, 6, 8, 0, 6, 98);
+        halo.addColorStop(0, `rgba(220, 38, 38, ${(0.20 * fillAlpha * (0.65 + 0.35 * accentPulse)).toFixed(4)})`);
+        halo.addColorStop(0.55, `rgba(220, 38, 38, ${(0.05 * fillAlpha).toFixed(4)})`);
+        halo.addColorStop(1, "rgba(220, 38, 38, 0)");
+        c.fillStyle = halo;
+        c.fillRect(-110, -110, 220, 220);
+      }
+
+      // Outer filled body
+      if (fillAlpha > 0.005) {
+        c.save();
+        c.globalAlpha = fillAlpha;
+        c.beginPath();
+        c.moveTo(SHIELD_OUTER[0][0], SHIELD_OUTER[0][1]);
+        for (let i = 1; i < SHIELD_OUTER.length; i++) c.lineTo(SHIELD_OUTER[i][0], SHIELD_OUTER[i][1]);
+        c.closePath();
+        const bgGrad = c.createLinearGradient(0, -64, 0, 64);
+        bgGrad.addColorStop(0, "#1D1D24");
+        bgGrad.addColorStop(0.45, "#0D0D11");
+        bgGrad.addColorStop(1, "#060608");
+        c.fillStyle = bgGrad;
+        c.fill();
+
+        // Top subtle diagonal specular facet inside shield
+        c.save();
+        c.clip();
+        const sheen = c.createLinearGradient(-52, -64, 24, 20);
+        sheen.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+        sheen.addColorStop(0.48, "rgba(255, 255, 255, 0.01)");
+        sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+        c.fillStyle = sheen;
+        c.fillRect(-60, -70, 120, 140);
+        c.restore();
+
+        // Inner bevel hairline
+        c.beginPath();
+        c.moveTo(SHIELD_INNER[0][0], SHIELD_INNER[0][1]);
+        for (let i = 1; i < SHIELD_INNER.length; i++) c.lineTo(SHIELD_INNER[i][0], SHIELD_INNER[i][1]);
+        c.closePath();
+        c.strokeStyle = "rgba(244, 244, 245, 0.11)";
+        c.lineWidth = 1.25;
+        c.stroke();
+
+        // Lower signature crimson chevron rim
+        c.beginPath();
+        c.moveTo(-22, 36);
+        c.lineTo(0, 56.5);
+        c.lineTo(22, 36);
+        c.lineTo(17.5, 36);
+        c.lineTo(0, 51.8);
+        c.lineTo(-17.5, 36);
+        c.closePath();
+        c.fillStyle = COLORS.crimson;
+        c.globalAlpha = fillAlpha * (0.72 + 0.28 * accentPulse);
+        c.fill();
+
+        // Top subtle precision tick
+        c.globalAlpha = fillAlpha * 0.55;
+        c.fillStyle = COLORS.white;
+        c.fillRect(-9, -56, 18, 1.5);
+        c.restore();
+      }
+
+      // Outer rim stroke draw-on
+      if (strokeProg > 0.005) {
+        tracePartialPolyline(c, SHIELD_OUTER, strokeProg, true);
+        const rimGrad = c.createLinearGradient(0, -64, 0, 64);
+        rimGrad.addColorStop(0, "rgba(244, 244, 245, 0.90)");
+        rimGrad.addColorStop(0.55, "rgba(113, 113, 122, 0.55)");
+        rimGrad.addColorStop(1, "rgba(220, 38, 38, 0.95)");
+        c.strokeStyle = rimGrad;
+        c.lineWidth = 2.6;
+        c.lineJoin = "miter";
+        c.stroke();
+      }
+
+      // Sharp stylized geometric V (two crisp faceted wings converging cleanly)
+      if (vProg > 0.005) {
+        c.save();
+        c.globalAlpha = clamp(vProg * 1.15);
+
+        // Left wing (crisp bright silver-white facet)
+        c.save();
+        c.translate(-splitOffset, -splitOffset * 0.35);
+        c.beginPath();
+        c.moveTo(-31, -27);
+        c.lineTo(-15.5, -27);
+        c.lineTo(0, 12.5);
+        c.lineTo(0, 34);
+        c.lineTo(-11, 14);
+        c.closePath();
+        const leftGrad = c.createLinearGradient(-31, -27, 0, 34);
+        leftGrad.addColorStop(0, "#FFFFFF");
+        leftGrad.addColorStop(0.75, "#F4F4F5");
+        leftGrad.addColorStop(1, "#D4D4D8");
+        c.fillStyle = leftGrad;
+        c.fill();
+        c.restore();
+
+        // Right wing (subtle cool steel facet for architectural depth)
+        c.save();
+        c.translate(splitOffset, -splitOffset * 0.35);
+        c.beginPath();
+        c.moveTo(31, -27);
+        c.lineTo(15.5, -27);
+        c.lineTo(0, 12.5);
+        c.lineTo(0, 34);
+        c.lineTo(11, 14);
+        c.closePath();
+        const rightGrad = c.createLinearGradient(31, -27, 0, 34);
+        rightGrad.addColorStop(0, "#E4E4E7");
+        rightGrad.addColorStop(0.65, "#C7C7CF");
+        rightGrad.addColorStop(1, "#9CA3AF");
+        c.fillStyle = rightGrad;
+        c.fill();
+        c.restore();
+
+        // Precision center crimson spine diamond inside V cradle
+        if (splitOffset < 4) {
+          const coreAlpha = clamp(1 - splitOffset / 4) * vProg;
+          c.save();
+          c.globalAlpha = coreAlpha * (0.78 + 0.22 * accentPulse);
+          c.fillStyle = COLORS.crimson;
+          c.beginPath();
+          c.moveTo(0, -25);
+          c.lineTo(5.8, -14);
+          c.lineTo(0, -3);
+          c.lineTo(-5.8, -14);
+          c.closePath();
+          c.fill();
+
+          // Tiny razor glow underneath apex diamond
+          c.shadowColor = COLORS.crimson;
+          c.shadowBlur = 14 * accentPulse;
+          c.fill();
+          c.restore();
+        }
+
+        c.restore();
+      }
+
+      c.restore();
+    }
+
+    // Custom architectural vector wordmark geometry for "VNIAC" (cap height 88px)
+    const VNIAC_GLYPHS = {
+      V: {
+        w: 68,
+        draw(c) {
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.lineTo(18.5, 0);
+          c.lineTo(34, 61);
+          c.lineTo(49.5, 0);
+          c.lineTo(68, 0);
+          c.lineTo(43.5, 88);
+          c.lineTo(24.5, 88);
+          c.closePath();
+          c.fill();
+        },
+      },
+      N: {
+        w: 66,
+        draw(c) {
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.lineTo(17.5, 0);
+          c.lineTo(49, 58.5);
+          c.lineTo(49, 0);
+          c.lineTo(66, 0);
+          c.lineTo(66, 88);
+          c.lineTo(48.5, 88);
+          c.lineTo(17, 29.5);
+          c.lineTo(17, 88);
+          c.lineTo(0, 88);
+          c.closePath();
+          c.fill();
+        },
+      },
+      I: {
+        w: 18,
+        draw(c) {
+          c.fillRect(0, 0, 18, 88);
+        },
+      },
+      A: {
+        w: 72,
+        draw(c) {
+          // Outer silhouette
+          c.beginPath();
+          c.moveTo(26, 0);
+          c.lineTo(46, 0);
+          c.lineTo(72, 88);
+          c.lineTo(53.5, 88);
+          c.lineTo(47.2, 66);
+          c.lineTo(24.8, 66);
+          c.lineTo(18.5, 88);
+          c.lineTo(0, 88);
+          c.closePath();
+          // Inner triangular aperture (even-odd)
+          c.moveTo(36, 20.5);
+          c.lineTo(28.5, 51.5);
+          c.lineTo(43.5, 51.5);
+          c.closePath();
+          c.fill("evenodd");
+        },
+      },
+      C: {
+        w: 64,
+        draw(c) {
+          const ch = 15;
+          const t = 16.5;
+          c.beginPath();
+          // Outer chamfered C
+          c.moveTo(ch, 0);
+          c.lineTo(64, 0);
+          c.lineTo(64, t);
+          c.lineTo(21, t);
+          c.lineTo(t, 21.5);
+          c.lineTo(t, 66.5);
+          c.lineTo(21, 88 - t);
+          c.lineTo(64, 88 - t);
+          c.lineTo(64, 88);
+          c.lineTo(ch, 88);
+          c.lineTo(0, 88 - ch);
+          c.lineTo(0, ch);
+          c.closePath();
+          c.fill();
+        },
+      },
+    };
+
+    const WORDMARK_ORDER = ["V", "N", "I", "A", "C"];
+    const WORDMARK_TRACKING = 28;
+    const WORDMARK_TOTAL_W =
+      WORDMARK_ORDER.reduce((sum, ch) => sum + VNIAC_GLYPHS[ch].w, 0) +
+      WORDMARK_TRACKING * (WORDMARK_ORDER.length - 1);
+
+    /**
+     * Draws full centered VNIAC lockup: Shield-V emblem on left + bold wide-tracked VNIAC on right,
+     * with signature Crimson accent bar & glow specifically underneath the letter A.
+     */
+    function drawVniacLogoLockup(c, cx, cy, scale = 1, opts = {}) {
+      const emblemGap = 54;
+      const emblemW = 104;
+      const totalW = emblemW + emblemGap + WORDMARK_TOTAL_W;
+
+      const emblemX = -totalW / 2 + emblemW / 2;
+      const wordX0 = emblemX + emblemW / 2 + emblemGap;
+      const wordY0 = -44;
+
+      const barProg = clamp(opts.barProg ?? 1);
+      const barPulse = opts.barPulse ?? 0.8;
+      const letterProgFn = opts.letterProgFn ?? (() => 1);
+      const wordAlpha = clamp(opts.wordAlpha ?? 1);
+      const emblemScale = opts.emblemScale ?? 1;
+      const emblemOffsetX = opts.emblemOffsetX ?? 0;
+
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scale, scale);
+
+      // Left: Shield-V emblem
+      c.save();
+      c.translate(emblemX + emblemOffsetX, 0);
+      c.scale(emblemScale, emblemScale);
+      drawShieldVEmblem(c, {
+        strokeProg: opts.strokeProg ?? 1,
+        fillAlpha: opts.fillAlpha ?? 1,
+        vProg: opts.vProg ?? 1,
+        accentPulse: barPulse,
+        splitOffset: opts.splitOffset ?? 0,
+      });
+      c.restore();
+
+      // Right: Bold wide-tracked VNIAC wordmark
+      if (wordAlpha > 0.005) {
+        c.save();
+        c.globalAlpha = wordAlpha;
+        let curX = wordX0;
+        for (let i = 0; i < WORDMARK_ORDER.length; i++) {
+          const ch = WORDMARK_ORDER[i];
+          const glyph = VNIAC_GLYPHS[ch];
+          const lp = clamp(letterProgFn(i));
+          const slideY = (1 - easeOutExpo(lp)) * 22;
+          const letterAlpha = easeOutCubic(lp);
+
+          if (letterAlpha > 0.005) {
+            c.save();
+            c.translate(curX, wordY0 + slideY);
+            c.globalAlpha = wordAlpha * letterAlpha;
+
+            // Slight vertical metallic finish on white letters
+            const lg = c.createLinearGradient(0, 0, 0, 88);
+            lg.addColorStop(0, "#FFFFFF");
+            lg.addColorStop(0.75, "#F4F4F5");
+            lg.addColorStop(1, "#D8D8DE");
+            c.fillStyle = lg;
+            glyph.draw(c);
+
+            // Signature Crimson accent bar & glow specifically underneath letter A
+            if (ch === "A" && barProg > 0.005) {
+              const barW = glyph.w * easeOutExpo(barProg);
+              const barX = (glyph.w - barW) / 2;
+              const barY = 102;
+              const barH = 6;
+
+              // Multi-layered crimson glow bloom strictly centered under A
+              const g1 = c.createRadialGradient(
+                glyph.w / 2, barY + barH / 2, 2,
+                glyph.w / 2, barY + barH / 2, 68
+              );
+              g1.addColorStop(0, `rgba(220, 38, 38, ${(0.62 * barPulse * barProg).toFixed(4)})`);
+              g1.addColorStop(0.42, `rgba(220, 38, 38, ${(0.22 * barPulse * barProg).toFixed(4)})`);
+              g1.addColorStop(1, "rgba(220, 38, 38, 0)");
+              c.fillStyle = g1;
+              c.fillRect(glyph.w / 2 - 72, barY - 40, 144, 88);
+
+              // Razor-sharp crimson bar
+              c.save();
+              c.shadowColor = "rgba(220, 38, 38, 0.9)";
+              c.shadowBlur = 14 + 10 * barPulse;
+              c.fillStyle = COLORS.crimson;
+              roundRectPath(c, barX, barY, barW, barH, 1.5);
+              c.fill();
+              c.restore();
+
+              // Crisp hot specular core along center of crimson bar
+              c.fillStyle = `rgba(255, 165, 165, ${(0.45 * barPulse * barProg).toFixed(4)})`;
+              c.fillRect(barX + barW * 0.14, barY + 1.5, barW * 0.72, 2);
+            }
+
+            c.restore();
+          }
+
+          curX += glyph.w + WORDMARK_TRACKING;
+        }
+        c.restore();
+      }
+
+      c.restore();
+    }
+
+    // =========================================================================
+    // SCENE 1 (0.0s - 5.0s): THE HOOK & IDENTITY REVEAL
+    // =========================================================================
+    function renderScene1(t) {
+      const glowPulse = 0.55 + 0.45 * Math.sin(t * 4.2);
+      const gridAlpha = lerp(0.032, 0.048, easeOutCubic(invLerp(0, 0.6, t)));
+
+      drawObsidianBackdrop(t, {
+        gridAlpha,
+        glowStrength: t < 2.3 ? 0.07 : lerp(0.07, 0.19, easeOutCubic(invLerp(2.3, 3.8, t))),
+        glowX: W * 0.5,
+        glowY: H * 0.5,
+        glowRadius: 720,
+      });
+
+      // Outer cinema crosshair ticks on canvas corners
+      const frameA = easeOutCubic(invLerp(0, 0.5, t)) * 0.25;
+      drawCornerBrackets(64, 52, W - 128, H - 104, 26, `rgba(244, 244, 245, ${frameA.toFixed(3)})`, 1.5);
+
+      // Phase A: Scanning crimson laser line sweeping cleanly across Obsidian (0.0s -> 1.15s)
+      if (t < 1.35) {
+        const sp = easeInOutCubic(invLerp(0.0, 1.05, t));
+        const scanX = lerp(90, W - 90, sp);
+        const fade = t < 0.9 ? 1 : 1 - easeInCubic(invLerp(0.9, 1.35, t));
+
+        ctx.save();
+        ctx.globalAlpha = fade;
+
+        // Soft trailing light band
+        const trailGrad = ctx.createLinearGradient(scanX - 240, 0, scanX, 0);
+        trailGrad.addColorStop(0, "rgba(220, 38, 38, 0)");
+        trailGrad.addColorStop(0.85, "rgba(220, 38, 38, 0.10)");
+        trailGrad.addColorStop(1, "rgba(220, 38, 38, 0.32)");
+        ctx.fillStyle = trailGrad;
+        ctx.fillRect(scanX - 240, 0, 240, H);
+
+        // Razor laser core
+        ctx.save();
+        ctx.shadowColor = COLORS.crimson;
+        ctx.shadowBlur = 26;
+        ctx.fillStyle = COLORS.crimson;
+        ctx.fillRect(scanX - 1.5, 0, 3, H);
+        ctx.fillStyle = "rgba(255, 220, 220, 0.92)";
+        ctx.fillRect(scanX - 0.5, 0, 1, H);
+        ctx.restore();
+
+        // Micro scan coordinates tracking the laser (flips side near right edge)
+        const flipLeft = scanX > W - 320;
+        const labelX = flipLeft ? scanX - 16 : scanX + 16;
+        ctx.save();
+        ctx.font = `600 12px ${FONT_MONO}`;
+        ctx.textAlign = flipLeft ? "right" : "left";
+        ctx.fillStyle = COLORS.crimsonBright;
+        ctx.fillText(`SCAN // X:${Math.round(scanX).toString().padStart(4, "0")}`, labelX, 118);
+        ctx.fillStyle = COLORS.slate;
+        ctx.fillText(`SYS.INIT  1920x1080  60FPS`, labelX, 138);
+        ctx.restore();
+
+        // Horizontal faint reference sweep line
+        const scanY = lerp(220, H - 220, sp);
+        ctx.fillStyle = "rgba(220, 38, 38, 0.42)";
+        ctx.fillRect(0, scanY, W, 1);
+
+        ctx.restore();
+      }
+
+      // Phase B: Kinetic typography flash: "NEXT-GEN MINECRAFT COMBAT SECURITY" (0.65s -> 2.48s)
+      if (t >= 0.58 && t <= 2.52) {
+        const enter1 = easeOutExpo(invLerp(0.55, 0.98, t));
+        const enter2 = easeOutExpo(invLerp(0.72, 1.18, t));
+        const exit = easeInCubic(invLerp(2.05, 2.48, t));
+        const op = 1 - exit;
+
+        // Subtle horizontal hairline divider framing kinetic statement
+        const lineW = 760 * easeOutExpo(invLerp(0.7, 1.25, t)) * (1 - exit);
+        ctx.fillStyle = "rgba(244, 244, 245, 0.16)";
+        ctx.fillRect(W / 2 - lineW / 2, H / 2 - 122, lineW, 1);
+        ctx.fillRect(W / 2 - lineW / 2, H / 2 + 124, lineW, 1);
+
+        // Crimson flash accent tag above
+        ctx.save();
+        ctx.globalAlpha = op * easeOutCubic(invLerp(0.62, 0.95, t));
+        ctx.font = `600 16px ${FONT_MONO}`;
+        ctx.textAlign = "center";
+        ctx.fillStyle = COLORS.crimson;
+        ctx.fillText("///  INITIALIZING PROTOCOL  ·  v2.2.0", W / 2, H / 2 - 148);
+        ctx.restore();
+
+        // Line 1 mask reveal: NEXT-GEN
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, H / 2 - 108, W, 94);
+        ctx.clip();
+        ctx.globalAlpha = op;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const track1 = lerp(28, 12, enter1);
+        ctx.font = `800 66px ${FONT_SANS}`;
+        drawTrackedText(ctx, "NEXT-GEN", W / 2, H / 2 - 58 + (1 - enter1) * 78 - exit * 46, track1, COLORS.slate);
+        ctx.restore();
+
+        // Line 2 mask reveal: MINECRAFT COMBAT SECURITY
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, H / 2 - 8, W, 112);
+        ctx.clip();
+        ctx.globalAlpha = op;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const track2 = lerp(18, 6.5, enter2);
+        ctx.font = `800 68px ${FONT_SANS}`;
+        drawTrackedText(ctx, "MINECRAFT COMBAT SECURITY", W / 2, H / 2 + 48 + (1 - enter2) * 86 + exit * 44, track2, COLORS.white);
+        ctx.restore();
+
+        // Brief razor crimson flash underline sweeping between 1.05s -> 1.55s
+        const flashP = invLerp(1.05, 1.85, t);
+        if (flashP > 0 && flashP < 1) {
+          const fw = 520 * Math.sin(flashP * Math.PI);
+          ctx.save();
+          ctx.shadowColor = COLORS.crimson;
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = COLORS.crimson;
+          ctx.fillRect(W / 2 - fw / 2, H / 2 + 122.5, fw, 3);
+          ctx.restore();
+        }
+      }
+
+      // Phase C: Spring-eased assembly of Shield-V emblem + VNIAC wordmark (2.30s -> 5.0s)
+      if (t >= 2.25) {
+        const strokeProg = easeOutCubic(invLerp(2.25, 2.95, t));
+        const fillAlpha = easeOutCubic(invLerp(2.65, 3.15, t));
+        const vProg = easeOutCubic(invLerp(2.75, 3.2, t));
+        const splitOffset = (1 - easeOutExpo(invLerp(2.75, 3.32, t))) * 26;
+
+        // Emblem slides smoothly from center to lockup position once wordmark begins
+        const shiftP = easeInOutQuart(invLerp(2.92, 3.45, t));
+        const emblemOffsetX = (1 - shiftP) * 204;
+        const emblemScale = 0.88 + 0.12 * springOut(invLerp(2.3, 3.15, t));
+
+        // Subtle zoom push at end of Scene 1 leading into Scene 2
+        const exitT = invLerp(4.62, 5.0, t);
+        const exitScale = lerp(1.0, 1.12, easeInCubic(exitT));
+        const exitAlpha = 1 - easeInCubic(invLerp(4.7, 5.0, t));
+
+        // Wordmark staggered springs
+        const letterProgFn = (i) => invLerp(3.05 + i * 0.065, 3.55 + i * 0.065, t);
+        const barProg = invLerp(3.45, 3.92, t);
+        const barPulse = t > 3.5 ? 0.65 + 0.35 * Math.sin((t - 3.5) * 6.0) : 0;
+
+        // Brief impact flash ring right at Crimson A bar ignition (3.48s)
+        if (t >= 3.46 && t <= 4.35) {
+          const rp = easeOutExpo(invLerp(3.46, 4.35, t));
+          ctx.save();
+          ctx.strokeStyle = `rgba(220, 38, 38, ${((1 - rp) * 0.42).toFixed(4)})`;
+          ctx.lineWidth = lerp(2.5, 0.5, rp);
+          ctx.beginPath();
+          ctx.arc(W / 2, H / 2, lerp(60, 440, rp), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Precision construction guide hairlines during lockup
+        const guideA = Math.sin(clamp(invLerp(2.8, 3.7, t)) * Math.PI) * 0.14;
+        if (guideA > 0.005) {
+          ctx.strokeStyle = `rgba(244, 244, 245, ${guideA.toFixed(4)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, H / 2 - 70); ctx.lineTo(W, H / 2 - 70);
+          ctx.moveTo(0, H / 2 + 70); ctx.lineTo(W, H / 2 + 70);
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.globalAlpha = exitAlpha;
+        drawVniacLogoLockup(ctx, W / 2, H / 2 - 14, 1.38 * exitScale, {
+          strokeProg,
+          fillAlpha,
+          vProg,
+          splitOffset,
+          emblemOffsetX,
+          emblemScale,
+          wordAlpha: easeOutCubic(invLerp(3.0, 3.3, t)),
+          letterProgFn,
+          barProg,
+          barPulse,
+        });
+
+        // Subtle tagline fade beneath lockup
+        const tagP = easeOutCubic(invLerp(3.65, 4.18, t));
+        if (tagP > 0.01) {
+          ctx.globalAlpha = exitAlpha * tagP;
+          ctx.font = `600 18px ${FONT_MONO}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          drawTrackedText(ctx, "COMBAT ANTI-CHEAT   ·   v2.2.0", W / 2, H / 2 + 132 + (1 - tagP) * 14, 5, COLORS.slate);
+        }
+        ctx.restore();
+
+        // Crisp vertical crimson shutter sweep transitioning out (4.72 -> 5.0)
+        if (t > 4.72) {
+          const wt = invLerp(4.72, 5.0, t);
+          const wx = lerp(-40, W + 40, easeInOutCubic(wt));
+          ctx.save();
+          ctx.shadowColor = COLORS.crimson;
+          ctx.shadowBlur = 24;
+          ctx.fillStyle = COLORS.crimson;
+          ctx.fillRect(wx - 2, 0, 4, H);
+          ctx.restore();
+        }
+      }
+
+      // Subtle micro HUD timestamp in Scene 1
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      ctx.font = `500 12px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.slate;
+      ctx.textAlign = "left";
+      ctx.fillText(`01 / 05  ·  IDENTITY REVEAL`, 94, H - 72);
+      ctx.textAlign = "right";
+      ctx.fillText(`T+${t.toFixed(2).padStart(5, "0")}s  ·  PULSE ${(glowPulse * 100).toFixed(0)}%`, W - 94, H - 72);
+      ctx.restore();
+    }
+
+    function drawTrackedText(c, text, cx, y, tracking, fillStyle) {
+      c.save();
+      c.fillStyle = fillStyle;
+      c.textAlign = "left";
+      const chars = Array.from(text);
+      let total = 0;
+      const widths = chars.map((ch) => {
+        const w = c.measureText(ch).width;
+        total += w;
+        return w;
+      });
+      total += tracking * Math.max(0, chars.length - 1);
+      let x = cx - total / 2;
+      for (let i = 0; i < chars.length; i++) {
+        c.fillText(chars[i], x, y);
+        x += widths[i] + tracking;
+      }
+      c.restore();
+    }
+
+    // =========================================================================
+    // SCENE 2 (5.0s - 12.5s): CORE ARCHITECTURE SHOWCASE
+    // =========================================================================
+    function renderScene2(t) {
+      const localT = t - 5.0; // 0.0 -> 7.5s
+      const sceneIn = easeOutExpo(invLerp(0, 0.55, localT));
+      const sceneOut = easeInCubic(invLerp(7.05, 7.5, localT));
+      const masterA = 1 - sceneOut;
+
+      drawObsidianBackdrop(t, {
+        gridAlpha: 0.036,
+        glowStrength: 0.14,
+        glowX: W * 0.34,
+        glowY: H * 0.52,
+        glowRadius: 560,
+      });
+
+      drawHudHeader(t, "02 / 05", "CORE ARCHITECTURE", clamp(sceneIn * 1.4) * masterA);
+
+      ctx.save();
+      ctx.globalAlpha = masterA;
+
+      // Section Eyebrow + Title
+      const titleP = easeOutExpo(invLerp(0.08, 0.65, localT));
+      ctx.save();
+      ctx.globalAlpha = masterA * titleP;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = `700 44px ${FONT_SANS}`;
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("Engineered for Zero-Latency Combat Paths", 76, 152 + (1 - titleP) * 18);
+      ctx.font = `500 17px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.slate;
+      ctx.fillText("DECOUPLED COMBAT PIPELINE  ·  ZERO HEAP ALLOCATION  ·  HARDENED NATIVE FFI", 78, 186 + (1 - titleP) * 14);
+      ctx.restore();
+
+      // Split Panel Layout
+      const leftX = 76, panelY = 232, leftW = 1044, panelH = 746;
+      const rightX = leftX + leftW + 40, rightW = W - 76 - rightX;
+
+      // LEFT PANEL: Packet Pipeline + Native Rust Core Diagram
+      const lpSlide = (1 - easeOutExpo(invLerp(0.15, 0.72, localT))) * -28;
+      ctx.save();
+      ctx.translate(lpSlide, 0);
+
+      // Carbon surface
+      chamferRectPath(ctx, leftX, panelY, leftW, panelH, 14);
+      ctx.fillStyle = "rgba(18, 18, 22, 0.88)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.11)";
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Top inner specular rim
+      ctx.fillStyle = "rgba(244, 244, 245, 0.16)";
+      ctx.fillRect(leftX + 18, panelY + 0.5, leftW - 36, 1);
+
+      // Panel Header bar
+      ctx.fillStyle = COLORS.crimson;
+      ctx.beginPath();
+      ctx.arc(leftX + 30, panelY + 32, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = `600 13px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("COMBAT-ONLY PACKET FLOW", leftX + 46, panelY + 37);
+      ctx.textAlign = "right";
+      ctx.fillStyle = COLORS.slate;
+      ctx.fillText("ALLOC / PKT: 0 B   ·   20.00 TPS", leftX + leftW - 26, panelY + 37);
+      ctx.textAlign = "left";
+
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.08)";
+      ctx.beginPath();
+      ctx.moveTo(leftX + 24, panelY + 58);
+      ctx.lineTo(leftX + leftW - 24, panelY + 58);
+      ctx.stroke();
+
+      // Subtle internal blueprint dot matrix inside diagram area
+      ctx.fillStyle = "rgba(244, 244, 245, 0.055)";
+      for (let gx = leftX + 40; gx < leftX + leftW - 30; gx += 32) {
+        for (let gy = panelY + 84; gy < panelY + 560; gy += 32) {
+          ctx.fillRect(gx, gy, 1.5, 1.5);
+        }
+      }
+
+      // Pipeline Coordinates
+      const midY = panelY + 328;
+      const clientNode = { x: leftX + 104, y: midY, w: 128, h: 86 };
+      const peNode     = { x: leftX + 306, y: midY, w: 158, h: 100 };
+      const jniGate    = { x: leftX + 448, y: midY };
+      const coreX      = leftX + 610;
+      const coreY      = midY;
+      const coreR      = 106;
+      const outNodes   = [
+        { x: leftX + 894, y: midY - 128, w: 204, h: 74, title: "STAT DETECTORS", sub: "Aim / Reach / Velocity", accent: false },
+        { x: leftX + 894, y: midY,       w: 204, h: 74, title: "FLAG TELEMETRY", sub: "Deterministic Audit",    accent: true },
+        { x: leftX + 894, y: midY + 128, w: 204, h: 74, title: "20.0 TPS LOCK",  sub: "Stable Frame Pacing",    accent: false },
+      ];
+
+      // Connecting buses (drawn behind nodes)
+      const busP = easeOutCubic(invLerp(0.35, 1.15, localT));
+      ctx.save();
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.22)";
+      ctx.lineWidth = 1.6;
+      // Client -> PacketEvents (3 parallel micro-lanes)
+      for (let l = -1; l <= 1; l++) {
+        ctx.beginPath();
+        ctx.moveTo(clientNode.x + clientNode.w / 2, midY + l * 14);
+        ctx.lineTo(lerp(clientNode.x + clientNode.w / 2, peNode.x - peNode.w / 2, busP), midY + l * 14);
+        ctx.stroke();
+      }
+      // PacketEvents -> Core (crimson JNI bridge bus)
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.72)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(peNode.x + peNode.w / 2, midY);
+      ctx.lineTo(lerp(peNode.x + peNode.w / 2, coreX - coreR, busP), midY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Core -> 3 Output Lanes
+      for (let i = 0; i < outNodes.length; i++) {
+        const o = outNodes[i];
+        const laneColor = o.accent ? "rgba(220, 38, 38, 0.78)" : "rgba(244, 244, 245, 0.22)";
+        ctx.strokeStyle = laneColor;
+        ctx.lineWidth = o.accent ? 2 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(coreX + coreR, midY + (i - 1) * 18);
+        ctx.bezierCurveTo(
+          coreX + coreR + 58, midY + (i - 1) * 18,
+          o.x - o.w / 2 - 58, o.y,
+          o.x - o.w / 2, o.y
+        );
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Animated deterministic packet dots flowing along every bus!
+      if (busP > 0.85) {
+        // Incoming packets: MC Client -> PacketEvents
+        for (let i = 0; i < 6; i++) {
+          const lane = (i % 3) - 1;
+          const p = (localT * 1.15 + i * 0.167) % 1;
+          const px = lerp(clientNode.x + clientNode.w / 2, peNode.x - peNode.w / 2, p);
+          const py = midY + lane * 14;
+          ctx.fillStyle = lane === 0 ? COLORS.crimsonBright : COLORS.white;
+          ctx.beginPath();
+          ctx.arc(px, py, lane === 0 ? 3.4 : 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Zero-copy FFI packets: PacketEvents -> Rust Core
+        for (let i = 0; i < 4; i++) {
+          const p = (localT * 1.45 + i * 0.25) % 1;
+          const px = lerp(peNode.x + peNode.w / 2, coreX - coreR, p);
+          ctx.save();
+          ctx.shadowColor = COLORS.crimson;
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "#FCA5A5";
+          ctx.beginPath();
+          ctx.arc(px, midY, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        // Output packets: Core -> 3 Output Lanes
+        for (let oIdx = 0; oIdx < outNodes.length; oIdx++) {
+          const o = outNodes[oIdx];
+          for (let i = 0; i < 2; i++) {
+            const u = (localT * 0.9 + oIdx * 0.22 + i * 0.5) % 1;
+            const pt = evalCubicBezier(
+              coreX + coreR, midY + (oIdx - 1) * 18,
+              coreX + coreR + 58, midY + (oIdx - 1) * 18,
+              o.x - o.w / 2 - 58, o.y,
+              o.x - o.w / 2, o.y,
+              u
+            );
+            ctx.fillStyle = o.accent ? COLORS.crimsonBright : COLORS.white;
+            ctx.beginPath();
+            ctx.arc(pt[0], pt[1], o.accent ? 3.6 : 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Node 1: MC CLIENT
+      drawArchNode(clientNode.x, clientNode.y, clientNode.w, clientNode.h, "MC CLIENT", "1.20 — 1.21.11+", false, easeOutCubic(invLerp(0.2, 0.7, localT)));
+
+      // Node 2: PACKETEVENTS
+      drawArchNode(peNode.x, peNode.y, peNode.w, peNode.h, "PACKETEVENTS", "Java 21+ Async", false, easeOutCubic(invLerp(0.32, 0.85, localT)));
+
+      // JNI Bridge badge pill centered cleanly above the dashed bus with stem
+      ctx.save();
+      ctx.globalAlpha = easeOutCubic(invLerp(0.45, 0.95, localT));
+      const jx = (peNode.x + peNode.w / 2 + coreX - coreR) / 2;
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.65)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(jx, midY - 14);
+      ctx.lineTo(jx, midY);
+      ctx.stroke();
+      roundRectPath(ctx, jx - 32, midY - 35, 64, 21, 4);
+      ctx.fillStyle = "#140B0E";
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = `700 10.5px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.crimsonBright;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("FFI / JNI", jx, midY - 24.5);
+      ctx.restore();
+
+      // Central Hero Node: Faceted Hexagonal #![no_std] RUST CORE
+      const coreScale = 0.86 + 0.14 * springOut(invLerp(0.42, 1.12, localT));
+      ctx.save();
+      ctx.translate(coreX, coreY);
+      ctx.scale(coreScale, coreScale);
+
+      // Slow rotating dashed orbital ring around core
+      ctx.save();
+      ctx.rotate(localT * 0.45);
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.14)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 10]);
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR + 24, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // 4 crisp cardinal ticks
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.72)";
+      ctx.lineWidth = 2;
+      for (let k = 0; k < 4; k++) {
+        const a = (k * Math.PI) / 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (coreR + 18), Math.sin(a) * (coreR + 18));
+        ctx.lineTo(Math.cos(a) * (coreR + 30), Math.sin(a) * (coreR + 30));
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Hexagonal outer crimson halo
+      const corePulse = 0.65 + 0.35 * Math.sin(localT * 4.8);
+      const hg = ctx.createRadialGradient(0, 0, 20, 0, 0, coreR + 30);
+      hg.addColorStop(0, `rgba(220, 38, 38, ${(0.24 * corePulse).toFixed(4)})`);
+      hg.addColorStop(1, "rgba(220, 38, 38, 0)");
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR + 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer hexagon
+      drawHexagon(ctx, 0, 0, coreR);
+      ctx.fillStyle = "#100B0D";
+      ctx.fill();
+      ctx.strokeStyle = COLORS.crimson;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Inner bevel hexagon
+      drawHexagon(ctx, 0, 0, coreR - 14);
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.14)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Core Typography
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `700 19.5px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.pureWhite;
+      ctx.fillText("#![no_std]", 0, -19);
+      ctx.font = `800 19px ${FONT_SANS}`;
+      drawTrackedText(ctx, "RUST CORE", 0, 10, 2, COLORS.crimsonBright);
+      ctx.font = `500 11px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.slate;
+      ctx.fillText("HEAP: 0 B · STACK ONLY", 0, 36);
+      ctx.restore();
+
+      // Output lane nodes
+      outNodes.forEach((o, i) => {
+        drawArchNode(o.x, o.y, o.w, o.h, o.title, o.sub, o.accent, easeOutCubic(invLerp(0.65 + i * 0.12, 1.15 + i * 0.12, localT)));
+      });
+
+      // Bottom strip: Zero-GC Stack Ring Visualizer + Live 20.00 TPS Sparkline
+      const stripY = panelY + panelH - 134;
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.08)";
+      ctx.beginPath();
+      ctx.moveTo(leftX + 24, stripY);
+      ctx.lineTo(leftX + leftW - 24, stripY);
+      ctx.stroke();
+
+      // Mini fixed-size ring buffer slots (zero allocation!)
+      ctx.font = `600 11px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.muted;
+      ctx.fillText("STATIC RING BUFFER  (PRE-ALLOCATED)", leftX + 28, stripY + 26);
+      const slotCount = 16;
+      const activeSlot = Math.floor(localT * 12) % slotCount;
+      for (let s = 0; s < slotCount; s++) {
+        const sx = leftX + 28 + s * 28;
+        const sy = stripY + 42;
+        const dist = (activeSlot - s + slotCount) % slotCount;
+        const lit = dist < 3;
+        ctx.fillStyle = dist === 0
+          ? COLORS.crimson
+          : lit
+            ? `rgba(220, 38, 38, ${(0.55 - dist * 0.18).toFixed(2)})`
+            : "rgba(244, 244, 245, 0.08)";
+        roundRectPath(ctx, sx, sy, 22, 26, 3);
+        ctx.fill();
+      }
+      ctx.font = `600 12px ${FONT_MONO}`;
+      ctx.fillStyle = "#B4B4BE";
+      ctx.fillText("GC PAUSES: 0  ·  HOT PATH: PURE RUST", leftX + 28, stripY + 96);
+
+      // Right half of bottom strip: Flat 20.00 TPS line
+      const chartX = leftX + 528, chartW = leftW - 556, chartY = stripY + 40, chartH = 44;
+      ctx.font = `600 11px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.muted;
+      ctx.fillText("TICK STABILITY TELEMETRY", chartX, stripY + 26);
+      ctx.textAlign = "right";
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("20.00 TPS", chartX + chartW, stripY + 26);
+      ctx.textAlign = "left";
+
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.09)";
+      ctx.strokeRect(chartX, chartY, chartW, chartH);
+      ctx.strokeStyle = COLORS.white;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const px = chartX + (i / 48) * chartW;
+        // Imperceptible sub-pixel jitter emphasizing rock-solid 20 TPS
+        const wave = Math.sin(i * 0.9 + localT * 6) * 1.1;
+        const py = chartY + chartH * 0.28 + wave;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      ctx.font = `600 12px ${FONT_MONO}`;
+      ctx.fillStyle = "#B4B4BE";
+      ctx.fillText("TARGET: 50.00ms/TICK  ·  ANTI-CHEAT BUDGET: < 0.02ms", chartX, stripY + 98);
+
+      ctx.restore(); // end left panel
+
+      // RIGHT PANEL: 3 Staggered Crisp Specification Callout Cards
+      const callouts = [
+        {
+          num: "01",
+          title: "NATIVE RUST #![no_std] CORE",
+          badge: "zero-heap FFI engine",
+          detail: "Pure stack-allocated combat math executed across a hardened native boundary with zero runtime overhead.",
+          enter: 0.75,
+          focusStart: 0.75,
+          focusEnd: 2.85,
+        },
+        {
+          num: "02",
+          title: "ZERO-GC HOT PATH",
+          badge: "zero per-packet allocation, stable 20 TPS",
+          detail: "Fixed pre-allocated ring buffers keep heavy PvP tick pacing flat with zero JVM garbage-collector spikes.",
+          enter: 2.25,
+          focusStart: 2.85,
+          focusEnd: 4.85,
+        },
+        {
+          num: "03",
+          title: "PACKET-FIRST ENGINE",
+          badge: "PacketEvents · Java 21+",
+          detail: "Intercepts combat frames asynchronously before server-thread execution, strictly decoupled from movement.",
+          enter: 3.75,
+          focusStart: 4.85,
+          focusEnd: 7.5,
+        },
+      ];
+
+      const cardH = 228;
+      const cardGap = 31;
+
+      callouts.forEach((c, idx) => {
+        const cy = panelY + idx * (cardH + cardGap);
+        const ep = springOut(invLerp(c.enter, c.enter + 0.72, localT));
+        const alpha = easeOutCubic(invLerp(c.enter, c.enter + 0.42, localT));
+        const isFocused = localT >= c.focusStart && localT < c.focusEnd;
+        const focusAmt = isFocused
+          ? Math.min(easeOutCubic(invLerp(c.focusStart, c.focusStart + 0.25, localT)), 1)
+          : 0;
+
+        if (alpha <= 0.005) return;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate((1 - ep) * 44, 0);
+
+        chamferRectPath(ctx, rightX, cy, rightW, cardH, 12);
+        ctx.fillStyle = isFocused ? "#161418" : "rgba(18, 18, 22, 0.88)";
+        ctx.fill();
+        ctx.strokeStyle = isFocused ? "rgba(220, 38, 38, 0.56)" : "rgba(244, 244, 245, 0.10)";
+        ctx.lineWidth = isFocused ? 1.5 : 1.1;
+        ctx.stroke();
+
+        // Active crimson left edge bar
+        if (focusAmt > 0.01) {
+          ctx.save();
+          ctx.shadowColor = COLORS.crimson;
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = COLORS.crimson;
+          ctx.fillRect(rightX, cy + 20, 3.5, (cardH - 40) * focusAmt);
+          ctx.restore();
+        }
+
+        // Subtle shimmer sweep on entry
+        const sweepP = invLerp(c.enter + 0.1, c.enter + 0.85, localT);
+        if (sweepP > 0 && sweepP < 1) {
+          ctx.save();
+          chamferRectPath(ctx, rightX, cy, rightW, cardH, 12);
+          ctx.clip();
+          const sx = lerp(rightX - 180, rightX + rightW + 180, sweepP);
+          const sg = ctx.createLinearGradient(sx - 90, cy, sx + 90, cy + cardH);
+          sg.addColorStop(0, "rgba(255,255,255,0)");
+          sg.addColorStop(0.5, "rgba(255,255,255,0.06)");
+          sg.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = sg;
+          ctx.fillRect(rightX, cy, rightW, cardH);
+          ctx.restore();
+        }
+
+        // Index number
+        ctx.font = `700 13px ${FONT_MONO}`;
+        ctx.fillStyle = isFocused ? COLORS.crimsonBright : COLORS.muted;
+        ctx.fillText(`SPEC // ${c.num}`, rightX + 30, cy + 44);
+
+        // Spec Title
+        ctx.font = `800 25px ${FONT_SANS}`;
+        ctx.fillStyle = COLORS.white;
+        ctx.fillText(c.title, rightX + 30, cy + 88);
+
+        // Accent sub-badge line
+        ctx.font = `600 14px ${FONT_MONO}`;
+        ctx.fillStyle = COLORS.crimsonBright;
+        ctx.fillText(c.badge, rightX + 30, cy + 120);
+
+        // Thin rule
+        ctx.fillStyle = "rgba(244, 244, 245, 0.09)";
+        ctx.fillRect(rightX + 30, cy + 140, rightW - 60, 1);
+
+        // Wrapped concise description
+        ctx.font = `400 15px ${FONT_SANS}`;
+        ctx.fillStyle = COLORS.slate;
+        drawWrappedText(ctx, c.detail, rightX + 30, cy + 168, rightW - 60, 22);
+
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function drawHexagon(c, cx, cy, r) {
+      c.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 2;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.closePath();
+    }
+
+    function drawArchNode(cx, cy, w, h, title, sub, crimson, alpha = 1) {
+      if (alpha <= 0.005) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      chamferRectPath(ctx, cx - w / 2, cy - h / 2, w, h, 8);
+      ctx.fillStyle = crimson ? "#160D10" : "#111116";
+      ctx.fill();
+      ctx.strokeStyle = crimson ? "rgba(220, 38, 38, 0.72)" : "rgba(244, 244, 245, 0.18)";
+      ctx.lineWidth = crimson ? 1.5 : 1.15;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `700 14px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText(title, cx, cy - 10);
+      ctx.font = `500 11.5px ${FONT_MONO}`;
+      ctx.fillStyle = crimson ? COLORS.crimsonBright : COLORS.slate;
+      ctx.fillText(sub, cx, cy + 13);
+      ctx.restore();
+    }
+
+    function evalCubicBezier(x0, y0, x1, y1, x2, y2, x3, y3, u) {
+      const m = 1 - u;
+      return [
+        m*m*m*x0 + 3*m*m*u*x1 + 3*m*u*u*x2 + u*u*u*x3,
+        m*m*m*y0 + 3*m*m*u*y1 + 3*m*u*u*y2 + u*u*u*y3,
+      ];
+    }
+
+    function drawWrappedText(c, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let curY = y;
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (c.measureText(test).width > maxWidth && line) {
+          c.fillText(line, x, curY);
+          line = word;
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) c.fillText(line, x, curY);
+    }
+
+    // =========================================================================
+    // SCENE 3 (12.5s - 20.0s): 3D WIREFRAME RAYCAST & COMBAT DETECTION VISUAL
+    // =========================================================================
+    const BOX_EDGES = [
+      [0,1],[1,2],[2,3],[3,0], // bottom
+      [4,5],[5,6],[6,7],[7,4], // top
+      [0,4],[1,5],[2,6],[3,7], // verticals
+    ];
+
+    function makeBoxCorners(cx, cy, cz, hx, hy, hz) {
+      return [
+        [cx - hx, cy - hy, cz - hz],
+        [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy - hy, cz + hz],
+        [cx - hx, cy - hy, cz + hz],
+        [cx - hx, cy + hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz],
+        [cx + hx, cy + hy, cz + hz],
+        [cx - hx, cy + hy, cz + hz],
+      ];
+    }
+
+    // True 3D ray-AABB slab intersection returning { hit, tMin, tMax, point, face }
+    function intersectRayAABB(o, d, bMin, bMax) {
+      let tmin = -Infinity;
+      let tmax = Infinity;
+      let hitAxis = -1;
+      let hitSign = 0;
+
+      for (let i = 0; i < 3; i++) {
+        if (Math.abs(d[i]) < 1e-8) {
+          if (o[i] < bMin[i] || o[i] > bMax[i]) return { hit: false };
+        } else {
+          const inv = 1 / d[i];
+          let t1 = (bMin[i] - o[i]) * inv;
+          let t2 = (bMax[i] - o[i]) * inv;
+          let s1 = -1;
+          if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; s1 = 1; }
+          if (t1 > tmin) {
+            tmin = t1;
+            hitAxis = i;
+            hitSign = s1;
+          }
+          tmax = Math.min(tmax, t2);
+          if (tmin > tmax) return { hit: false };
+        }
+      }
+      if (tmin < 0) return { hit: false };
+      return {
+        hit: true,
+        t: tmin,
+        axis: hitAxis,
+        sign: hitSign,
+        point: [o[0] + d[0] * tmin, o[1] + d[1] * tmin, o[2] + d[2] * tmin],
+      };
+    }
+
+    function project3D(p, camYaw, camPitch, cx, cy, focal, dist) {
+      // Rotate world point by -camYaw around Y, then -camPitch around X
+      const cosY = Math.cos(camYaw), sinY = Math.sin(camYaw);
+      const x1 = p[0] * cosY - p[2] * sinY;
+      const z1 = p[0] * sinY + p[2] * cosY;
+      const cosP = Math.cos(camPitch), sinP = Math.sin(camPitch);
+      const y2 = p[1] * cosP - z1 * sinP;
+      const z2 = p[1] * sinP + z1 * cosP + dist;
+      const s = focal / Math.max(0.25, z2);
+      return { x: cx + x1 * s, y: cy - y2 * s, z: z2, s };
+    }
+
+    function drawWireBox(corners, camYaw, camPitch, cx, cy, focal, dist, color, lineWidth = 1.6, dashed = false) {
+      const proj = corners.map((p) => project3D(p, camYaw, camPitch, cx, cy, focal, dist));
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      if (dashed) ctx.setLineDash([7, 6]);
+      ctx.beginPath();
+      for (const [a, b] of BOX_EDGES) {
+        ctx.moveTo(proj[a].x, proj[a].y);
+        ctx.lineTo(proj[b].x, proj[b].y);
+      }
+      ctx.stroke();
+      ctx.restore();
+      return proj;
+    }
+
+    function renderScene3(t) {
+      const localT = t - 12.5; // 0.0 -> 7.5s
+      const sceneIn = easeOutExpo(invLerp(0, 0.55, localT));
+      const sceneOut = easeInCubic(invLerp(7.08, 7.5, localT));
+      const masterA = 1 - sceneOut;
+
+      // Key simulation event: reach/hitbox violation snap window around 3.6s..5.0s localT (16.1s..17.5s global)
+      const flagWindow = localT >= 3.55 && localT <= 5.15;
+      const flagIntensity = flagWindow
+        ? Math.sin(invLerp(3.55, 5.15, localT) * Math.PI)
+        : 0;
+
+      drawObsidianBackdrop(t, {
+        gridAlpha: 0.035,
+        glowStrength: 0.13 + flagIntensity * 0.14,
+        glowX: 590,
+        glowY: 565,
+        glowRadius: 520,
+      });
+
+      drawHudHeader(t, "03 / 05", "COMBAT DETECTION & 3D RAYCAST", clamp(sceneIn * 1.4) * masterA);
+
+      ctx.save();
+      ctx.globalAlpha = masterA;
+
+      // Viewport Box (Left/Center: 3D Procedural Wireframe Engine)
+      const vpX = 76, vpY = 122, vpW = 1044, vpH = 884;
+      const vpCx = vpX + vpW * 0.51;
+      const vpCy = vpY + vpH * 0.55;
+
+      chamferRectPath(ctx, vpX, vpY, vpW, vpH, 14);
+      ctx.fillStyle = "rgba(12, 12, 16, 0.80)";
+      ctx.fill();
+      ctx.strokeStyle = flagWindow ? `rgba(220, 38, 38, ${(0.24 + flagIntensity * 0.48).toFixed(3)})` : "rgba(244, 244, 245, 0.11)";
+      ctx.lineWidth = flagWindow ? 1.6 : 1.1;
+      ctx.stroke();
+
+      drawCornerBrackets(vpX + 18, vpY + 18, vpW - 36, vpH - 36, 22, "rgba(244, 244, 245, 0.25)", 1.5);
+
+      // Subtle viewport top bar info
+      ctx.font = `600 12px ${FONT_MONO}`;
+      ctx.fillStyle = flagWindow ? COLORS.crimsonBright : COLORS.slate;
+      ctx.fillText(
+        flagWindow ? "●  REAL-TIME RAY-AABB  //  ANOMALY LOCK DETECTED" : "●  REAL-TIME RAY-AABB  //  GEOMETRY SIMULATION",
+        vpX + 42, vpY + 46
+      );
+      ctx.textAlign = "right";
+      ctx.fillStyle = COLORS.muted;
+      ctx.fillText("HITBOX: 0.6 × 1.8 × 0.6m  ·  REWIND WINDOW", vpX + vpW - 42, vpY + 46);
+      ctx.textAlign = "left";
+
+      // Camera parameters
+      const camYaw = 0.52 + localT * 0.34;
+      const camPitch = -0.24 + Math.sin(localT * 0.72) * 0.06;
+      const focal = 1080;
+      const camDist = 6.3;
+
+      ctx.save();
+      chamferRectPath(ctx, vpX + 2, vpY + 2, vpW - 4, vpH - 4, 13);
+      ctx.clip();
+
+      // 3D floor reference grid at y = -1.1
+      const floorY = -1.15;
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.065)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let g = -3; g <= 3; g++) {
+        const a1 = project3D([g * 0.85, floorY, -2.55], camYaw, camPitch, vpCx, vpCy, focal, camDist);
+        const b1 = project3D([g * 0.85, floorY,  2.55], camYaw, camPitch, vpCx, vpCy, focal, camDist);
+        ctx.moveTo(a1.x, a1.y); ctx.lineTo(b1.x, b1.y);
+        const a2 = project3D([-2.55, floorY, g * 0.85], camYaw, camPitch, vpCx, vpCy, focal, camDist);
+        const b2 = project3D([ 2.55, floorY, g * 0.85], camYaw, camPitch, vpCx, vpCy, focal, camDist);
+        ctx.moveTo(a2.x, a2.y); ctx.lineTo(b2.x, b2.y);
+      }
+      ctx.stroke();
+
+      // Primary Minecraft Player AABB centered at origin
+      const hx = 0.48, hy = 1.44, hz = 0.48;
+      const centerY = floorY + hy;
+      const bMin = [-hx, centerY - hy, -hz];
+      const bMax = [ hx, centerY + hy,  hz];
+
+      // Ghost rewind hitbox trailing behind (demonstrating lag-comp rewind!)
+      const rewindX = -0.58 * Math.cos(localT * 1.15) - 0.18;
+      const rewindZ = -0.45 * Math.sin(localT * 1.15) - 0.12;
+      const ghostCorners = makeBoxCorners(rewindX, centerY, rewindZ, hx, hy, hz);
+      drawWireBox(ghostCorners, camYaw, camPitch, vpCx, vpCy, focal, camDist, "rgba(220, 38, 38, 0.28)", 1.2, true);
+
+      // Velocity swept-AABB motion arc vector linking rewind ghost -> live hitbox
+      const gTop = project3D([rewindX, floorY + 0.02, rewindZ], camYaw, camPitch, vpCx, vpCy, focal, camDist);
+      const lTop = project3D([0, floorY + 0.02, 0], camYaw, camPitch, vpCx, vpCy, focal, camDist);
+      ctx.save();
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.42)";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(gTop.x, gTop.y);
+      ctx.lineTo(lTop.x, lTop.y);
+      ctx.stroke();
+      ctx.restore();
+
+      // Articulated minimalist player geometry inside the AABB (head, torso, legs, arms)
+      const headBox  = makeBoxCorners(0, floorY + 2.48, 0, 0.30, 0.30, 0.30);
+      const torsoBox = makeBoxCorners(0, floorY + 1.62, 0, 0.28, 0.50, 0.15);
+      const legLBox  = makeBoxCorners(-0.14, floorY + 0.56, 0.04, 0.13, 0.54, 0.13);
+      const legRBox  = makeBoxCorners( 0.14, floorY + 0.56, -0.04, 0.13, 0.54, 0.13);
+      const armLBox  = makeBoxCorners(-0.41, floorY + 1.62, -0.04, 0.11, 0.48, 0.11);
+      const armRBox  = makeBoxCorners( 0.41, floorY + 1.62,  0.05, 0.11, 0.48, 0.11);
+
+      const skelColor = flagWindow ? "rgba(244, 244, 245, 0.42)" : "rgba(244, 244, 245, 0.26)";
+      drawWireBox(legLBox, camYaw, camPitch, vpCx, vpCy, focal, camDist, skelColor, 1.0);
+      drawWireBox(legRBox, camYaw, camPitch, vpCx, vpCy, focal, camDist, skelColor, 1.0);
+      drawWireBox(armLBox, camYaw, camPitch, vpCx, vpCy, focal, camDist, skelColor, 1.0);
+      drawWireBox(armRBox, camYaw, camPitch, vpCx, vpCy, focal, camDist, skelColor, 1.0);
+      drawWireBox(torsoBox, camYaw, camPitch, vpCx, vpCy, focal, camDist, skelColor, 1.15);
+      drawWireBox(headBox, camYaw, camPitch, vpCx, vpCy, focal, camDist, "rgba(244, 244, 245, 0.55)", 1.35);
+
+      // Primary AABB wireframe hitbox
+      const mainCorners = makeBoxCorners(0, centerY, 0, hx, hy, hz);
+      const mainProj = drawWireBox(
+        mainCorners, camYaw, camPitch, vpCx, vpCy, focal, camDist,
+        flagWindow ? "rgba(239, 68, 68, 0.92)" : "rgba(244, 244, 245, 0.86)",
+        flagWindow ? 2.2 : 1.75
+      );
+
+      // Crisp corner vertices on main AABB
+      ctx.fillStyle = flagWindow ? COLORS.crimsonBright : COLORS.white;
+      for (const p of mainProj) {
+        ctx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5);
+      }
+
+      // Target eye-level horizontal band ring inside hitbox
+      const eyeY = floorY + 2.52;
+      const eyeRing = [
+        project3D([-hx, eyeY, -hz], camYaw, camPitch, vpCx, vpCy, focal, camDist),
+        project3D([ hx, eyeY, -hz], camYaw, camPitch, vpCx, vpCy, focal, camDist),
+        project3D([ hx, eyeY,  hz], camYaw, camPitch, vpCx, vpCy, focal, camDist),
+        project3D([-hx, eyeY,  hz], camYaw, camPitch, vpCx, vpCy, focal, camDist),
+      ];
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(eyeRing[0].x, eyeRing[0].y);
+      for (let i = 1; i < 4; i++) ctx.lineTo(eyeRing[i].x, eyeRing[i].y);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Orbiting Attacker Eye Origin + Real 3D Raycast Vector
+      const eyeAngle = 0.72 + localT * 0.44;
+      const eyeDist = flagWindow ? 2.48 : 2.15;
+      const eyeOrigin = [
+        Math.cos(eyeAngle) * eyeDist,
+        floorY + 2.02 + Math.sin(localT * 1.6) * 0.16,
+        Math.sin(eyeAngle) * eyeDist,
+      ];
+
+      // Aim vector sweeps cleanly and snaps straight to target upper torso/head during lock window
+      const aimTarget = flagWindow
+        ? [0.06, floorY + 2.38, -0.02]
+        : [Math.sin(localT * 2.1) * 0.24, floorY + 1.85 + Math.cos(localT * 1.7) * 0.36, Math.cos(localT * 1.5) * 0.18];
+
+      const dx = aimTarget[0] - eyeOrigin[0];
+      const dy = aimTarget[1] - eyeOrigin[1];
+      const dz = aimTarget[2] - eyeOrigin[2];
+      const dLen = Math.hypot(dx, dy, dz);
+      const rayDir = [dx / dLen, dy / dLen, dz / dLen];
+      const hit = intersectRayAABB(eyeOrigin, rayDir, bMin, bMax);
+
+      // Highlight struck face quad!
+      if (hit.hit) {
+        const fQuads = {
+          "0,-1": [0, 3, 7, 4],
+          "0,1":  [1, 2, 6, 5],
+          "1,-1": [0, 1, 2, 3],
+          "1,1":  [4, 5, 6, 7],
+          "2,-1": [0, 1, 5, 4],
+          "2,1":  [3, 2, 6, 7],
+        };
+        const q = fQuads[`${hit.axis},${hit.sign}`];
+        if (q) {
+          ctx.save();
+          ctx.fillStyle = flagWindow ? "rgba(220, 38, 38, 0.20)" : "rgba(244, 244, 245, 0.08)";
+          ctx.strokeStyle = flagWindow ? "rgba(239, 68, 68, 0.72)" : "rgba(244, 244, 245, 0.28)";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(mainProj[q[0]].x, mainProj[q[0]].y);
+          for (let i = 1; i < 4; i++) ctx.lineTo(mainProj[q[i]].x, mainProj[q[i]].y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      const eyeP = project3D(eyeOrigin, camYaw, camPitch, vpCx, vpCy, focal, camDist);
+      const endWorld = hit.hit ? hit.point : aimTarget;
+      const endP = project3D(endWorld, camYaw, camPitch, vpCx, vpCy, focal, camDist);
+
+      // Raycast beam
+      ctx.save();
+      ctx.shadowColor = COLORS.crimson;
+      ctx.shadowBlur = flagWindow ? 20 : 12;
+      ctx.strokeStyle = flagWindow ? COLORS.crimsonBright : COLORS.white;
+      ctx.lineWidth = flagWindow ? 3 : 2.1;
+      ctx.beginPath();
+      ctx.moveTo(eyeP.x, eyeP.y);
+      ctx.lineTo(endP.x, endP.y);
+      ctx.stroke();
+      ctx.restore();
+
+      // Faint extended miss trace past intersection
+      const farWorld = [
+        eyeOrigin[0] + rayDir[0] * 3.1,
+        eyeOrigin[1] + rayDir[1] * 3.1,
+        eyeOrigin[2] + rayDir[2] * 3.1,
+      ];
+      const farP = project3D(farWorld, camYaw, camPitch, vpCx, vpCy, focal, camDist);
+      ctx.save();
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.24)";
+      ctx.setLineDash([4, 6]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(endP.x, endP.y);
+      ctx.lineTo(farP.x, farP.y);
+      ctx.stroke();
+      ctx.restore();
+
+      // Attacker Eye Origin diamond node + reticle rings
+      ctx.save();
+      ctx.translate(eyeP.x, eyeP.y);
+      ctx.strokeStyle = "rgba(244, 244, 245, 0.45)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = COLORS.white;
+      ctx.beginPath();
+      ctx.moveTo(0, -6); ctx.lineTo(6, 0); ctx.lineTo(0, 6); ctx.lineTo(-6, 0); ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Label Eye Origin
+      ctx.font = `600 11px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("EYE ORIGIN", eyeP.x - 32, eyeP.y - 22);
+
+      // Intersection impact marker & pulse ring on hitbox face
+      if (hit.hit) {
+        const pulse = (localT * 2.2) % 1;
+        ctx.save();
+        ctx.translate(endP.x, endP.y);
+        ctx.strokeStyle = `rgba(220, 38, 38, ${((1 - pulse) * 0.85).toFixed(3)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, 6 + pulse * 34, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Razor intersection diamond
+        ctx.shadowColor = COLORS.crimson;
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = COLORS.crimson;
+        ctx.beginPath();
+        ctx.moveTo(0, -8); ctx.lineTo(8, 0); ctx.lineTo(0, 8); ctx.lineTo(-8, 0); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = COLORS.pureWhite;
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Compute clean telemetry readouts synced to simulation
+      const simDist = flagWindow ? lerp(3.04, 3.412, flagIntensity) : (hit.hit ? hit.t + 1.12 : 2.94);
+      const simYawDelta = flagWindow ? 0.08 + Math.abs(Math.sin(localT * 9)) * 0.04 : 0.42 + Math.abs(Math.sin(localT * 3)) * 0.7;
+
+      // Floating bottom telemetry bar inside 3D viewport
+      const barY = vpY + vpH - 84;
+      ctx.fillStyle = "rgba(10, 10, 12, 0.86)";
+      chamferRectPath(ctx, vpX + 24, barY, vpW - 48, 60, 8);
+      ctx.fill();
+      ctx.strokeStyle = flagWindow ? "rgba(220, 38, 38, 0.55)" : "rgba(244, 244, 245, 0.10)";
+      ctx.stroke();
+
+      const stats = [
+        { k: "RAY DIST", v: `${simDist.toFixed(3)}m`, hi: flagWindow },
+        { k: "AIM ΔYAW", v: `${simYawDelta.toFixed(2)}°`, hi: false },
+        { k: "INTERSECT", v: hit.hit ? "HIT" : "MISS", hi: hit.hit && flagWindow },
+        { k: "REWIND", v: `-42 ms`, hi: false },
+        { k: "VERDICT", v: flagWindow ? "FLAGGED" : "VERIFIED", hi: flagWindow },
+      ];
+      const cellW = (vpW - 48) / stats.length;
+      stats.forEach((st, i) => {
+        const sx = vpX + 24 + i * cellW + 22;
+        if (i > 0) {
+          ctx.fillStyle = "rgba(244, 244, 245, 0.08)";
+          ctx.fillRect(vpX + 24 + i * cellW, barY + 14, 1, 32);
+        }
+        ctx.font = `600 10px ${FONT_MONO}`;
+        ctx.fillStyle = COLORS.muted;
+        ctx.fillText(st.k, sx, barY + 23);
+        ctx.font = `700 16px ${FONT_MONO}`;
+        ctx.fillStyle = st.hi ? COLORS.crimsonBright : COLORS.white;
+        ctx.fillText(st.v, sx, barY + 45);
+      });
+
+      ctx.restore(); // end viewport clip
+
+      // RIGHT SIDE: 6 Staggered Combat Module Telemetry Cards
+      const rightX = vpX + vpW + 40;
+      const rightW = W - 76 - rightX;
+
+      ctx.font = `600 13px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.crimsonBright;
+      ctx.fillText("///  COMBAT MODULES ACTIVE", rightX, 146);
+      ctx.font = `800 32px ${FONT_SANS}`;
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("Multi-Layer Detection Suite", rightX, 186);
+
+      const modules = [
+        { name: "Reach & Hitbox",                  sub: "3D Ray-AABB · Rewind Compensation",  tag: "GEOMETRY" },
+        { name: "Aim A–D Forensics",               sub: "Yaw/Pitch GCD · Snap Statistical",   tag: "KINEMATICS" },
+        { name: "Velocity Swept-AABB",             sub: "Knockback Vector & Edge Collision",  tag: "PHYSICS" },
+        { name: "KillAura / SwitchAura",           sub: "Multi-Target Switching & Cadence",   tag: "COMBAT" },
+        { name: "Crystal & Anchor Meta",           sub: "End Crystal & Respawn Anchor Timing", tag: "META" },
+        { name: "MaceSwap · AutoTotem · BadCombat", sub: "1.21 Mace · Tick-Order Integrity",  tag: "PROTOCOL" },
+      ];
+
+      const cardStartY = 224;
+      const cardH = 114;
+      const cardGap = 19;
+      const activeIdx = Math.floor(localT / 1.2) % modules.length;
+
+      modules.forEach((m, i) => {
+        const enterT = 0.25 + i * 0.28;
+        const ep = springOut(invLerp(enterT, enterT + 0.62, localT));
+        const alpha = easeOutCubic(invLerp(enterT, enterT + 0.35, localT));
+        if (alpha <= 0.005) return;
+
+        const cy = cardStartY + i * (cardH + cardGap);
+        const focused = (flagWindow && i === 0) || (!flagWindow && i === activeIdx);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate((1 - ep) * 42, 0);
+
+        chamferRectPath(ctx, rightX, cy, rightW, cardH, 10);
+        ctx.fillStyle = focused ? "#181316" : "rgba(18, 18, 22, 0.88)";
+        ctx.fill();
+        ctx.strokeStyle = focused ? "rgba(220, 38, 38, 0.60)" : "rgba(244, 244, 245, 0.10)";
+        ctx.lineWidth = focused ? 1.45 : 1.05;
+        ctx.stroke();
+
+        // Thin left status notch
+        ctx.fillStyle = focused ? COLORS.crimson : "rgba(244, 244, 245, 0.18)";
+        ctx.fillRect(rightX, cy + 16, 3.5, cardH - 32);
+
+        // Module Name & Tag
+        ctx.font = `700 22px ${FONT_SANS}`;
+        ctx.fillStyle = COLORS.white;
+        ctx.fillText(m.name, rightX + 26, cy + 44);
+
+        ctx.textAlign = "right";
+        ctx.font = `600 10.5px ${FONT_MONO}`;
+        ctx.fillStyle = focused ? COLORS.crimsonBright : COLORS.muted;
+        ctx.fillText(m.tag, rightX + rightW - 22, cy + 38);
+        ctx.textAlign = "left";
+
+        ctx.font = `500 13.5px ${FONT_MONO}`;
+        ctx.fillStyle = COLORS.slate;
+        ctx.fillText(m.sub, rightX + 26, cy + 72);
+
+        // Minimalist telemetry bar meter at bottom of card
+        const meterW = rightW - 52;
+        const meterY = cy + 92;
+        ctx.fillStyle = "rgba(244, 244, 245, 0.08)";
+        ctx.fillRect(rightX + 26, meterY, meterW, 3);
+        const fillRatio = focused
+          ? 0.58 + 0.34 * (0.5 + 0.5 * Math.sin(localT * 5.2 + i))
+          : 0.28 + 0.14 * (0.5 + 0.5 * Math.sin(localT * 2.4 + i * 1.1));
+        ctx.fillStyle = focused ? COLORS.crimson : "rgba(244, 244, 245, 0.42)";
+        ctx.fillRect(rightX + 26, meterY, meterW * fillRatio, 3);
+
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // SCENE 4 (20.0s - 25.5s): COMPATIBILITY & PRECISION
+    // =========================================================================
+    function renderScene4(t) {
+      const localT = t - 20.0; // 0.0 -> 5.5s
+      const sceneIn = easeOutExpo(invLerp(0, 0.55, localT));
+      const sceneOut = easeInCubic(invLerp(5.05, 5.5, localT));
+      const masterA = 1 - sceneOut;
+
+      drawObsidianBackdrop(t, {
+        gridAlpha: 0.036,
+        glowStrength: 0.12,
+        glowX: W * 0.5,
+        glowY: H * 0.42,
+        glowRadius: 680,
+      });
+
+      drawHudHeader(t, "04 / 05", "COMPATIBILITY & PRECISION", clamp(sceneIn * 1.4) * masterA);
+
+      ctx.save();
+      ctx.globalAlpha = masterA;
+
+      // Headline
+      const hp = easeOutExpo(invLerp(0.08, 0.62, localT));
+      ctx.save();
+      ctx.globalAlpha = masterA * hp;
+      ctx.textAlign = "center";
+      ctx.font = `600 15px ${FONT_MONO}`;
+      ctx.fillStyle = COLORS.crimsonBright;
+      drawTrackedText(ctx, "PLATFORM MATRIX  ·  REGION-SAFE SCHEDULING", W / 2, 166 + (1 - hp) * 14, 3, COLORS.crimsonBright);
+      ctx.font = `800 50px ${FONT_SANS}`;
+      ctx.fillStyle = COLORS.white;
+      ctx.fillText("Built for Modern High-Tick Networks", W / 2, 224 + (1 - hp) * 18);
+      ctx.restore();
+
+      // Horizontal Platform Badges with Synchronized Light Sweep
+      const platforms = [
+        { name: "PAPER",  sub: "Async Paper API · Production Ready", icon: "paper" },
+        { name: "PURPUR", sub: "High-Performance Fork Optimized",    icon: "purpur" },
+        { name: "FOLIA",  sub: "Multi-Region Threading Native",      icon: "folia" },
+      ];
+      const badgeW = 468, badgeH = 192, badgeGap = 38;
+      const totalBW = badgeW * 3 + badgeGap * 2;
+      const startBX = (W - totalBW) / 2;
+      const badgeY = 304;
+
+      // Continuous sweeping beam crossing left->right across all 3 badges (0.6s -> 2.4s)
+      const sweepGlobalX = lerp(startBX - 240, startBX + totalBW + 240, easeInOutCubic(invLerp(0.9, 2.55, localT)));
+
+      platforms.forEach((p, idx) => {
+        const enter = 0.25 + idx * 0.22;
+        const sp = springOut(invLerp(enter, enter + 0.66, localT));
+        const alpha = easeOutCubic(invLerp(enter, enter + 0.36, localT));
+        if (alpha <= 0.005) return;
+
+        const bx = startBX + idx * (badgeW + badgeGap);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(0, (1 - sp) * 30);
+
+        chamferRectPath(ctx, bx, badgeY, badgeW, badgeH, 14);
+        ctx.fillStyle = "rgba(18, 18, 22, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(244, 244, 245, 0.14)";
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+
+        // Top subtle specular edge
+        ctx.fillStyle = "rgba(244, 244, 245, 0.22)";
+        ctx.fillRect(bx + 22, badgeY + 0.5, badgeW - 44, 1);
+
+        // Synchronized specular light sweep clipped inside each badge
+        if (localT >= 0.85 && localT <= 2.65) {
+          ctx.save();
+          chamferRectPath(ctx, bx, badgeY, badgeW, badgeH, 14);
+          ctx.clip();
+          const sg = ctx.createLinearGradient(sweepGlobalX - 110, badgeY, sweepGlobalX + 110, badgeY + badgeH);
+          sg.addColorStop(0, "rgba(255,255,255,0)");
+          sg.addColorStop(0.5, "rgba(244,244,245,0.11)");
+          sg.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = sg;
+          ctx.fillRect(bx, badgeY, badgeW, badgeH);
+          ctx.restore();
+        }
+
+        // Minimalist geometric vector emblem per platform (zero emoji!)
+        drawPlatformIcon(p.icon, bx + 54, badgeY + badgeH / 2);
+
+        // Platform Wordmark
+        ctx.textAlign = "left";
+        ctx.font = `800 38px ${FONT_SANS}`;
+        drawTrackedTextLeft(ctx, p.name, bx + 106, badgeY + 90, 6, COLORS.white);
+        ctx.font = `500 13px ${FONT_MONO}`;
+        ctx.fillStyle = COLORS.slate;
+        ctx.fillText(p.sub, bx + 106, badgeY + 128);
+
+        // Crisp crimson tiny corner square indicator
+        ctx.fillStyle = COLORS.crimson;
+        ctx.fillRect(bx + badgeW - 26, badgeY + 20, 6, 6);
+
+        ctx.restore();
+      });
+
+      // Version Range Bar: MINECRAFT 1.20 — 1.21.11+
+      const verP = easeOutExpo(invLerp(0.82, 1.48, localT));
+      if (verP > 0.005) {
+        const vy = 558;
+        ctx.save();
+        ctx.globalAlpha = verP;
+
+        const barW = 1040 * verP;
+        ctx.fillStyle = "rgba(244, 244, 245, 0.12)";
+        ctx.fillRect(W / 2 - barW / 2, vy + 34, barW, 2);
+        // Crimson endpoint caps
+        ctx.fillStyle = COLORS.crimson;
+        ctx.fillRect(W / 2 - barW / 2, vy + 30, 3, 10);
+        ctx.fillRect(W / 2 + barW / 2 - 3, vy + 30, 3, 10);
+
+        ctx.textAlign = "center";
+        ctx.font = `800 30px ${FONT_MONO}`;
+        drawTrackedText(ctx, "MINECRAFT  1.20 — 1.21.11+", W / 2, vy + 12, 4, COLORS.white);
+
+        const versions = ["1.20", "1.20.4", "1.20.6", "1.21", "1.21.4", "1.21.8", "1.21.11+"];
+        ctx.font = `500 13px ${FONT_MONO}`;
+        versions.forEach((v, idx) => {
+          const vx = lerp(W / 2 - 480, W / 2 + 480, idx / (versions.length - 1));
+          ctx.fillStyle = idx === versions.length - 1 ? COLORS.crimsonBright : COLORS.muted;
+          ctx.fillRect(vx - 1, vy + 31, 2, 8);
+          ctx.fillText(v, vx, vy + 62);
+        });
+
+        ctx.restore();
+      }
+
+      // Minimalist Mock Terminal / Alert Strip typing out a VNIAC flag sample cleanly
+      const termP = easeOutExpo(invLerp(1.25, 1.85, localT));
+      if (termP > 0.005) {
+        const tx = (W - 1480) / 2;
+        const ty = 690;
+        const tw = 1480;
+        const th = 278;
+
+        ctx.save();
+        ctx.globalAlpha = termP;
+        ctx.translate(0, (1 - termP) * 24);
+
+        chamferRectPath(ctx, tx, ty, tw, th, 12);
+        ctx.fillStyle = "#101014";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(244, 244, 245, 0.14)";
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        // Top subtle terminal header
+        ctx.fillStyle = "rgba(244, 244, 245, 0.04)";
+        ctx.fillRect(tx + 1, ty + 1, tw - 2, 42);
+        ctx.strokeStyle = "rgba(244, 244, 245, 0.08)";
+        ctx.beginPath();
+        ctx.moveTo(tx, ty + 43);
+        ctx.lineTo(tx + tw, ty + 43);
+        ctx.stroke();
+
+        // 3 minimalist dots (1 crimson + 2 slate)
+        ctx.fillStyle = COLORS.crimson;
+        ctx.beginPath(); ctx.arc(tx + 28, ty + 22, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(244, 244, 245, 0.22)";
+        ctx.beginPath(); ctx.arc(tx + 46, ty + 22, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tx + 64, ty + 22, 4.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = `600 12.5px ${FONT_MONO}`;
+        ctx.fillStyle = COLORS.slate;
+        ctx.textAlign = "left";
+        ctx.fillText("vniac-audit  //  alert-stream  (live flag sample)", tx + 88, ty + 26.5);
+        ctx.textAlign = "right";
+        ctx.fillStyle = COLORS.muted;
+        ctx.fillText("COMBAT-ONLY  ·  ZERO-GC", tx + tw - 26, ty + 26.5);
+        ctx.textAlign = "left";
+
+        // Typewriter lines (pure deterministic function of localT!)
+        const lines = [
+          {
+            segments: [
+              { text: "[VNIAC] ", color: COLORS.crimsonBright, bold: true },
+              { text: "Player_07 failed ", color: COLORS.slate },
+              { text: "ReachA ", color: COLORS.white, bold: true },
+              { text: "[VL 4/12]  ", color: COLORS.crimsonBright },
+              { text: "dist=3.412m  max=3.020m  ping=42ms", color: COLORS.white },
+            ],
+            y: ty + 104,
+            start: 1.50,
+            speed: 52,
+          },
+          {
+            segments: [
+              { text: "  ├─ ", color: COLORS.muted },
+              { text: "core: #![no_std] · rewind=-42ms · swept_aabb=MISS · action=", color: COLORS.slate },
+              { text: "FLAGGED", color: COLORS.crimsonBright, bold: true },
+            ],
+            y: ty + 158,
+            start: 2.48,
+            speed: 62,
+          },
+          {
+            segments: [
+              { text: "  └─ ", color: COLORS.muted },
+              { text: "frame: 0.008ms · alloc=0B · tps=20.00 · scheduler=", color: COLORS.slate },
+              { text: "FOLIA-REGION", color: COLORS.white, bold: true },
+            ],
+            y: ty + 212,
+            start: 3.28,
+            speed: 66,
+          },
+        ];
+
+        ctx.font = `500 22px ${FONT_MONO}`;
+        let cursorX = tx + 40;
+        let cursorY = lines[0].y;
+        let showCursor = true;
+
+        for (const ln of lines) {
+          if (localT < ln.start) break;
+          const totalChars = ln.segments.reduce((s, seg) => s + seg.text.length, 0);
+          const visible = Math.floor((localT - ln.start) * ln.speed);
+          let rem = Math.min(totalChars, Math.max(0, visible));
+          let x = tx + 40;
+
+          for (const seg of ln.segments) {
+            if (rem <= 0) break;
+            const chunk = seg.text.slice(0, rem);
+            ctx.font = `${seg.bold ? 700 : 500} 22px ${FONT_MONO}`;
+            ctx.fillStyle = seg.color;
+            ctx.fillText(chunk, x, ln.y);
+            x += ctx.measureText(chunk).width;
+            rem -= chunk.length;
+          }
+
+          cursorX = x + 4;
+          cursorY = ln.y;
+          showCursor = visible < totalChars || Math.floor(localT * 2.6) % 2 === 0;
+        }
+
+        if (localT >= 1.65 && showCursor) {
+          ctx.fillStyle = COLORS.crimson;
+          ctx.fillRect(cursorX, cursorY - 19, 11, 24);
+        }
+
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function drawTrackedTextLeft(c, text, x, y, tracking, fillStyle) {
+      c.save();
+      c.fillStyle = fillStyle;
+      c.textAlign = "left";
+      let cx = x;
+      for (const ch of text) {
+        c.fillText(ch, cx, y);
+        cx += c.measureText(ch).width + tracking;
+      }
+      c.restore();
+    }
+
+    function drawPlatformIcon(kind, cx, cy) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = COLORS.white;
+      ctx.lineWidth = 2;
+
+      if (kind === "paper") {
+        // Minimalist folded document vector
+        ctx.beginPath();
+        ctx.moveTo(-16, -22); ctx.lineTo(8, -22); ctx.lineTo(18, -12);
+        ctx.lineTo(18, 22); ctx.lineTo(-16, 22); ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(8, -22); ctx.lineTo(8, -12); ctx.lineTo(18, -12);
+        ctx.stroke();
+        ctx.fillStyle = COLORS.crimson;
+        ctx.fillRect(-9, 1, 18, 2.5);
+        ctx.fillStyle = "rgba(244,244,245,0.45)";
+        ctx.fillRect(-9, 9, 12, 2);
+      } else if (kind === "purpur") {
+        // Minimalist faceted diamond prism
+        ctx.beginPath();
+        ctx.moveTo(0, -23); ctx.lineTo(20, 0); ctx.lineTo(0, 23); ctx.lineTo(-20, 0); ctx.closePath();
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(244,244,245,0.35)";
+        ctx.beginPath();
+        ctx.moveTo(0, -23); ctx.lineTo(0, 23);
+        ctx.moveTo(-20, 0); ctx.lineTo(20, 0);
+        ctx.stroke();
+        ctx.fillStyle = COLORS.crimson;
+        ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
+      } else if (kind === "folia") {
+        // Multi-region hexagonal cluster (region-threaded motif)
+        const offsets = [[0, -11], [-11, 8], [11, 8]];
+        offsets.forEach(([ox, oy], i) => {
+          drawHexagon(ctx, ox, oy, 11.5);
+          ctx.strokeStyle = i === 0 ? COLORS.crimson : COLORS.white;
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // SCENE 5 (25.5s - 30.0s): FINALE LOCKUP
+    // =========================================================================
+    function renderScene5(t) {
+      const localT = t - 25.5; // 0.0 -> 4.5s
+      const zoomP = easeOutQuint(invLerp(0, 1.55, localT));
+      const scale = lerp(1.22, 1.0, zoomP);
+      const fadeIn = easeOutCubic(invLerp(0, 0.45, localT));
+      const fadeOut = 1 - easeInOutCubic(invLerp(3.75, 4.45, localT));
+      const masterA = fadeIn * fadeOut;
+
+      const glowPulse = 0.65 + 0.35 * Math.sin(localT * 3.1);
+
+      drawObsidianBackdrop(t, {
+        gridAlpha: 0.028 * masterA,
+        glowStrength: 0.20 * masterA * (0.75 + 0.25 * glowPulse),
+        glowX: W / 2,
+        glowY: H / 2 - 20,
+        glowRadius: 760,
+      });
+
+      // Expanding delicate radial pulse rings once on arrival
+      if (localT < 2.2) {
+        for (let r = 0; r < 2; r++) {
+          const rp = easeOutExpo(invLerp(r * 0.22, 1.8 + r * 0.22, localT));
+          if (rp > 0 && rp < 1) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(220, 38, 38, ${((1 - rp) * 0.28 * masterA).toFixed(4)})`;
+            ctx.lineWidth = lerp(2, 0.6, rp);
+            ctx.beginPath();
+            ctx.arc(W / 2, H / 2 - 36, lerp(120, 620, rp), 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+
+      ctx.save();
+      ctx.globalAlpha = masterA;
+
+      // Subtle architectural framing brackets
+      drawCornerBrackets(72, 56, W - 144, H - 112, 24, "rgba(244, 244, 245, 0.16)", 1.3);
+
+      // Official Centered Shield-V + VNIAC Logo Lockup
+      const barProg = easeOutExpo(invLerp(0.18, 0.95, localT));
+      drawVniacLogoLockup(ctx, W / 2, H / 2 - 54, 1.48 * scale, {
+        strokeProg: 1,
+        fillAlpha: 1,
+        vProg: 1,
+        splitOffset: 0,
+        emblemOffsetX: 0,
+        emblemScale: 1,
+        wordAlpha: 1,
+        letterProgFn: () => 1,
+        barProg,
+        barPulse: glowPulse,
+      });
+
+      // Expanding hairline rule under logo
+      const ruleP = easeOutExpo(invLerp(0.45, 1.35, localT));
+      const ruleW = 580 * ruleP;
+      ctx.fillStyle = "rgba(244, 244, 245, 0.18)";
+      ctx.fillRect(W / 2 - ruleW / 2, H / 2 + 86, ruleW, 1);
+      ctx.fillStyle = COLORS.crimson;
+      ctx.fillRect(W / 2 - 22 * ruleP, H / 2 + 85, 44 * ruleP, 3);
+
+      // Subtitle: v2.2.0 — PRECISION WITHOUT COMPROMISE
+      const subP = easeOutCubic(invLerp(0.62, 1.25, localT));
+      ctx.save();
+      ctx.globalAlpha = masterA * subP;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `700 22px ${FONT_MONO}`;
+      drawTrackedText(ctx, "v2.2.0  —  PRECISION WITHOUT COMPROMISE", W / 2, H / 2 + 132 + (1 - subP) * 14, 5.2, COLORS.white);
+      ctx.restore();
+
+      // Subtle footer credit: Developed by Bakicode · MADOEZVN
+      const credP = easeOutCubic(invLerp(0.95, 1.6, localT));
+      ctx.save();
+      ctx.globalAlpha = masterA * credP;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `500 14px ${FONT_MONO}`;
+      drawTrackedText(ctx, "Developed by Bakicode · MADOEZVN", W / 2, H - 108, 2.2, COLORS.slate);
+      ctx.restore();
+
+      ctx.restore();
+
+      // Clean final obsidian fade-out into exact #0A0A0C
+      if (localT > 3.75) {
+        const blackOut = easeInOutCubic(invLerp(3.75, 4.46, localT));
+        ctx.fillStyle = `rgba(10, 10, 12, ${blackOut.toFixed(4)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    // =========================================================================
+    // MASTER DETERMINISTIC RENDER FUNCTION: renderFrame(t)
+    // =========================================================================
+    function renderFrame(tRaw) {
+      const t = clamp(tRaw, 0, DURATION);
+      if (t < 5.0) {
+        renderScene1(t);
+      } else if (t < 12.5) {
+        renderScene2(t);
+      } else if (t < 20.0) {
+        renderScene3(t);
+      } else if (t < 25.5) {
+        renderScene4(t);
+      } else {
+        renderScene5(t);
+      }
+    }
+
+    // =========================================================================
+    // PROCEDURAL WEB AUDIO API SOUNDTRACK & SFX ENGINE (ZERO EXTERNAL FILES)
+    // =========================================================================
+    const AudioEngine = {
+      ctx: null,
+      masterGain: null,
+      muteGain: null,
+      exportGain: null,
+      mediaDest: null,
+      compressor: null,
+      noiseBuffer: null,
+      activeNodes: [],
+      muted: false,
+      unlocked: false,
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.value = -14;
+          this.compressor.knee.value = 18;
+          this.compressor.ratio.value = 6;
+          this.compressor.attack.value = 0.005;
+          this.compressor.release.value = 0.16;
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.88;
+
+          this.muteGain = this.ctx.createGain();
+          this.muteGain.gain.value = this.muted ? 0 : 1;
+
+          this.exportGain = this.ctx.createGain();
+          this.exportGain.gain.value = 1;
+
+          this.mediaDest = this.ctx.createMediaStreamDestination();
+
+          this.masterGain.connect(this.compressor);
+          this.compressor.connect(this.muteGain);
+          this.muteGain.connect(this.ctx.destination);
+          this.compressor.connect(this.exportGain);
+          this.exportGain.connect(this.mediaDest);
+
+          // Pre-build 2-second white noise buffer
+          const len = this.ctx.sampleRate * 2;
+          this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = this.noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        }
+        return true;
+      },
+
+      async unlock() {
+        if (!this.ensureContext()) return false;
+        if (this.ctx.state === "suspended") {
+          try { await this.ctx.resume(); } catch { return false; }
+        }
+        this.unlocked = this.ctx.state === "running";
+        return this.unlocked;
+      },
+
+      setMuted(m) {
+        this.muted = m;
+        if (this.muteGain && this.ctx) {
+          this.muteGain.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.02);
+        }
+      },
+
+      stopAll() {
+        for (const node of this.activeNodes) {
+          try { node.stop(); } catch {}
+          try { node.disconnect(); } catch {}
+        }
+        this.activeNodes = [];
+      },
+
+      track(node) {
+        this.activeNodes.push(node);
+        return node;
+      },
+
+      // ---- Reusable Synth Primitives ----
+      playSubDrop(absT, startFreq = 78, endFreq = 29, dur = 1.4, vol = 0.65) {
+        const ac = this.ctx;
+        const osc = this.track(ac.createOscillator());
+        const g = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(startFreq, absT);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), absT + dur * 0.72);
+        g.gain.setValueAtTime(0.0001, absT);
+        g.gain.linearRampToValueAtTime(vol, absT + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, absT + dur);
+        osc.connect(g); g.connect(this.masterGain);
+        osc.start(absT); osc.stop(absT + dur + 0.05);
+
+        // Soft punch harmonic layer
+        const punch = this.track(ac.createOscillator());
+        const pg = ac.createGain();
+        punch.type = "triangle";
+        punch.frequency.setValueAtTime(startFreq * 2.1, absT);
+        punch.frequency.exponentialRampToValueAtTime(42, absT + 0.22);
+        pg.gain.setValueAtTime(0.0001, absT);
+        pg.gain.linearRampToValueAtTime(vol * 0.34, absT + 0.006);
+        pg.gain.exponentialRampToValueAtTime(0.0001, absT + 0.26);
+        punch.connect(pg); pg.connect(this.masterGain);
+        punch.start(absT); punch.stop(absT + 0.3);
+      },
+
+      playWhoosh(absT, dur = 0.65, fStart = 220, fPeak = 2100, fEnd = 280, vol = 0.16) {
+        const ac = this.ctx;
+        const src = this.track(ac.createBufferSource());
+        src.buffer = this.noiseBuffer;
+        src.loop = true;
+
+        const filt = ac.createBiquadFilter();
+        filt.type = "bandpass";
+        filt.Q.value = 1.8;
+        filt.frequency.setValueAtTime(fStart, absT);
+        filt.frequency.exponentialRampToValueAtTime(fPeak, absT + dur * 0.55);
+        filt.frequency.exponentialRampToValueAtTime(fEnd, absT + dur);
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, absT);
+        g.gain.linearRampToValueAtTime(vol, absT + dur * 0.52);
+        g.gain.exponentialRampToValueAtTime(0.0001, absT + dur);
+
+        src.connect(filt); filt.connect(g); g.connect(this.masterGain);
+        src.start(absT); src.stop(absT + dur + 0.05);
+      },
+
+      playBassPulse(absT, freq, dur = 0.22, vol = 0.24, cutoff = 420) {
+        const ac = this.ctx;
+        const osc = this.track(ac.createOscillator());
+        const sub = this.track(ac.createOscillator());
+        osc.type = "sawtooth";
+        sub.type = "sine";
+        osc.frequency.setValueAtTime(freq, absT);
+        sub.frequency.setValueAtTime(freq, absT);
+
+        const filt = ac.createBiquadFilter();
+        filt.type = "lowpass";
+        filt.Q.value = 2.8;
+        filt.frequency.setValueAtTime(cutoff * 2.2, absT);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(110, cutoff * 0.55), absT + dur);
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, absT);
+        g.gain.linearRampToValueAtTime(vol, absT + 0.009);
+        g.gain.exponentialRampToValueAtTime(0.0001, absT + dur);
+
+        osc.connect(filt);
+        sub.connect(g);
+        filt.connect(g);
+        g.connect(this.masterGain);
+        osc.start(absT); sub.start(absT);
+        osc.stop(absT + dur + 0.04); sub.stop(absT + dur + 0.04);
+      },
+
+      playPluck(absT, freq, dur = 0.28, vol = 0.085) {
+        const ac = this.ctx;
+        const osc = this.track(ac.createOscillator());
+        const g = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, absT);
+        g.gain.setValueAtTime(0.0001, absT);
+        g.gain.linearRampToValueAtTime(vol, absT + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, absT + dur);
+        osc.connect(g); g.connect(this.masterGain);
+        osc.start(absT); osc.stop(absT + dur + 0.04);
+      },
+
+      playTick(absT, freq = 1850, dur = 0.032, vol = 0.075) {
+        const ac = this.ctx;
+        const osc = this.track(ac.createOscillator());
+        const g = ac.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, absT);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.65, absT + dur);
+        const filt = ac.createBiquadFilter();
+        filt.type = "highpass";
+        filt.frequency.value = 900;
+        g.gain.setValueAtTime(vol, absT);
+        g.gain.exponentialRampToValueAtTime(0.0001, absT + dur);
+        osc.connect(filt); filt.connect(g); g.connect(this.masterGain);
+        osc.start(absT); osc.stop(absT + dur + 0.02);
+      },
+
+      playHiHat(absT, vol = 0.038) {
+        const ac = this.ctx;
+        const src = this.track(ac.createBufferSource());
+        src.buffer = this.noiseBuffer;
+        const filt = ac.createBiquadFilter();
+        filt.type = "highpass";
+        filt.frequency.value = 6500;
+        const g = ac.createGain();
+        g.gain.setValueAtTime(vol, absT);
+        g.gain.exponentialRampToValueAtTime(0.0001, absT + 0.045);
+        src.connect(filt); filt.connect(g); g.connect(this.masterGain);
+        src.start(absT); src.stop(absT + 0.055);
+      },
+
+      playPadChord(absT, freqs, dur, vol = 0.08, cutoffStart = 280, cutoffEnd = 900) {
+        const ac = this.ctx;
+        const filt = ac.createBiquadFilter();
+        filt.type = "lowpass";
+        filt.Q.value = 1.1;
+        filt.frequency.setValueAtTime(cutoffStart, absT);
+        filt.frequency.linearRampToValueAtTime(cutoffEnd, absT + dur * 0.45);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(120, cutoffStart * 0.8), absT + dur);
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, absT);
+        g.gain.linearRampToValueAtTime(vol, absT + Math.min(0.45, dur * 0.25));
+        g.gain.setValueAtTime(vol * 0.9, absT + Math.max(0.5, dur * 0.72));
+        g.gain.exponentialRampToValueAtTime(0.0001, absT + dur);
+
+        filt.connect(g);
+        g.connect(this.masterGain);
+
+        freqs.forEach((f, idx) => {
+          const osc = this.track(ac.createOscillator());
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(f * (idx % 2 === 0 ? 1.002 : 0.998), absT);
+          osc.connect(filt);
+          osc.start(absT);
+          osc.stop(absT + dur + 0.08);
+        });
+      },
+
+      playLockPing(absT, f1 = 980, f2 = 1480, vol = 0.12) {
+        this.playPluck(absT, f1, 0.14, vol);
+        this.playPluck(absT + 0.09, f2, 0.24, vol * 0.85);
+      },
+
+      /**
+       * Schedules the complete 30-second D-minor dark cinematic score starting at offset `fromTime`.
+       */
+      scheduleFrom(fromTime) {
+        if (!this.ctx) return;
+        this.stopAll();
+        const t0 = this.ctx.currentTime + 0.03;
+        const ev = (trailerT, fn) => {
+          if (trailerT >= fromTime - 0.02 && trailerT < DURATION) {
+            const absT = t0 + Math.max(0, trailerT - fromTime);
+            fn(absT);
+          }
+        };
+
+        // --- SCENE 1: HOOK & IDENTITY REVEAL (0.0 -> 5.0s) ---
+        ev(0.0,  (a) => this.playSubDrop(a, 78, 28, 1.5, 0.65));
+        ev(0.04, (a) => this.playWhoosh(a, 1.05, 420, 3200, 380, 0.16));
+        [0.64, 0.86, 1.05, 1.32].forEach((tt, i) =>
+          ev(tt, (a) => this.playTick(a, 1400 + i * 260, 0.03, 0.065))
+        );
+        ev(2.25, (a) => this.playWhoosh(a, 1.15, 160, 1400, 260, 0.17));
+        ev(2.35, (a) => this.playPadChord(a, [73.42, 110.0, 146.83], 2.55, 0.085, 190, 720));
+        [3.06, 3.13, 3.20, 3.27, 3.34].forEach((tt, i) =>
+          ev(tt, (a) => this.playTick(a, 1650 + i * 160, 0.026, 0.052))
+        );
+        // Signature Crimson A bar ignition impact!
+        ev(3.48, (a) => {
+          this.playSubDrop(a, 92, 32, 1.25, 0.58);
+          this.playPluck(a, 293.66, 0.85, 0.11); // D4
+          this.playPluck(a, 440.00, 0.92, 0.09); // A4
+          this.playPluck(a, 698.46, 0.95, 0.055); // F5
+        });
+        ev(4.65, (a) => this.playWhoosh(a, 0.42, 260, 2400, 480, 0.18));
+
+        // --- SCENE 2: CORE ARCHITECTURE (5.0 -> 12.5s) ---
+        ev(5.0, (a) => this.playSubDrop(a, 86, 30, 1.25, 0.62));
+        const bassProgS2 = [73.42, 73.42, 87.31, 58.27]; // D2, D2, F2, Bb1
+        for (let step = 0; step < 30; step++) {
+          const tt = 5.0 + step * 0.25;
+          if (tt >= 12.35) break;
+          const bar = Math.floor(step / 8) % bassProgS2.length;
+          const freq = bassProgS2[bar];
+          ev(tt, (a) => this.playBassPulse(a, freq, 0.19, step % 2 === 0 ? 0.25 : 0.14, step % 2 === 0 ? 520 : 340));
+          if (step % 2 === 1) ev(tt, (a) => this.playHiHat(a, 0.036));
+        }
+        // Data-flow arpeggio plucks (D minor)
+        const arp = [293.66, 349.23, 440.0, 523.25, 440.0, 349.23];
+        for (let k = 0; k < 28; k++) {
+          const tt = 5.5 + k * 0.25;
+          if (tt >= 12.3) break;
+          ev(tt, (a) => this.playPluck(a, arp[k % arp.length], 0.20, 0.055));
+        }
+        // Callout card snaps
+        ev(5.75, (a) => this.playLockPing(a, 780, 1170, 0.09));
+        ev(7.25, (a) => this.playLockPing(a, 880, 1320, 0.09));
+        ev(8.75, (a) => this.playLockPing(a, 980, 1480, 0.09));
+        ev(12.12, (a) => this.playWhoosh(a, 0.45, 280, 2600, 350, 0.20));
+
+        // --- SCENE 3: 3D WIREFRAME RAYCAST & COMBAT (12.5 -> 20.0s) ---
+        ev(12.5, (a) => {
+          this.playSubDrop(a, 90, 28, 1.35, 0.68);
+          this.playPadChord(a, [73.42, 110.0, 174.61, 220.0], 7.1, 0.09, 260, 1080);
+        });
+        const bassProgS3 = [73.42, 65.41, 58.27, 55.0]; // D2, C2, Bb1, A1
+        for (let step = 0; step < 30; step++) {
+          const tt = 12.5 + step * 0.25;
+          if (tt >= 19.8) break;
+          const bar = Math.floor(step / 8) % bassProgS3.length;
+          ev(tt, (a) => this.playBassPulse(a, bassProgS3[bar], 0.20, step % 2 === 0 ? 0.28 : 0.16, 600));
+          ev(tt, (a) => this.playHiHat(a, step % 2 === 0 ? 0.025 : 0.048));
+        }
+        // Staggered module card ticks
+        for (let i = 0; i < 6; i++) {
+          ev(12.75 + i * 0.28, (a) => this.playTick(a, 1520 + i * 110, 0.028, 0.07));
+        }
+        // Flagged Reach Ray-AABB Lock Alert double-ping!
+        ev(16.05, (a) => this.playLockPing(a, 1174, 1760, 0.13));
+        ev(16.52, (a) => this.playTick(a, 2100, 0.035, 0.08));
+        ev(18.95, (a) => this.playWhoosh(a, 1.05, 220, 2900, 420, 0.21));
+
+        // --- SCENE 4: COMPATIBILITY & TERMINAL (20.0 -> 25.5s) ---
+        ev(20.0, (a) => {
+          this.playSubDrop(a, 78, 30, 1.35, 0.56);
+          this.playPadChord(a, [73.42, 110.0, 146.83, 220.0], 5.1, 0.075, 240, 620);
+        });
+        // Platform badge harmonic chimes
+        ev(20.30, (a) => this.playPluck(a, 293.66, 0.65, 0.11)); // D4
+        ev(20.52, (a) => this.playPluck(a, 349.23, 0.65, 0.10)); // F4
+        ev(20.74, (a) => this.playPluck(a, 440.00, 0.72, 0.11)); // A4
+        ev(20.95, (a) => this.playWhoosh(a, 1.25, 420, 2500, 520, 0.12));
+
+        // Subtle terminal typewriter keystroke clicks synced to flag text
+        for (let k = 0; k < 30; k++) {
+          const tt = 21.52 + k * 0.095;
+          if (tt < 24.45) ev(tt, (a) => this.playTick(a, 2200 + (k % 3) * 180, 0.014, 0.032));
+        }
+
+        // --- SCENE 5: FINALE LOCKUP (25.5 -> 30.0s) ---
+        ev(25.5, (a) => {
+          this.playSubDrop(a, 88, 26, 2.6, 0.74);
+          this.playPadChord(a, [73.42, 110.0, 146.83, 220.0, 293.66, 349.23], 4.2, 0.125, 1180, 180);
+          this.playPluck(a, 587.33, 1.8, 0.09); // D5
+          this.playPluck(a, 440.00, 1.9, 0.08); // A4
+        });
+        ev(26.15, (a) => {
+          this.playPluck(a, 293.66, 1.8, 0.075);
+          this.playPluck(a, 146.83, 2.2, 0.10);
+        });
+      },
+    };
+
+    // =========================================================================
+    // PLAYBACK & EXPORT CONTROLLER
+    // =========================================================================
+    const ui = {
+      canvasShell: document.getElementById("canvasShell"),
+      controlsBar: document.getElementById("controlsBar"),
+      playBtn: document.getElementById("playBtn"),
+      playIcon: document.getElementById("playIcon"),
+      pauseIcon: document.getElementById("pauseIcon"),
+      restartBtn: document.getElementById("restartBtn"),
+      muteBtn: document.getElementById("muteBtn"),
+      volOnIcon: document.getElementById("volOnIcon"),
+      volOffIcon: document.getElementById("volOffIcon"),
+      exportBtn: document.getElementById("exportBtn"),
+      scrubber: document.getElementById("scrubber"),
+      scrubberFill: document.getElementById("scrubberFill"),
+      scrubberThumb: document.getElementById("scrubberThumb"),
+      scrubberTip: document.getElementById("scrubberTip"),
+      sceneCode: document.getElementById("sceneCode"),
+      sceneName: document.getElementById("sceneName"),
+      timeCurrent: document.getElementById("timeCurrent"),
+      audioUnlockBtn: document.getElementById("audioUnlockBtn"),
+      exportBarFill: document.getElementById("exportBarFill"),
+      exportPercent: document.getElementById("exportPercent"),
+      exportClock: document.getElementById("exportClock"),
+      exportCancelBtn: document.getElementById("exportCancelBtn"),
+      toast: document.getElementById("toast"),
+    };
+
+    let currentTime = 0.0;
+    let isPlaying = false;
+    let isExporting = false;
+    let rafId = null;
+    let lastPerfNow = 0;
+    let isScrubbing = false;
+    let idleHideTimer = null;
+    let activeRecorder = null;
+    let exportCancelled = false;
+    let exportStartPerf = 0;
+
+    function showToast(msg, ms = 3600) {
+      ui.toast.textContent = msg;
+      ui.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => ui.toast.classList.remove("show"), ms);
+    }
+
+    function syncTransportUI() {
+      const pct = clamp(currentTime / DURATION) * 100;
+      ui.scrubberFill.style.width = `${pct.toFixed(3)}%`;
+      ui.scrubberThumb.style.left = `${pct.toFixed(3)}%`;
+      ui.scrubber.setAttribute("aria-valuenow", currentTime.toFixed(2));
+      ui.timeCurrent.textContent = currentTime.toFixed(2).padStart(5, "0");
+
+      const sc = getSceneForTime(currentTime);
+      ui.sceneCode.textContent = sc.id;
+      ui.sceneName.textContent = sc.name;
+
+      ui.playIcon.style.display = isPlaying ? "none" : "block";
+      ui.pauseIcon.style.display = isPlaying ? "block" : "none";
+
+      ui.volOnIcon.style.display = AudioEngine.muted ? "none" : "block";
+      ui.volOffIcon.style.display = AudioEngine.muted ? "block" : "none";
+
+      if (AudioEngine.unlocked || AudioEngine.muted) {
+        ui.audioUnlockBtn.classList.remove("visible");
+      } else {
+        ui.audioUnlockBtn.classList.add("visible");
+      }
+    }
+
+    function revealControls() {
+      if (isExporting) return;
+      ui.controlsBar.classList.remove("hidden");
+      clearTimeout(idleHideTimer);
+      if (isPlaying) {
+        idleHideTimer = setTimeout(() => {
+          if (isPlaying && !isScrubbing && !isExporting) {
+            ui.controlsBar.classList.add("hidden");
+          }
+        }, 2800);
+      }
+    }
+
+    async function startPlayback(restartIfEnded = true) {
+      if (isExporting) return;
+      if (restartIfEnded && currentTime >= DURATION - 0.05) {
+        currentTime = 0.0;
+      }
+      isPlaying = true;
+      lastPerfNow = performance.now();
+
+      const ok = await AudioEngine.unlock();
+      if (ok && isPlaying) {
+        AudioEngine.scheduleFrom(currentTime);
+      }
+      syncTransportUI();
+      revealControls();
+      scheduleTick();
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      AudioEngine.stopAll();
+      syncTransportUI();
+      clearTimeout(idleHideTimer);
+      ui.controlsBar.classList.remove("hidden");
+    }
+
+    function seekTo(t, resumeAudio = isPlaying) {
+      currentTime = clamp(t, 0, DURATION);
+      renderFrame(currentTime);
+      syncTransportUI();
+      if (resumeAudio && AudioEngine.unlocked && !isExporting) {
+        AudioEngine.scheduleFrom(currentTime);
+      } else {
+        AudioEngine.stopAll();
+      }
+    }
+
+    function scheduleTick() {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      const tick = (now) => {
+        if (isExporting) {
+          const elapsed = (now - exportStartPerf) / 1000;
+          currentTime = Math.min(elapsed, DURATION);
+          renderFrame(currentTime);
+          const pct = clamp(currentTime / DURATION) * 100;
+          ui.exportBarFill.style.width = `${pct.toFixed(1)}%`;
+          ui.exportPercent.textContent = `${Math.round(pct)}%`;
+          ui.exportClock.textContent = `${currentTime.toFixed(1).padStart(4, "0")}s`;
+
+          if (elapsed >= DURATION + 0.14) {
+            finishExport();
+            return;
+          }
+          rafId = requestAnimationFrame(tick);
+          return;
+        }
+
+        if (!isPlaying) {
+          rafId = null;
+          return;
+        }
+
+        const dt = Math.min((now - lastPerfNow) / 1000, 0.1);
+        lastPerfNow = now;
+        currentTime += dt;
+
+        if (currentTime >= DURATION) {
+          currentTime = DURATION;
+          renderFrame(currentTime);
+          pausePlayback();
+          return;
+        }
+
+        renderFrame(currentTime);
+        syncTransportUI();
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // ---- 1080p 60fps WebM Export (Canvas Stream + Web Audio Stream) ----
+    function pickSupportedMime() {
+      const candidates = [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm",
+      ];
+      if (!window.MediaRecorder) return "";
+      for (const m of candidates) {
+        if (MediaRecorder.isTypeSupported(m)) return m;
+      }
+      return "";
+    }
+
+    async function startExport() {
+      if (isExporting) return;
+      const mimeType = pickSupportedMime();
+      if (!mimeType || typeof canvas.captureStream !== "function") {
+        showToast("MediaRecorder WebM export is not supported in this browser.", 4500);
+        return;
+      }
+
+      pausePlayback();
+      exportCancelled = false;
+      isExporting = true;
+      document.body.classList.add("exporting");
+
+      // Prepare crisp starting frame at 0.0s before recorder starts
+      currentTime = 0.0;
+      renderFrame(0.0);
+      ui.exportBarFill.style.width = "0%";
+      ui.exportPercent.textContent = "0%";
+      ui.exportClock.textContent = "00.0s";
+
+      await AudioEngine.unlock();
+      // Keep audio stream alive cleanly even if user had speakers muted
+      const prevMuted = AudioEngine.muted;
+      if (AudioEngine.exportGain && AudioEngine.ctx) {
+        AudioEngine.exportGain.gain.setValueAtTime(1, AudioEngine.ctx.currentTime);
+      }
+
+      const videoStream = canvas.captureStream(60);
+      const tracks = [...videoStream.getVideoTracks()];
+      if (AudioEngine.mediaDest) {
+        tracks.push(...AudioEngine.mediaDest.stream.getAudioTracks());
+      }
+      const combined = new MediaStream(tracks);
+
+      const chunks = [];
+      let recorder;
+      try {
+        recorder = new MediaRecorder(combined, {
+          mimeType,
+          videoBitsPerSecond: 12_000_000,
+          audioBitsPerSecond: 192_000,
+        });
+      } catch (err) {
+        isExporting = false;
+        document.body.classList.remove("exporting");
+        showToast(`Export init failed: ${err.message}`, 4500);
+        return;
+      }
+
+      activeRecorder = recorder;
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        AudioEngine.stopAll();
+        videoStream.getTracks().forEach((tr) => tr.stop());
+        document.body.classList.remove("exporting");
+        isExporting = false;
+        activeRecorder = null;
+        AudioEngine.setMuted(prevMuted);
+        syncTransportUI();
+
+        if (exportCancelled) {
+          showToast("Export cancelled.", 2600);
+          return;
+        }
+
+        const blob = new Blob(chunks, { type: mimeType });
+        const mb = (blob.size / (1024 * 1024)).toFixed(1);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "VNIAC_v2.2.0_Intro.webm";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast(`Exported VNIAC_v2.2.0_Intro.webm (${mb} MB) · Keep tab active for best 60fps.`, 4800);
+      };
+
+      recorder.start(100);
+      exportStartPerf = performance.now();
+      if (AudioEngine.unlocked) AudioEngine.scheduleFrom(0.0);
+      scheduleTick();
+    }
+
+    function finishExport() {
+      if (activeRecorder && activeRecorder.state !== "inactive") {
+        activeRecorder.stop();
+      }
+    }
+
+    function cancelExport() {
+      if (!isExporting) return;
+      exportCancelled = true;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      finishExport();
+    }
+
+    // ---- Event Wiring ----
+    ui.playBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlaying) pausePlayback();
+      else startPlayback(true);
+    });
+
+    ui.canvasShell.addEventListener("click", () => {
+      if (isExporting) return;
+      if (isPlaying) pausePlayback();
+      else startPlayback(true);
+    });
+
+    ui.restartBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isExporting) return;
+      currentTime = 0.0;
+      renderFrame(0.0);
+      startPlayback(false);
+    });
+
+    ui.muteBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await AudioEngine.unlock();
+      AudioEngine.setMuted(!AudioEngine.muted);
+      syncTransportUI();
+    });
+
+    ui.audioUnlockBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const ok = await AudioEngine.unlock();
+      if (ok) {
+        AudioEngine.setMuted(false);
+        if (isPlaying) AudioEngine.scheduleFrom(currentTime);
+        showToast("Web Audio synthesizer enabled.", 2200);
+      }
+      syncTransportUI();
+    });
+
+    ui.exportBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startExport();
+    });
+
+    ui.exportCancelBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      cancelExport();
+    });
+
+    // Scrubber pointer interactions
+    const calcScrubTime = (clientX) => {
+      const rect = ui.scrubber.getBoundingClientRect();
+      return clamp((clientX - rect.left) / rect.width) * DURATION;
+    };
+
+    ui.scrubber.addEventListener("pointerdown", (e) => {
+      if (isExporting) return;
+      isScrubbing = true;
+      ui.scrubber.classList.add("scrubbing");
+      ui.scrubber.setPointerCapture(e.pointerId);
+      seekTo(calcScrubTime(e.clientX), false);
+      revealControls();
+    });
+
+    ui.scrubber.addEventListener("pointermove", (e) => {
+      const tHover = calcScrubTime(e.clientX);
+      const pct = clamp(tHover / DURATION, 0.06, 0.94) * 100;
+      const sc = getSceneForTime(tHover);
+      ui.scrubberTip.style.left = `${pct}%`;
+      ui.scrubberTip.textContent = `${tHover.toFixed(1).padStart(4, "0")}s · ${sc.id}`;
+      if (isScrubbing && !isExporting) {
+        seekTo(tHover, false);
+      }
+    });
+
+    ui.scrubber.addEventListener("pointerup", () => {
+      if (!isScrubbing) return;
+      isScrubbing = false;
+      ui.scrubber.classList.remove("scrubbing");
+      if (isPlaying && AudioEngine.unlocked) {
+        AudioEngine.scheduleFrom(currentTime);
+      }
+      revealControls();
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", async (e) => {
+      if (isExporting) {
+        if (e.key === "Escape") cancelExport();
+        return;
+      }
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (isPlaying) pausePlayback();
+        else startPlayback(true);
+      } else if (e.key === "r" || e.key === "R") {
+        currentTime = 0.0;
+        renderFrame(0.0);
+        startPlayback(false);
+      } else if (e.key === "m" || e.key === "M") {
+        await AudioEngine.unlock();
+        AudioEngine.setMuted(!AudioEngine.muted);
+        syncTransportUI();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        seekTo(currentTime - (e.shiftKey ? 0.1 : 1.0), isPlaying);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        seekTo(currentTime + (e.shiftKey ? 0.1 : 1.0), isPlaying);
+      } else if (["1","2","3","4","5"].includes(e.key)) {
+        const sc = SCENES[Number(e.key) - 1];
+        if (sc) seekTo(sc.start, isPlaying);
+      }
+      revealControls();
+    });
+
+    window.addEventListener("mousemove", revealControls, { passive: true });
+    window.addEventListener("touchstart", revealControls, { passive: true });
+
+    // Expose safe deterministic seek hook for automated frame verification
+    window.__VNIAC__ = {
+      seek(sec) {
+        pausePlayback();
+        seekTo(sec, false);
+      },
+      play() { startPlayback(false); },
+      pause() { pausePlayback(); },
+      getState() { return { currentTime, isPlaying, isExporting, duration: DURATION, width: W, height: H }; },
+    };
+
+    // Initial Boot: start playing smoothly (silent until browser unlocks audio on gesture)
+    currentTime = 0.0;
+    renderFrame(0.0);
+    isPlaying = true;
+    lastPerfNow = performance.now();
+    syncTransportUI();
+    revealControls();
+    scheduleTick();
+  })();
+  </script>
+</body>
+</html>

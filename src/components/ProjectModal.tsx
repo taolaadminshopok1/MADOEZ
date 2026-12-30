@@ -10,6 +10,7 @@ import {
   Cpu,
   ExternalLink,
   Layers,
+  Play,
   X,
 } from "lucide-react";
 import { UI_COPY, type ProjectItem, type ProjectStatusBadge } from "@/data/profile";
@@ -19,6 +20,8 @@ import { ProjectSchematic } from "./ProjectSchematic";
 import { ArchitectureDiagram, type PipelineKind } from "./ArchitectureDiagram";
 import { InlineCodeText } from "./InlineCodeText";
 import { GitHubIcon } from "./SocialIcons";
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -32,6 +35,8 @@ function isFlagshipPipeline(id: string): id is PipelineKind {
 
 function statusTone(badge: ProjectStatusBadge) {
   switch (badge) {
+    case "Commercial":
+      return "border-[#DC2626]/60 bg-[#DC2626]/16 text-[#F4F4F5]";
     case "Active R&D":
       return "border-[#DC2626]/45 bg-[#DC2626]/14 text-[#EF4444]";
     case "Shipped":
@@ -243,26 +248,31 @@ export function ProjectModal({
             {/* Footer: Links + ←/→ Project Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0A0A0C] px-5 py-4 sm:px-7">
               <div className="flex flex-wrap items-center gap-2">
-                {project.links.map((link) => (
-                  <a
-                    key={link.url + link.label.en}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex h-9 items-center gap-2 rounded-xl px-3.5 text-[12.5px] font-medium transition-colors ${
-                      link.primary
-                        ? "bg-[#DC2626] text-white hover:bg-[#EF4444]"
-                        : "border border-white/[0.12] bg-[#0B0B0E] text-[#F5F5F7] hover:border-white/30"
-                    }`}
-                  >
-                    {link.kind === "github" ? (
-                      <GitHubIcon className="h-3.5 w-3.5" />
-                    ) : (
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    )}
-                    <span>{link.label[lang]}</span>
-                  </a>
-                ))}
+                {project.links.map((link) => {
+                  const href = link.url.startsWith("/") ? `${BASE_PATH}${link.url}` : link.url;
+                  return (
+                    <a
+                      key={link.url + link.label.en}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex h-9 items-center gap-2 rounded-xl px-3.5 text-[12.5px] font-medium transition-colors ${
+                        link.primary
+                          ? "bg-[#DC2626] text-white hover:bg-[#EF4444]"
+                          : "border border-white/[0.12] bg-[#0B0B0E] text-[#F5F5F7] hover:border-white/30"
+                      }`}
+                    >
+                      {link.kind === "github" ? (
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                      ) : link.kind === "trailer" ? (
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                      ) : (
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      )}
+                      <span>{link.label[lang]}</span>
+                    </a>
+                  );
+                })}
               </div>
 
               <div className="flex items-center gap-1.5">

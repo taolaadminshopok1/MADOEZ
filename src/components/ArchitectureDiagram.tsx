@@ -33,12 +33,12 @@ const PIPELINES: Record<PipelineKind, PipelineSpec> = {
     id: "vniac",
     title: "VNIAC v2.2.0 Pipeline",
     badge: {
-      vi: "COMBAT-ONLY • MOVEMENT EXCLUDED",
-      en: "COMBAT-ONLY • MOVEMENT EXCLUDED",
+      vi: "COMMERCIAL • ZERO-GC • COMBAT-ONLY",
+      en: "COMMERCIAL • ZERO-GC • COMBAT-ONLY",
     },
     note: {
-      vi: "Tách biệt hoàn toàn khỏi Movement checks. 96/96 Core Unit Tests đạt chuẩn trên v1.0.1 và tiếp tục mở rộng hardening/audit ở v2.2.0.",
-      en: "Strictly decoupled from movement checks. 96/96 core unit tests verified on v1.0.1 with expanded hardening/red-team audits in v2.2.0.",
+      vi: "Kiến trúc Combat-Only độc lập trên Paper / Purpur / Folia (1.20–1.21.11+). Lõi native Rust `#![no_std]` Zero-GC giữ ổn định 20 TPS — All Rights Reserved by Bakicode / MADOEZVN.",
+      en: "Commercial Combat-Only engine for Paper / Purpur / Folia (1.20–1.21.11+). Native `#![no_std]` Rust Zero-GC core keeping stable 20 TPS — All Rights Reserved by Bakicode / MADOEZVN.",
     },
     nodes: [
       {
@@ -54,50 +54,50 @@ const PIPELINES: Record<PipelineKind, PipelineSpec> = {
       {
         id: "packetevents",
         label: "PacketEvents",
-        sub: "Java 21 Layer",
+        sub: "Java 21+ Async",
         detail: {
-          vi: "Tầng Java 21 bắt gói tin bất đồng bộ, tôn trọng kiến trúc vùng Paper / Purpur / Folia.",
-          en: "Java 21 packet capture layer compatible with Paper, Purpur, and Folia scheduling.",
+          vi: "Tầng Java 21+ bắt gói tin bất đồng bộ, tôn trọng kiến trúc vùng Paper / Purpur / Folia.",
+          en: "Java 21+ packet capture layer compatible with Paper, Purpur, and region-threaded Folia scheduling.",
         },
         accent: "silver",
       },
       {
         id: "jni",
-        label: "JNI Bridge",
+        label: "JNI / FFI",
         sub: "Zero-Copy Struct",
         detail: {
-          vi: "Cầu nối JNI gọn nhẹ đóng gói dữ liệu số nguyên/thực chuyển sang lõi native an toàn.",
-          en: "Compact JNI native boundary passing typed frame snapshots into Rust.",
+          vi: "Cầu nối FFI/JNI zero-copy đóng gói dữ liệu số nguyên/thực chuyển sang lõi native an toàn.",
+          en: "Compact zero-copy FFI/JNI native boundary passing typed frame snapshots into Rust.",
         },
         accent: "crimson",
       },
       {
         id: "rust",
         label: "#![no_std] Rust",
-        sub: "Combat Core",
+        sub: "Zero-GC Core",
         detail: {
-          vi: "Lõi toán học combat viết bằng Rust `#![no_std]` tránh áp lực GC và chống dịch ngược.",
-          en: "Native `#![no_std]` Rust combat math kernel built for predictability and hardening.",
+          vi: "Lõi toán học combat viết bằng Rust `#![no_std]` không cấp phát heap trên hot path, giữ ổn định 20 TPS.",
+          en: "Native `#![no_std]` Rust combat math kernel with zero per-packet allocation and stable 20 TPS.",
         },
         accent: "crimson",
       },
       {
         id: "checks",
-        label: "Stat Checks",
-        sub: "Aim / Crystal / Mace",
+        label: "Combat Suite",
+        sub: "Reach / Aim / Mace",
         detail: {
-          vi: "AimA-D, CrystalAuraA, MaceSwapA, ReachA, HitboxA, AutoClickerA, TriggerBotA, SyncIntegrityA, VelocityA.",
-          en: "AimA-D, CrystalAuraA, MaceSwapA, ReachA, HitboxA, AutoClickerA, TriggerBotA, SyncIntegrityA, VelocityA.",
+          vi: "Reach & Hitbox, Aim A–D Forensics, Velocity Swept-AABB, KillAura / SwitchAura, Crystal & Anchor Meta, MaceSwap, AutoTotem, BadCombat.",
+          en: "Reach & Hitbox, Aim A–D Forensics, Velocity Swept-AABB, KillAura / SwitchAura, Crystal & Anchor Meta, MaceSwap, AutoTotem, BadCombat.",
         },
         accent: "silver",
       },
       {
         id: "telemetry",
         label: "Flag & Audit",
-        sub: "96/96 Core Tests",
+        sub: "20.00 TPS Lock",
         detail: {
-          vi: "Ghi nhận vi phạm, telemetry kiểm toán nội bộ và quy trình hardening/red-team v2.2.0.",
-          en: "Violation flags, structured audit telemetry, and v2.2.0 hardening/red-team validation.",
+          vi: "Ghi nhận vi phạm, telemetry kiểm toán nội bộ và bản quyền thương mại Bakicode / MADOEZVN.",
+          en: "Violation flags, structured audit telemetry, and proprietary Bakicode / MADOEZVN licensing.",
         },
         accent: "emerald",
       },

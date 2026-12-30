@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Layers, Shield, Sparkles } from "lucide-react";
+import { ArrowUpRight, Layers, Play, Shield, Sparkles } from "lucide-react";
 import {
   PROJECTS,
   UI_COPY,
@@ -17,12 +17,16 @@ import { ProjectSchematic } from "./ProjectSchematic";
 import { InlineCodeText } from "./InlineCodeText";
 import { ScrambleText } from "./ScrambleText";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
 function badgeTone(badge: ProjectStatusBadge) {
   switch (badge) {
+    case "Commercial":
+      return "border-[#DC2626]/60 bg-[#DC2626]/16 text-[#F4F4F5]";
     case "Active R&D":
       return "border-[#DC2626]/45 bg-[#DC2626]/12 text-[#EF4444]";
     case "Shipped":
@@ -219,7 +223,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   {/* Card Footer */}
-                  <div className="relative z-10 mt-5 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+                  <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.stack.slice(0, isHeroSpan ? 4 : 3).map((tag) => (
                         <span
@@ -231,10 +235,27 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       ))}
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[11px] font-medium text-[#BFC3CA] transition-colors group-hover:text-[#DC2626]">
-                      {UI_COPY.projects.inspectCaseStudy[lang]}
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {project.id === "vniac" && (
+                        <a
+                          href={`${BASE_PATH}/vniac-trailer.html`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+                          }}
+                          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DC2626]/60 bg-[#DC2626]/16 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F4F4F5] transition-colors hover:border-[#DC2626] hover:bg-[#DC2626] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                        >
+                          <Play className="h-3 w-3 fill-current" />
+                          <span>{UI_COPY.projects.watchIntro[lang]}</span>
+                        </a>
+                      )}
+                      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[11px] font-medium text-[#BFC3CA] transition-colors group-hover:text-[#DC2626]">
+                        {UI_COPY.projects.inspectCaseStudy[lang]}
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
                   </div>
                 </SpotlightCard>
               </motion.article>

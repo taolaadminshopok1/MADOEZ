@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VNIAC v2.2.0 — Studio Product Showcase Trailer</title>
-  <meta name="description" content="Studio-grade 30-second motion-graphics trailer for VNIAC v2.2.0 Combat Anti-Cheat with multi-pass optical bloom, synced voiceover, 180-degree shutter blur, and WebCodecs MP4 mastering." />
+  <title>VNIAC v2.2.0 — Video Giới Thiệu Chuẩn Điện Ảnh</title>
+  <meta name="description" content="Video giới thiệu VNIAC v2.2.0 — Anti-Cheat chiến đấu Minecraft chuyên nghiệp với lõi Rust #![no_std], giọng đọc tiếng Việt, bloom đa lớp và xuất MP4 WebCodecs." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 56,12 56,34 45,49 32,61 19,49 8,34 8,12' fill='%230A0A0C' stroke='%23DC2626' stroke-width='2.5'/%3E%3Cpolygon points='19,20 27,20 32,37 37,20 45,20 34,47 30,47' fill='%23F4F4F5'/%3E%3Cpolygon points='32,20 35,26 32,32 29,26' fill='%23DC2626'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="./vendor/mp4-muxer.js"></script>
   <style>
     :root {
@@ -21,7 +21,7 @@
       --muted: #676773;
       --crimson: #dc2626;
       --crimson-bright: #ef4444;
-      --font-sans: "Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-sans: "Be Vietnam Pro", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", ui-monospace, Consolas, monospace;
     }
 
@@ -77,7 +77,7 @@
       left: 50%;
       bottom: 18px;
       transform: translateX(-50%) translateY(0);
-      width: min(1180px, calc(100vw - 24px));
+      width: min(1390px, calc(100vw - 20px));
       padding: 9px 12px;
       display: flex;
       align-items: center;
@@ -124,7 +124,7 @@
       justify-content: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
@@ -494,33 +494,33 @@
 </head>
 <body>
   <main class="stage" id="stage">
-    <div class="canvas-shell" id="canvasShell" title="Click to Play / Pause (Space)">
-      <canvas id="trailerCanvas" width="1920" height="1080" aria-label="VNIAC v2.2.0 Studio Showcase Trailer"></canvas>
+    <div class="canvas-shell" id="canvasShell" title="Nhấp để Phát / Tạm dừng (Space)">
+      <canvas id="trailerCanvas" width="1920" height="1080" aria-label="Video giới thiệu VNIAC v2.2.0"></canvas>
     </div>
 
-    <button class="audio-unlock" id="audioUnlockBtn" type="button" title="Enable soundtrack & voiceover">
+    <button class="audio-unlock" id="audioUnlockBtn" type="button" title="Bật nhạc nền và giọng đọc tiếng Việt">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M11 5L6 9H2v6h4l5 4V5z" />
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
         <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
       </svg>
-      <span>ENABLE AUDIO + VO</span>
+      <span>BẬT ÂM THANH &amp; GIỌNG ĐỌC</span>
     </button>
 
     <div class="export-hud" id="exportHud" role="status" aria-live="polite">
       <span class="export-rec-dot"></span>
-      <span id="exportPhaseLabel">RENDER MP4</span>
+      <span id="exportPhaseLabel">ĐANG CHUẨN BỊ...</span>
       <div class="export-bar"><div class="export-bar-fill" id="exportBarFill"></div></div>
       <span id="exportPercent">0%</span>
       <span id="exportFrameCount" style="color:var(--slate)">0000/1800</span>
-      <button class="export-cancel" id="exportCancelBtn" type="button">CANCEL</button>
+      <button class="export-cancel" id="exportCancelBtn" type="button">HỦY</button>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
     <input type="file" id="voFileInput" accept="audio/*" />
 
-    <nav class="controls" id="controlsBar" aria-label="Trailer Playback & Export Controls">
-      <button class="btn btn-icon" id="playBtn" type="button" aria-label="Play or Pause" title="Play / Pause (Space)">
+    <nav class="controls" id="controlsBar" aria-label="Thanh điều khiển phát và xuất video">
+      <button class="btn btn-icon" id="playBtn" type="button" aria-label="Phát / Tạm dừng" title="Phát / Tạm dừng (Space)">
         <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
           <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
         </svg>
@@ -530,7 +530,7 @@
         </svg>
       </button>
 
-      <button class="btn btn-icon" id="restartBtn" type="button" aria-label="Restart" title="Restart (R)">
+      <button class="btn btn-icon" id="restartBtn" type="button" aria-label="Xem lại" title="Xem lại từ đầu (R)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
           <path d="M3 3v5h5" />
@@ -539,10 +539,10 @@
 
       <div class="timeline-wrap">
         <div class="timeline-meta">
-          <span class="scene-tag"><span class="pip"></span><span id="sceneCode">S1</span><span class="scene-name" id="sceneName">IDENTITY REVEAL</span></span>
+          <span class="scene-tag"><span class="pip"></span><span id="sceneCode">S1</span><span class="scene-name" id="sceneName">LOGO KIM LOẠI 3D</span></span>
           <span class="time-readout"><strong id="timeCurrent">00.00</strong> / 30.00s</span>
         </div>
-        <div class="scrubber" id="scrubber" role="slider" aria-label="Timeline Scrubber" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" tabindex="0">
+        <div class="scrubber" id="scrubber" role="slider" aria-label="Thanh tua thời gian" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" tabindex="0">
           <div class="scrubber-track">
             <div class="scrubber-fill" id="scrubberFill"></div>
             <div class="scrubber-marker" style="left:16.667%"></div>
@@ -555,18 +555,18 @@
         </div>
       </div>
 
-      <button class="btn btn-toggle active" id="ccBtn" type="button" title="Toggle Closed Captions (C)">CC</button>
+      <button class="btn btn-toggle active" id="ccBtn" type="button" aria-pressed="true" title="Phụ đề: Bật/Tắt (C)">Phụ đề: Bật</button>
 
-      <button class="btn" id="voUploadBtn" type="button" title="Upload custom voiceover audio (MP3/WAV)">
+      <button class="btn" id="voUploadBtn" type="button" title="Tải giọng đọc tùy chỉnh (.mp3/.wav) — Shift+nhấp để đặt lại">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
           <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
           <line x1="12" y1="19" x2="12" y2="23" />
         </svg>
-        <span id="voBtnLabel">VO</span>
+        <span id="voBtnLabel">Tải giọng đọc</span>
       </button>
 
-      <button class="btn btn-icon" id="muteBtn" type="button" aria-label="Mute" title="Mute / Unmute (M)">
+      <button class="btn btn-icon" id="muteBtn" type="button" aria-label="Âm thanh" title="Âm thanh: Bật/Tắt (M)">
         <svg id="volOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
@@ -580,19 +580,19 @@
 
       <span class="divider-v" aria-hidden="true"></span>
 
-      <button class="btn btn-toggle active" id="blurBtn" type="button" title="Motion Blur (180° Shutter) — 3 sub-frames per export frame">
-        <span>Blur 180°</span>
+      <button class="btn btn-toggle active" id="blurBtn" type="button" aria-pressed="true" title="Mờ chuyển động 180° — tổng hợp 3 khung hình phụ mỗi frame khi xuất">
+        <span>Mờ 180°</span>
       </button>
 
-      <select class="select-preset" id="exportPreset" aria-label="Export Quality Preset" title="MP4 Mastering Preset">
-        <option value="1080p">1080p60 · 28M</option>
-        <option value="4k">4K60 · 55M</option>
+      <select class="select-preset" id="exportPreset" aria-label="Chọn độ phân giải xuất" title="Chọn chất lượng xuất MP4">
+        <option value="1080p">1080p 60fps Master - 28 Mbps</option>
+        <option value="4k">4K 2160p 60fps - 55 Mbps</option>
       </select>
 
-      <button class="btn btn-export" id="exportBtn" type="button" title="Deterministic WebCodecs + mp4-muxer export">
+      <button class="btn btn-export" id="exportBtn" type="button" title="Xuất video MP4 chuẩn 0:30 bằng WebCodecs + mp4-muxer">
         <span class="dot"></span>
-        <span class="label-long">Export MP4 Master</span>
-        <span class="label-short">Export</span>
+        <span class="label-long">Xuất Video MP4</span>
+        <span class="label-short">Xuất MP4</span>
       </button>
     </nav>
   </main>
@@ -626,25 +626,25 @@
       crimsonHot: "#FCA5A5",
     };
 
-    const FONT_SANS = '"Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif';
+    const FONT_SANS = '"Be Vietnam Pro", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif';
     const FONT_MONO = '"JetBrains Mono", "Cascadia Code", "SFMono-Regular", ui-monospace, Consolas, monospace';
 
     const SCENES = [
-      { id: "S1", start: 0.0,  end: 5.0,  name: "PRECISION REVEAL" },
-      { id: "S2", start: 5.0,  end: 12.5, name: "SILICON & ZERO-GC" },
-      { id: "S3", start: 12.5, end: 20.0, name: "3D RIG & REWIND" },
-      { id: "S4", start: 20.0, end: 25.5, name: "SERVER COMPATIBILITY" },
-      { id: "S5", start: 25.5, end: 30.0, name: "CINEMA LOCKUP" },
+      { id: "S1", start: 0.0,  end: 5.0,  name: "LOGO KIM LOẠI 3D" },
+      { id: "S2", start: 5.0,  end: 12.5, name: "LÕI RUST & ZERO-GC" },
+      { id: "S3", start: 12.5, end: 20.0, name: "NHÂN VẬT 3D & TUA NGƯỢC" },
+      { id: "S4", start: 20.0, end: 25.5, name: "TƯƠNG THÍCH MÁY CHỦ" },
+      { id: "S5", start: 25.5, end: 30.0, name: "KẾT MÀN ĐIỆN ẢNH" },
     ];
 
     const IMPACT_TIMES = [5.0, 12.5, 20.0, 25.5];
 
     const VO_CUES = [
-      { id: "vo_1", url: "./vo/vo_1.mp3", start: 0.35,  estDur: 3.65, caption: "VNIAC. Next-gen combat security." },
-      { id: "vo_2", url: "./vo/vo_2.mp3", start: 5.25,  estDur: 6.58, caption: "Native Rust core. Zero GC. PacketEvents, locked at 20 TPS." },
-      { id: "vo_3", url: "./vo/vo_3.mp3", start: 12.75, estDur: 5.81, caption: "3D raycast forensics, five-tick rewind, aim, reach, and MaceSwap precision." },
-      { id: "vo_4", url: "./vo/vo_4.mp3", start: 20.15, estDur: 4.58, caption: "Paper, Purpur, Folia. Minecraft 1.20 to 1.21.11+." },
-      { id: "vo_5", url: "./vo/vo_5.mp3", start: 25.65, estDur: 3.50, caption: "VNIAC. Precision without compromise." },
+      { id: "vo_1", url: "./vo/vo_1.mp3", start: 0.4,  estDur: 4.27, caption: "Anti-cheat thuần Java đã lỗi thời trước thế hệ Ghost Client mới." },
+      { id: "vo_2", url: "./vo/vo_2.mp3", start: 5.4,  estDur: 6.86, caption: "Giới thiệu VNIAC. Lõi Rust native không cấp phát rác, xử lý trực tiếp từng gói tin, giữ vững 20 TPS." },
+      { id: "vo_3", url: "./vo/vo_3.mp3", start: 12.8, estDur: 6.86, caption: "Tua ngược hitbox chính xác từng mili giây. Chặn gọn từ Reach, Aim, SwitchAura đến Crystal, Anchor và Mace Swap." },
+      { id: "vo_4", url: "./vo/vo_4.mp3", start: 20.4, estDur: 4.90, caption: "Tương thích chuẩn Paper, Purpur và Folia, từ 1.20 đến 1.21.11." },
+      { id: "vo_5", url: "./vo/vo_5.mp3", start: 25.8, estDur: 3.77, caption: "VNIAC 2.2. Chuẩn xác tuyệt đối." },
     ];
 
     const PRESETS = {
@@ -653,14 +653,14 @@
         height: 1080,
         bitrate: 28_000_000,
         codecCandidates: ["avc1.640032", "avc1.64002a", "avc1.4d0032", "avc1.420028"],
-        filename: "VNIAC_v2.2.0_1080p60_Master.mp4",
+        filename: "VNIAC_v2.2.0_1080p60_VI_Master.mp4",
       },
       "4k": {
         width: 3840,
         height: 2160,
         bitrate: 55_000_000,
         codecCandidates: ["avc1.640033", "avc1.640034", "avc1.640032", "avc1.4d0033"],
-        filename: "VNIAC_v2.2.0_4K60_Master.mp4",
+        filename: "VNIAC_v2.2.0_4K60_VI_Master.mp4",
       },
     };
 
@@ -1450,9 +1450,9 @@
         sc.font = `600 12px ${FONT_MONO}`;
         sc.textAlign = flipLeft ? "right" : "left";
         sc.fillStyle = COLORS.crimsonBright;
-        sc.fillText(`OPTICAL.SCAN // X:${Math.round(scanX).toString().padStart(4, "0")}`, lx, 118);
+        sc.fillText(`QUÉT QUANG HỌC // X:${Math.round(scanX).toString().padStart(4, "0")}`, lx, 118);
         sc.fillStyle = COLORS.slate;
-        sc.fillText(`LOCK 1920x1080 · 60.00 FPS`, lx, 138);
+        sc.fillText(`KHÓA 1920x1080 · 60.00 FPS`, lx, 138);
         sc.restore();
 
         // Emissive laser core for Pass 3 optical bloom
@@ -1479,7 +1479,7 @@
         sc.globalAlpha = op * easeOutCubic(invLerp(0.55, 0.85, t));
         sc.font = `600 15px ${FONT_MONO}`;
         sc.textAlign = "center";
-        drawTrackedText(sc, "///  PROTOCOL INITIALIZED  ·  v2.2.0", LW / 2, LH / 2 - 148, 3.2, COLORS.crimsonBright);
+        drawTrackedText(sc, "///  KHỞI TẠO GIAO THỨC  ·  v2.2.0", LW / 2, LH / 2 - 148, 2.8, COLORS.crimsonBright);
         sc.restore();
 
         // Line 1 mask-clip
@@ -1488,7 +1488,7 @@
         sc.globalAlpha = op;
         sc.font = `700 66px ${FONT_SANS}`;
         sc.textBaseline = "middle";
-        drawTrackedText(sc, "NEXT-GEN", LW / 2, LH / 2 - 58 + (1 - e1) * 90 - ex * 52, lerp(28, 12, e1), COLORS.slate);
+        drawTrackedText(sc, "BẢO MẬT CHIẾN ĐẤU", LW / 2, LH / 2 - 58 + (1 - e1) * 90 - ex * 52, lerp(16, 6, e1), COLORS.slate);
         sc.restore();
 
         // Line 2 mask-clip
@@ -1497,7 +1497,7 @@
         sc.globalAlpha = op;
         sc.font = `700 68px ${FONT_SANS}`;
         sc.textBaseline = "middle";
-        drawTrackedText(sc, "MINECRAFT COMBAT SECURITY", LW / 2, LH / 2 + 48 + (1 - e2) * 96 + ex * 52, lerp(18, 6.2, e2), COLORS.white);
+        drawTrackedText(sc, "MINECRAFT THẾ HỆ MỚI", LW / 2, LH / 2 + 48 + (1 - e2) * 96 + ex * 52, lerp(16, 5.2, e2), COLORS.white);
         sc.restore();
 
         // Sweeping crimson flash bar into bloom
@@ -1563,7 +1563,7 @@
           sc.beginPath(); sc.rect(0, LH / 2 + 112, LW, 44); sc.clip();
           sc.font = `600 18px ${FONT_MONO}`;
           sc.textBaseline = "middle";
-          drawTrackedText(sc, "COMBAT ANTI-CHEAT  ·  v2.2.0  ·  ALL RIGHTS RESERVED", LW / 2, LH / 2 + 134 + (1 - tagP) * 38, 4.4, COLORS.slate);
+          drawTrackedText(sc, "ANTI-CHEAT CHIẾN ĐẤU  ·  v2.2.0  ·  BẢN QUYỀN ĐỘC QUYỀN", LW / 2, LH / 2 + 134 + (1 - tagP) * 38, 3.4, COLORS.slate);
           sc.restore();
         }
         sc.restore();
@@ -1600,10 +1600,10 @@
       sc.textAlign = "left";
       sc.font = `700 44px ${FONT_SANS}`;
       sc.fillStyle = COLORS.white;
-      sc.fillText("Native Silicon Architecture. Zero-GC Hot Path.", 76, 152 + (1 - hp) * 56);
+      sc.fillText("Kiến Trúc Lõi Rust Native. Không Cấp Phát Rác.", 76, 152 + (1 - hp) * 56);
       sc.font = `500 15px ${FONT_MONO}`;
       sc.fillStyle = COLORS.slate;
-      sc.fillText("PACKETEVENTS  ·  JAVA 21+  ·  NO HEAP ALLOCATION PER PACKET  ·  LOCKED 20.00 TPS", 78, 184 + (1 - hp) * 44);
+      sc.fillText("XỬ LÝ GÓI TIN TRỰC TIẾP  ·  PACKETEVENTS  ·  JAVA 21+  ·  GIỮ VỮNG 20.00 TPS", 78, 184 + (1 - hp) * 44);
       sc.restore();
 
       // LEFT HERO: 2.5D Isometric Silicon Die ("RUST #![no_std]") + PCB Traces
@@ -1769,20 +1769,20 @@
       sc.textAlign = "center";
       sc.textBaseline = "middle";
       sc.font = `700 26px ${FONT_SANS}`;
-      drawTrackedText(sc, "RUST", 0, -14, 5, COLORS.pureWhite);
+      drawTrackedText(sc, "LÕI RUST", 0, -14, 3.2, COLORS.pureWhite);
       sc.font = `700 17px ${FONT_MONO}`;
       sc.fillStyle = COLORS.crimsonBright;
       sc.fillText("#![no_std]", 0, 12);
       sc.font = `500 11px ${FONT_MONO}`;
       sc.fillStyle = COLORS.slate;
-      sc.fillText("ZERO-HEAP FFI CORE", 0, 32);
+      sc.fillText("KHÔNG CẤP PHÁT RÁC", 0, 32);
       sc.restore();
 
       // 45-degree technical engineering callouts anchored straight onto the chip & traces
       const cA = easeOutCubic(invLerp(0.75, 1.35, lt));
-      drawCallout45(sc, dieOx - 190, dieOy - 140, -76, -104, 238, "PACKETEVENTS", "Java 21+ Async Frame Layer", false, cA, true);
-      drawCallout45(sc, dieOx + 115, dieOy - 105,  74, -110, 238, "NATIVE RUST #![no_std]", "Zero-Heap FFI Combat Math", true, easeOutCubic(invLerp(1.3, 1.9, lt)), true);
-      drawCallout45(sc, dieOx - 165, dieOy + 135, -76,   82, 242, "ZERO-GC HOT PATH", "0 B Per-Packet Allocation", false, easeOutCubic(invLerp(1.85, 2.45, lt)), true);
+      drawCallout45(sc, dieOx - 190, dieOy - 140, -76, -104, 260, "PACKETEVENTS · JAVA 21+", "Xử lý gói tin trực tiếp", false, cA, true);
+      drawCallout45(sc, dieOx + 115, dieOy - 105,  74, -110, 272, "LÕI RUST #![no_std]", "Native không cấp phát rác", true, easeOutCubic(invLerp(1.3, 1.9, lt)), true);
+      drawCallout45(sc, dieOx - 165, dieOy + 135, -76,   82, 260, "LUỒNG ZERO-GC", "0 B cấp phát mỗi gói tin", false, easeOutCubic(invLerp(1.85, 2.45, lt)), true);
 
       // RIGHT GLASSMORPHIC TELEMETRY PANEL: Dual Live Oscilloscopes + Spec Stack
       const px = 1126, py = 224, pw = 718, ph = 748;
@@ -1802,7 +1802,7 @@
       // Header
       sc.font = `600 12.5px ${FONT_MONO}`;
       sc.fillStyle = COLORS.crimsonBright;
-      sc.fillText("●  LIVE TELEMETRY  //  FRAME PACING BENCHMARK", px + 32, py + 38);
+      sc.fillText("●  GIÁM SÁT THỜI GIAN THỰC  //  SO SÁNH NHỊP KHUNG HÌNH", px + 32, py + 38);
       sc.strokeStyle = "rgba(244,244,245,0.08)";
       sc.beginPath(); sc.moveTo(px + 26, py + 58); sc.lineTo(px + pw - 26, py + 58); sc.stroke();
 
@@ -1810,10 +1810,10 @@
       const ox1 = px + 32, ow = pw - 64, oy1 = py + 94, oh = 138;
       sc.font = `600 12px ${FONT_MONO}`;
       sc.fillStyle = COLORS.crimsonBright;
-      sc.fillText("LEGACY GC SPIKE  (JVM HEAP PRESSURE)", ox1, oy1 - 12);
+      sc.fillText("GIẬT LAG GC CŨ  (ÁP LỰC HEAP JVM)", ox1, oy1 - 12);
       sc.textAlign = "right";
       sc.fillStyle = COLORS.slate;
-      sc.fillText("PEAK: 38.4 ms STALL", ox1 + ow, oy1 - 12);
+      sc.fillText("ĐỈNH: KHỰNG 38.4 ms", ox1 + ow, oy1 - 12);
       sc.textAlign = "left";
 
       sc.fillStyle = "rgba(10,10,12,0.75)";
@@ -1850,10 +1850,10 @@
       const oy2 = oy1 + oh + 54;
       sc.font = `600 12px ${FONT_MONO}`;
       sc.fillStyle = COLORS.white;
-      sc.fillText("VNIAC v2.2.0  (RUST #![no_std] ZERO-GC)", ox1, oy2 - 12);
+      sc.fillText("VNIAC v2.2.0  (LÕI RUST #![no_std])", ox1, oy2 - 12);
       sc.textAlign = "right";
       sc.fillStyle = COLORS.pureWhite;
-      sc.fillText("20.00 TPS · 0.00ms GC PAUSE", ox1 + ow, oy2 - 12);
+      sc.fillText("20.00 TPS · 0.00ms DỪNG GC", ox1 + ow, oy2 - 12);
       sc.textAlign = "left";
 
       sc.fillStyle = "rgba(10,10,12,0.75)";
@@ -1894,9 +1894,9 @@
 
       // 3 Crisp Architecture Spec Rows inside bottom of glass panel
       const specs = [
-        { k: "01", t: "NATIVE RUST #![no_std] CORE", s: "Zero-heap FFI engine · Hardened binary boundary", enter: 0.7 },
-        { k: "02", t: "ZERO-GC HOT PATH", s: "Zero per-packet allocation · Stable 20 TPS", enter: 2.1 },
-        { k: "03", t: "PACKET-FIRST ENGINE", s: "PacketEvents · Java 21+ · Combat decoupled", enter: 3.5 },
+        { k: "01", t: "LÕI NATIVE KHÔNG CẤP PHÁT RÁC", s: "Lõi Rust #![no_std] · Tối ưu bảo mật nhị phân", enter: 0.7 },
+        { k: "02", t: "XỬ LÝ GÓI TIN TRỰC TIẾP", s: "PacketEvents · Java 21+ · Chuyên biệt Combat", enter: 2.1 },
+        { k: "03", t: "GIỮ VỮNG 20.00 TPS", s: "0.00ms dừng GC · Ổn định khi PvP đông người", enter: 3.5 },
       ];
       specs.forEach((sp, i) => {
         const sy = oy2 + oh + 36 + i * 74;
@@ -2050,11 +2050,11 @@
       sc.font = `600 12px ${FONT_MONO}`;
       sc.fillStyle = lockWindow ? COLORS.crimsonBright : COLORS.slate;
       sc.fillText(
-        lockWindow ? "●  3D RAY-AABB INTERSECTION  //  REACH ANOMALY LOCKED" : "●  3D RAY-AABB INTERSECTION  //  5-TICK REWIND FORENSICS",
+        lockWindow ? "●  TIA RAY-AABB 3D  //  PHÁT HIỆN BẤT THƯỜNG REACH" : "●  TIA RAY-AABB 3D  //  TUA NGƯỢC HITBOX 5 BƯỚC (T-4 → T0)",
         vpX + 34, vpY + 42
       );
       sc.textAlign = "right"; sc.fillStyle = COLORS.muted;
-      sc.fillText("AABB: 0.60 × 1.80 × 0.60  ·  EYE: Y+1.62", vpX + vpW - 34, vpY + 42);
+      sc.fillText("HỘP: 0.60 × 1.80  ·  TẦM MẮT: Y+1.62", vpX + vpW - 34, vpY + 42);
       sc.textAlign = "left";
 
       // Clip 3D viewport
@@ -2095,12 +2095,16 @@
         const alpha = [0, 0.36, 0.24, 0.16, 0.09][k];
         const ghostBox = makeBox(gp[0], floorY + hy, gp[2], hx, hy, hz);
         const gpProj = drawDepthBox(sc, ghostBox, camYaw, camPitch, vpCx, vpCy, focal, camDist, "220,38,38", alpha, 1.15, alpha * 0.14, true);
-        // Only label T-4 and T-2 cleanly on lower-left corner to avoid stacked overlap
         if (k === 4 || k === 2) {
-          const labelPt = gpProj[k === 4 ? 0 : 3];
-          sc.font = `600 10.5px ${FONT_MONO}`;
-          sc.fillStyle = `rgba(239,68,68,${(alpha + 0.38).toFixed(3)})`;
-          sc.fillText(`T-${k}`, labelPt.x - 24, labelPt.y + 14);
+          const labelPt = gpProj[k === 4 ? 4 : 3];
+          const lx = k === 4 ? labelPt.x - 36 : labelPt.x - 32;
+          const ly = k === 4 ? labelPt.y - 10 : labelPt.y + 16;
+          roundRectPath(sc, lx - 4, ly - 11, 28, 15, 3);
+          sc.fillStyle = "rgba(10,10,14,0.82)";
+          sc.fill();
+          sc.font = `600 10px ${FONT_MONO}`;
+          sc.fillStyle = `rgba(239,68,68,${Math.min(1, alpha + 0.58).toFixed(3)})`;
+          sc.fillText(`T-${k}`, lx, ly);
         }
       }
 
@@ -2225,14 +2229,50 @@
         const simDist = lockWindow ? lerp(3.18, 3.42, lockStrength) : 3.04 + Math.sin(lt * 1.9) * 0.14;
         const simYaw = lockWindow ? 14.2 : 4.8 + Math.abs(Math.sin(lt * 2.4)) * 9.4;
         const simSprt = lockWindow ? lerp(3.1, 4.82, lockStrength) : 0.42 + Math.abs(Math.sin(lt * 1.5)) * 1.2;
-        const readout = `DIST: ${simDist.toFixed(2)}b · ΔYAW: ${simYaw.toFixed(1)}° · SPRT: +${simSprt.toFixed(2)}`;
-        drawCallout45(
-          sc, hitP.x, hitP.y,
-          hitP.x >= vpCx ? 164 : -164, -148, 304,
-          readout,
-          lockWindow ? "HITBOX RAY INTERSECT · FLAGGED" : "HITBOX RAY INTERSECT · VERIFIED",
-          lockWindow, 1, true
-        );
+        const readout = `KHOẢNG CÁCH: ${simDist.toFixed(2)}b · GÓC LỆCH: ${simYaw.toFixed(1)}° · SPRT: +${simSprt.toFixed(2)}`;
+        const verdict = lockWindow ? "VA CHẠM HITBOX · CẢNH BÁO" : "VA CHẠM HITBOX · HỢP LỆ";
+        // Measure and strictly clamp callout box inside 3D viewport [vpX+28 .. vpX+vpW-28] so zero edge clipping ever happens!
+        sc.save();
+        sc.font = `700 13px ${FONT_MONO}`;
+        const rTw = sc.measureText(readout).width;
+        sc.font = `500 11.5px ${FONT_MONO}`;
+        const vTw = sc.measureText(verdict).width;
+        const cbW = Math.max(rTw, vTw) + 28;
+        const cbH = 54;
+        const cbX = clamp(vpCx - cbW / 2, vpX + 28, vpX + vpW - 28 - cbW);
+        const cbY = vpY + 64;
+        const anchorX = clamp(hitP.x, cbX + 40, cbX + cbW - 40);
+        const anchorY = cbY + cbH;
+
+        // Precision anchor dot + clean leader line straight to top HUD callout plate
+        sc.fillStyle = lockWindow ? COLORS.crimsonBright : COLORS.white;
+        sc.beginPath(); sc.arc(hitP.x, hitP.y, 3.2, 0, Math.PI * 2); sc.fill();
+        sc.strokeStyle = lockWindow ? "rgba(220,38,38,0.78)" : "rgba(244,244,245,0.42)";
+        sc.lineWidth = 1.3;
+        sc.beginPath();
+        sc.moveTo(hitP.x, hitP.y);
+        sc.lineTo(anchorX, anchorY);
+        sc.stroke();
+
+        // Dark glass readout plate
+        roundRectPath(sc, cbX, cbY, cbW, cbH, 7);
+        sc.fillStyle = "rgba(10,10,14,0.92)";
+        sc.fill();
+        sc.strokeStyle = lockWindow ? "rgba(220,38,38,0.68)" : "rgba(244,244,245,0.18)";
+        sc.lineWidth = 1.15;
+        sc.stroke();
+        sc.fillStyle = lockWindow ? COLORS.crimson : COLORS.white;
+        sc.fillRect(cbX, cbY + 12, 3, cbH - 24);
+
+        sc.textAlign = "center";
+        sc.textBaseline = "alphabetic";
+        sc.font = `700 13px ${FONT_MONO}`;
+        sc.fillStyle = COLORS.pureWhite;
+        sc.fillText(readout, cbX + cbW / 2, cbY + 23);
+        sc.font = `500 11.5px ${FONT_MONO}`;
+        sc.fillStyle = lockWindow ? COLORS.crimsonBright : "#C8C8D4";
+        sc.fillText(verdict, cbX + cbW / 2, cbY + 42);
+        sc.restore();
       }
 
       // Bottom viewport compact status bar
@@ -2242,10 +2282,10 @@
       sc.strokeStyle = lockWindow ? "rgba(220,38,38,0.58)" : "rgba(244,244,245,0.1)"; sc.stroke();
       sc.font = `600 12px ${FONT_MONO}`;
       sc.fillStyle = COLORS.slate;
-      sc.fillText("REWIND: T-4 → T0  (5 TICKS)", vpX + 44, bvY + 30);
+      sc.fillText("TUA NGƯỢC: T-4 → T0  (5 BƯỚC THỜI GIAN)", vpX + 44, bvY + 30);
       sc.textAlign = "right";
       sc.fillStyle = lockWindow ? COLORS.crimsonBright : COLORS.white;
-      sc.fillText(lockWindow ? "STATUS: REACH ANOMALY FLAGGED" : "STATUS: CONTINUOUS FORENSIC LOCK", vpX + vpW - 44, bvY + 30);
+      sc.fillText(lockWindow ? "TRẠNG THÁI: KHÓA CẢNH BÁO REACH" : "TRẠNG THÁI: ĐANG PHÂN TÍCH LIÊN TỤC", vpX + vpW - 44, bvY + 30);
       sc.textAlign = "left";
 
       sc.restore(); // end 3D clip
@@ -2254,18 +2294,18 @@
       const rx = vpX + vpW + 38, rw = LW - 76 - rx;
       sc.font = `600 13px ${FONT_MONO}`;
       sc.fillStyle = COLORS.crimsonBright;
-      sc.fillText("///  DETECTION MODULES ACTIVE", rx, 138);
+      sc.fillText("///  NHÓM KIỂM TRA CHIẾN ĐẤU", rx, 138);
       sc.font = `700 32px ${FONT_SANS}`;
       sc.fillStyle = COLORS.white;
-      sc.fillText("Combat Forensics Suite", rx, 178);
+      sc.fillText("Phân Tích Gian Lận 3D", rx, 178);
 
       const modules = [
-        { n: "Reach & Hitbox",                  s: "3D Ray-AABB · 5-Tick Rewind",       k: "GEOMETRY" },
-        { n: "Aim A–D Forensics",               s: "Yaw/Pitch GCD · Snap Distribution", k: "KINEMATICS" },
-        { n: "Velocity Swept-AABB",             s: "Knockback Vector & Edge Collision", k: "PHYSICS" },
-        { n: "KillAura / SwitchAura",           s: "Multi-Target Cadence & Order",      k: "COMBAT" },
-        { n: "Crystal & Anchor",                s: "End Crystal & Respawn Anchor Meta", k: "META" },
-        { n: "MaceSwap · AutoTotem · BadCombat", s: "1.21 Mace · Tick-Order Integrity",  k: "PROTOCOL" },
+        { n: "Reach & Hitbox Tua Ngược",         s: "Ray-AABB 3D · 5 bước T-4 → T0",     k: "HÌNH HỌC" },
+        { n: "Phân Tích Aim A–D (SPRT)",         s: "GCD góc quay · Kiểm định thống kê", k: "ĐỘNG HỌC" },
+        { n: "Velocity Swept-AABB",              s: "Vector đẩy lùi · Va chạm cạnh",     k: "VẬT LÝ" },
+        { n: "KillAura / SwitchAura",            s: "Đa mục tiêu · Chu kỳ đổi góc",      k: "CHIẾN ĐẤU" },
+        { n: "Crystal & Anchor Meta",            s: "Đặt/nổ pha lê · Mỏ neo hồi sinh",   k: "META PVP" },
+        { n: "MaceSwap · AutoTotem · BadCombat", s: "Chùy 1.21 · Toàn vẹn thứ tự tick",  k: "GIAO THỨC" },
       ];
       const activeIdx = lockWindow ? 0 : Math.floor(lt / 1.15) % modules.length;
       modules.forEach((m, i) => {
@@ -2347,17 +2387,17 @@
       sc.beginPath(); sc.rect(0, 128, LW, 120); sc.clip();
       sc.textAlign = "center";
       sc.font = `600 14.5px ${FONT_MONO}`;
-      drawTrackedText(sc, "MULTI-THREADED PLATFORM MATRIX  ·  REGION-SAFE", LW / 2, 162 + (1 - hp) * 28, 3.2, COLORS.crimsonBright);
+      drawTrackedText(sc, "NỀN TẢNG MÁY CHỦ HIỆN ĐẠI  ·  AN TOÀN ĐA LUỒNG", LW / 2, 162 + (1 - hp) * 28, 2.6, COLORS.crimsonBright);
       sc.font = `700 52px ${FONT_SANS}`;
       sc.fillStyle = COLORS.white;
-      sc.fillText("Engineered for Modern High-Tick Networks", LW / 2, 224 + (1 - hp) * 48);
+      sc.fillText("Tương Thích Chuẩn Máy Chủ Tốc Độ Cao", LW / 2, 224 + (1 - hp) * 48);
       sc.restore();
 
       // 3 Precision Metallic Badge Cards: PAPER, PURPUR, FOLIA
       const platforms = [
-        { name: "PAPER",  sub: "Async Paper API · Production Ready", icon: "paper" },
-        { name: "PURPUR", sub: "High-Performance Fork Optimized",    icon: "purpur" },
-        { name: "FOLIA",  sub: "Region-Threaded Scheduling Native",  icon: "folia" },
+        { name: "PAPER",  sub: "API bất đồng bộ · Ổn định sản xuất", icon: "paper" },
+        { name: "PURPUR", sub: "Tối ưu cho máy chủ hiệu năng cao",   icon: "purpur" },
+        { name: "FOLIA",  sub: "Hỗ trợ đa luồng theo vùng bản đồ",   icon: "folia" },
       ];
       const bw = 472, bh = 200, gap = 36;
       const totalW = bw * 3 + gap * 2;
@@ -2409,7 +2449,7 @@
       const vp = easeOutExpo(invLerp(0.85, 1.45, lt));
       if (vp > 0.01) {
         const py = 562;
-        const pw = 660 * vp;
+        const pw = 1040 * vp;
         sc.save();
         sc.globalAlpha = vp;
         roundRectPath(sc, LW / 2 - pw / 2, py, pw, 62, 10);
@@ -2420,7 +2460,7 @@
         sc.fillRect(LW / 2 + pw / 2 - 4, py + 14, 3, 34);
         sc.font = `700 26px ${FONT_MONO}`;
         sc.textBaseline = "middle";
-        drawTrackedText(sc, "MINECRAFT  1.20 — 1.21.11+", LW / 2, py + 32, 3.2, COLORS.white);
+        drawTrackedText(sc, "MINECRAFT 1.20 — 1.21.11+ · HỖ TRỢ ĐA LUỒNG", LW / 2, py + 32, 2.4, COLORS.white);
         sc.restore();
       }
 
@@ -2451,29 +2491,29 @@
         // Top meta line
         sc.font = `600 12px ${FONT_MONO}`;
         sc.fillStyle = COLORS.crimsonBright;
-        sc.fillText("●  LIVE ALERT STREAM  //  ZERO-GC DISPATCH", tx + 34, ty + 34);
+        sc.fillText("●  CẢNH BÁO TRỰC TIẾP  //  PHÁT TÍN HIỆU ZERO-GC", tx + 34, ty + 34);
         sc.textAlign = "right"; sc.fillStyle = COLORS.slate;
-        sc.fillText(`CONFIDENCE: ${(99.9 * confP).toFixed(1)}%`, tx + tw - 34, ty + 34);
+        sc.fillText(`ĐỘ TIN CẬY: ${(99.9 * confP).toFixed(1)}%`, tx + tw - 34, ty + 34);
         sc.textAlign = "left";
 
         // Exact requested flag sample
         let fx = tx + 34;
         const segs = [
           { t: "[VNIAC] ", c: COLORS.crimsonBright, b: 700 },
-          { t: "Flagged ", c: COLORS.slate, b: 500 },
+          { t: "Phát hiện ", c: COLORS.slate, b: 500 },
           { t: "ReachA ", c: COLORS.pureWhite, b: 700 },
           { t: "· VL 3 · 3.42b · 0.04ms · ", c: COLORS.white, b: 500 },
-          { t: "SPRT 99.9%", c: COLORS.crimsonBright, b: 700 },
+          { t: "Độ tin cậy 99.9%", c: COLORS.crimsonBright, b: 700 },
         ];
         for (const sg of segs) {
-          sc.font = `${sg.b} 28px ${FONT_MONO}`;
+          sc.font = `${sg.b} 25px ${FONT_MONO}`;
           sc.fillStyle = sg.c;
           sc.fillText(sg.t, fx, ty + 84);
           fx += sc.measureText(sg.t).width;
         }
 
         sc.font = `500 14px ${FONT_MONO}`; sc.fillStyle = COLORS.slate;
-        sc.fillText("core: #![no_std]  ·  rewind: T-3  ·  alloc: 0 B  ·  tps: 20.00  ·  scheduler: FOLIA-REGION", tx + 34, ty + 116);
+        sc.fillText("lõi: #![no_std]  ·  tua ngược: T-3  ·  cấp phát: 0 B  ·  tps: 20.00  ·  luồng: FOLIA-REGION", tx + 34, ty + 116);
 
         // Animated confidence progress bar
         const barW = tw - 68;
@@ -2577,7 +2617,7 @@
       sc.beginPath(); sc.rect(0, LH / 2 + 106, LW, 54); sc.clip();
       sc.font = `700 22px ${FONT_MONO}`;
       sc.textBaseline = "middle";
-      drawTrackedText(sc, "v2.2.0  —  PRECISION WITHOUT COMPROMISE", LW / 2, LH / 2 + 132 + (1 - subP) * 44, 5.2, COLORS.white);
+      drawTrackedText(sc, "v2.2.0  —  CHUẨN XÁC TUYỆT ĐỐI", LW / 2, LH / 2 + 132 + (1 - subP) * 44, 4.6, COLORS.white);
       sc.restore();
 
       const credP = easeOutCubic(invLerp(0.85, 1.5, lt));
@@ -2585,7 +2625,7 @@
       sc.globalAlpha = masterA * credP;
       sc.font = `600 15px ${FONT_MONO}`;
       sc.textBaseline = "middle";
-      drawTrackedText(sc, "Bakicode · MADOEZVN", LW / 2, 796, 3.4, "#C8C8D4");
+      drawTrackedText(sc, "Phát triển bởi Bakicode · MADOEZVN", LW / 2, 796, 2.4, "#C8C8D4");
       sc.restore();
 
       sc.restore();
@@ -2649,7 +2689,7 @@
         c.textAlign = "left";
         c.font = `500 11.5px ${FONT_MONO}`;
         c.fillStyle = COLORS.slate;
-        c.fillText(`FRAME ${String(frameIdx).padStart(4, "0")} · 60.00 FPS · ${isExporting ? "REC" : "LIVE"}`, 76, LH - 38);
+        c.fillText(`KHUNG HÌNH ${String(frameIdx).padStart(4, "0")} · 60.00 FPS · ${isExporting ? "GHI" : "PHÁT"}`, 76, LH - 38);
         c.textAlign = "right";
         c.fillStyle = COLORS.muted;
         c.fillText(`${scObj.id} · ${scObj.name}`, LW - 76, LH - 38);
@@ -2660,7 +2700,7 @@
         const activeCue = VO_CUES.find((q) => t >= q.start - 0.05 && t <= q.start + (voDurations[q.id] ?? q.estDur) + 0.18);
         if (activeCue) {
           c.globalAlpha = 1;
-          c.font = `500 19px ${FONT_SANS}`;
+          c.font = `500 17.5px ${FONT_SANS}`;
           const tw = c.measureText(activeCue.caption).width;
           const pw = tw + 44, ph = 38, px = (LW - pw) / 2, py = 946;
           roundRectPath(c, px, py, pw, ph, 8);
@@ -2910,10 +2950,36 @@
         bgmBus.connect(duckGain);
         duckGain.connect(comp);
 
-        // VO Bus goes straight to compressor at crisp foreground level
+        // Chuỗi xử lý giọng đọc phòng thu: Lọc trầm 85Hz -> +2.5dB @ 3kHz -> Nén nhẹ Compressor
         const voBus = ac.createGain();
-        voBus.gain.value = 1.12;
-        voBus.connect(comp);
+        voBus.gain.value = 1.0;
+
+        const voHp = ac.createBiquadFilter();
+        voHp.type = "highpass";
+        voHp.frequency.value = 85;
+        voHp.Q.value = 0.707;
+
+        const voPresence = ac.createBiquadFilter();
+        voPresence.type = "peaking";
+        voPresence.frequency.value = 3000;
+        voPresence.Q.value = 1.1;
+        voPresence.gain.value = 2.5;
+
+        const voComp = ac.createDynamicsCompressor();
+        voComp.threshold.value = -18;
+        voComp.knee.value = 12;
+        voComp.ratio.value = 3.5;
+        voComp.attack.value = 0.008;
+        voComp.release.value = 0.14;
+
+        const voOut = ac.createGain();
+        voOut.gain.value = 1.16;
+
+        voBus.connect(voHp);
+        voHp.connect(voPresence);
+        voPresence.connect(voComp);
+        voComp.connect(voOut);
+        voOut.connect(comp);
 
         // Pre-build deterministic noise buffer
         const nLen = ac.sampleRate * 2;
@@ -2949,14 +3015,19 @@
           }
         }
 
-        // Schedule smooth Auto-Ducking envelope (1.0 -> 0.28 during speech, attack 60ms, release 260ms)
+        // Auto-Ducking chính xác -8 dB (0.3981), attack 150ms, release 350ms
+        const DUCK_LINEAR = Math.pow(10, -8 / 20); // ~0.3981 (-8 dB)
         duckGain.gain.setValueAtTime(1.0, baseT);
         for (const [ws, we] of duckWindows) {
-          const sAbs = baseT + Math.max(0, ws - fromTime - 0.08);
-          const eAbs = baseT + Math.max(0, we - fromTime + 0.06);
-          if (eAbs <= baseT) continue;
-          duckGain.gain.setTargetAtTime(0.28, sAbs, 0.055);
-          duckGain.gain.setTargetAtTime(1.0, eAbs, 0.24);
+          const atkStart = baseT + Math.max(0, ws - fromTime - 0.12);
+          const atkEnd = atkStart + 0.15;
+          const relStart = baseT + Math.max(0, we - fromTime + 0.02);
+          const relEnd = relStart + 0.35;
+          if (relEnd <= baseT) continue;
+          duckGain.gain.setValueAtTime(1.0, atkStart);
+          duckGain.gain.linearRampToValueAtTime(DUCK_LINEAR, atkEnd);
+          duckGain.gain.setValueAtTime(DUCK_LINEAR, Math.max(atkEnd, relStart));
+          duckGain.gain.linearRampToValueAtTime(1.0, relEnd);
         }
 
         const ev = (tt, fn) => {
@@ -3127,7 +3198,7 @@
       const preset = PRESETS[presetKey] || PRESETS["1080p"];
 
       if (typeof VideoEncoder !== "function" || typeof AudioEncoder !== "function" || typeof Mp4Muxer === "undefined") {
-        showToast("WebCodecs / mp4-muxer unavailable — falling back to MediaRecorder WebM.", 4000);
+        showToast("Trình duyệt không hỗ trợ WebCodecs/mp4-muxer — chuyển sang xuất WebM dự phòng.", 4200);
         return exportWebMFallback();
       }
 
@@ -3135,7 +3206,7 @@
       exportCancelled = false;
       isExporting = true;
       document.body.classList.add("exporting");
-      ui.exportPhaseLabel.textContent = "PREPARING FONTS & AUDIO";
+      ui.exportPhaseLabel.textContent = "ĐANG TẢI PHÔNG CHỮ & ÂM THANH...";
       ui.exportBarFill.style.width = "0%";
       ui.exportPercent.textContent = "0%";
       ui.exportFrameCount.textContent = `0000/${TOTAL_FRAMES}`;
@@ -3144,8 +3215,8 @@
         await waitFontsReady();
         const vCfg = await pickVideoConfig(preset);
         const aChoice = await pickAudioConfig();
-        if (!vCfg) throw new Error(`No supported H.264 encoder for ${preset.width}x${preset.height}@60fps.`);
-        if (!aChoice) throw new Error("No supported AAC/Opus WebCodecs AudioEncoder found.");
+        if (!vCfg) throw new Error(`Không tìm thấy bộ mã hóa H.264 cho ${preset.width}x${preset.height}@60fps.`);
+        if (!aChoice) throw new Error("Không tìm thấy bộ mã hóa âm thanh AAC/Opus.");
 
         const audioBuffer = await AudioEngine.renderOfflineMix();
         if (exportCancelled) throw new Error("__CANCEL__");
@@ -3172,7 +3243,7 @@
         aEnc.configure(aChoice.cfg);
 
         // Encode audio deterministically in 1024-sample planar chunks
-        ui.exportPhaseLabel.textContent = "ENCODING AUDIO";
+        ui.exportPhaseLabel.textContent = "ĐANG MÃ HÓA ÂM THANH 48kHz...";
         const totalSamples = audioBuffer.length;
         const ch0 = audioBuffer.getChannelData(0);
         const ch1 = audioBuffer.getChannelData(1);
@@ -3207,7 +3278,7 @@
         subCanvas.width = preset.width; subCanvas.height = preset.height;
         const subCtx = subCanvas.getContext("2d", { alpha: false });
 
-        ui.exportPhaseLabel.textContent = motionBlurEnabled ? "RENDER 180° BLUR" : "RENDER MASTER";
+        ui.exportPhaseLabel.textContent = `Đang kết xuất khung hình 0 / ${TOTAL_FRAMES}...`;
 
         for (let f = 0; f < TOTAL_FRAMES; f++) {
           if (exportCancelled || encodeError) break;
@@ -3244,6 +3315,7 @@
             const pct = ((f + 1) / TOTAL_FRAMES) * 100;
             ui.exportBarFill.style.width = `${pct.toFixed(1)}%`;
             ui.exportPercent.textContent = `${Math.round(pct)}%`;
+            ui.exportPhaseLabel.textContent = `Đang kết xuất khung hình ${f + 1} / ${TOTAL_FRAMES}...`;
             ui.exportFrameCount.textContent = `${String(f + 1).padStart(4, "0")}/${TOTAL_FRAMES}`;
             await new Promise((r) => setTimeout(r, 0));
           }
@@ -3252,7 +3324,7 @@
         if (encodeError) throw encodeError;
         if (exportCancelled) throw new Error("__CANCEL__");
 
-        ui.exportPhaseLabel.textContent = "MUXING MP4";
+        ui.exportPhaseLabel.textContent = "Đang đóng gói MP4...";
         await vEnc.flush();
         vEnc.close();
         aEnc.close();
@@ -3260,17 +3332,17 @@
 
         const blob = new Blob([target.buffer], { type: "video/mp4" });
         if (blob.size <= 1_000_000) {
-          throw new Error(`Exported MP4 unexpectedly small (${blob.size} bytes).`);
+          throw new Error(`Tệp MP4 xuất ra quá nhỏ (${blob.size} byte).`);
         }
 
         const mb = (blob.size / (1024 * 1024)).toFixed(1);
         downloadBlob(blob, preset.filename);
-        showToast(`Mastered ${preset.filename} (${mb} MB · exact 0:30 · ${vCfg.codec}).`, 5200);
+        showToast(`Hoàn tất xuất ${preset.filename} (${mb} MB · chuẩn 0:30 · ${vCfg.codec}).`, 5800);
       } catch (err) {
         if (err && err.message === "__CANCEL__") {
-          showToast("MP4 export cancelled.", 2500);
+          showToast("Đã hủy xuất video MP4.", 2600);
         } else {
-          showToast(`Export error: ${err?.message || err}`, 5200);
+          showToast(`Lỗi xuất video: ${err?.message || err}`, 5200);
         }
       } finally {
         document.body.classList.remove("exporting");
@@ -3385,11 +3457,12 @@
       ui.pauseIcon.style.display = isPlaying ? "block" : "none";
       ui.volOnIcon.style.display = AudioEngine.muted ? "none" : "block";
       ui.volOffIcon.style.display = AudioEngine.muted ? "block" : "none";
+      ui.ccBtn.textContent = ccEnabled ? "Phụ đề: Bật" : "Phụ đề: Tắt";
       ui.ccBtn.classList.toggle("active", ccEnabled);
       ui.ccBtn.setAttribute("aria-pressed", String(ccEnabled));
       ui.blurBtn.classList.toggle("active", motionBlurEnabled);
       ui.blurBtn.setAttribute("aria-pressed", String(motionBlurEnabled));
-      ui.voBtnLabel.textContent = customVoBuffer ? "VO*" : "VO";
+      ui.voBtnLabel.textContent = customVoBuffer ? "Giọng tùy chỉnh" : "Tải giọng đọc";
       ui.voUploadBtn.classList.toggle("active", !!customVoBuffer);
       ui.audioUnlockBtn.classList.toggle("visible", !AudioEngine.unlocked && !AudioEngine.muted);
     }
@@ -3461,7 +3534,7 @@
     ui.audioUnlockBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const ok = await AudioEngine.unlock();
-      if (ok) { AudioEngine.setMuted(false); if (isPlaying) AudioEngine.scheduleLive(currentTime); showToast("Audio + voiceover enabled.", 2200); }
+      if (ok) { AudioEngine.setMuted(false); if (isPlaying) AudioEngine.scheduleLive(currentTime); showToast("Đã bật nhạc nền và giọng đọc tiếng Việt.", 2400); }
       syncTransportUI();
     });
     ui.ccBtn.addEventListener("click", (e) => { e.stopPropagation(); ccEnabled = !ccEnabled; renderFrame(previewCtx, currentTime, LW, LH); syncTransportUI(); });
@@ -3469,13 +3542,13 @@
       e.stopPropagation();
       motionBlurEnabled = !motionBlurEnabled;
       syncTransportUI();
-      showToast(motionBlurEnabled ? "180° Shutter Motion Blur ON (3 sub-frames/export frame)." : "Motion Blur OFF (crisp single sample).", 2400);
+      showToast(motionBlurEnabled ? "Đã bật mờ chuyển động 180° (3 khung hình phụ/frame)." : "Đã tắt mờ chuyển động 180°.", 2600);
     });
     ui.voUploadBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       if (e.shiftKey && customVoBuffer) {
         customVoBuffer = null; customVoName = "";
-        showToast("Reverted to default edge-tts vo_1..vo_5 tracks.", 2600);
+        showToast("Đã quay về bộ giọng đọc tiếng Việt mặc định (vo_1..vo_5).", 2800);
         syncTransportUI();
         return;
       }
@@ -3489,10 +3562,10 @@
         const arr = await file.arrayBuffer();
         customVoBuffer = await AudioEngine.ctx.decodeAudioData(arr);
         customVoName = file.name;
-        showToast(`Loaded custom VO: ${file.name} (${customVoBuffer.duration.toFixed(1)}s). Shift+click VO to reset.`, 4000);
+        showToast(`Đã tải giọng đọc: ${file.name} (${customVoBuffer.duration.toFixed(1)}s). Giữ Shift + nhấp để đặt lại.`, 4200);
         if (isPlaying) AudioEngine.scheduleLive(currentTime);
       } catch (err) {
-        showToast(`Could not decode audio: ${err.message}`, 4000);
+        showToast(`Không giải mã được tệp âm thanh: ${err.message}`, 4200);
       }
       e.target.value = "";
       syncTransportUI();

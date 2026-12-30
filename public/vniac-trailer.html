@@ -640,11 +640,11 @@
     const IMPACT_TIMES = [5.0, 12.5, 20.0, 25.5];
 
     const VO_CUES = [
-      { id: "vo_1", url: "./vo/vo_1.mp3", start: 0.4,  estDur: 4.27, caption: "Anti-cheat thuần Java đã lỗi thời trước thế hệ Ghost Client mới." },
-      { id: "vo_2", url: "./vo/vo_2.mp3", start: 5.4,  estDur: 6.86, caption: "Giới thiệu VNIAC. Lõi Rust native không cấp phát rác, xử lý trực tiếp từng gói tin, giữ vững 20 TPS." },
-      { id: "vo_3", url: "./vo/vo_3.mp3", start: 12.8, estDur: 6.86, caption: "Tua ngược hitbox chính xác từng mili giây. Chặn gọn từ Reach, Aim, SwitchAura đến Crystal, Anchor và Mace Swap." },
-      { id: "vo_4", url: "./vo/vo_4.mp3", start: 20.4, estDur: 4.90, caption: "Tương thích chuẩn Paper, Purpur và Folia, từ 1.20 đến 1.21.11." },
-      { id: "vo_5", url: "./vo/vo_5.mp3", start: 25.8, estDur: 3.77, caption: "VNIAC 2.2. Chuẩn xác tuyệt đối." },
+      { id: "vo_vi_1", url: "./vo/vo_vi_1.mp3?v=2", start: 0.4,   maxDur: 4.45, estDur: 4.27, caption: "Anti-cheat thuần Java đã lỗi thời trước thế hệ Ghost Client mới." },
+      { id: "vo_vi_2", url: "./vo/vo_vi_2.mp3?v=2", start: 5.3,   maxDur: 7.05, estDur: 7.05, caption: "Giới thiệu VNIAC. Lõi Rust native không cấp phát rác, xử lý trực tiếp từng gói tin, giữ vững 20 TPS." },
+      { id: "vo_vi_3", url: "./vo/vo_vi_3.mp3?v=2", start: 12.75, maxDur: 7.10, estDur: 7.10, caption: "Tua ngược hitbox chính xác từng mili giây. Chặn gọn từ Reach, Aim, SwitchAura đến Crystal, Anchor và Mace Swap." },
+      { id: "vo_vi_4", url: "./vo/vo_vi_4.mp3?v=2", start: 20.25, maxDur: 5.10, estDur: 5.10, caption: "Tương thích chuẩn Paper, Purpur và Folia, từ 1.20 đến 1.21.11." },
+      { id: "vo_vi_5", url: "./vo/vo_vi_5.mp3?v=2", start: 25.7,  maxDur: 4.05, estDur: 4.05, caption: "VNIAC 2.2. Chuẩn xác tuyệt đối." },
     ];
 
     const PRESETS = {
@@ -2846,7 +2846,7 @@
     }
 
     // =========================================================================
-    // AUDIO ENGINE: PROCEDURAL BGM/SFX + VO_1..VO_5 + CUSTOM UPLOAD + AUTO-DUCKING
+    // AUDIO ENGINE: PROCEDURAL BGM/SFX + VO_VI_1..VO_VI_5 + CUSTOM UPLOAD + AUTO-DUCKING
     // =========================================================================
     const voRawBytes = {};
     const voBuffers = {};
@@ -2876,15 +2876,19 @@
       async prefetchVOs() {
         if (this.voFetched) return;
         this.voFetched = true;
+        const failed = [];
         await Promise.all(VO_CUES.map(async (cue) => {
           try {
-            const resp = await fetch(cue.url);
-            if (!resp.ok) return;
+            const resp = await fetch(cue.url, { cache: "no-store" });
+            if (!resp.ok) { failed.push(cue.id); return; }
             voRawBytes[cue.id] = await resp.arrayBuffer();
           } catch {
-            // Gracefully handle file:// CORS — custom upload & synth BGM remain available
+            failed.push(cue.id);
           }
         }));
+        if (failed.length && location.protocol.startsWith("http")) {
+          showToast(`Không tải được giọng đọc tiếng Việt: ${failed.join(", ")}.`, 4800);
+        }
       },
 
       async loadDefaultVOs(targetCtx = null) {
@@ -2896,8 +2900,9 @@
           if (voBuffers[cue.id] || !voRawBytes[cue.id]) return;
           try {
             const buf = await ac.decodeAudioData(voRawBytes[cue.id].slice(0));
+            const rate = buf.duration > cue.maxDur ? buf.duration / cue.maxDur : 1.0;
             voBuffers[cue.id] = buf;
-            voDurations[cue.id] = buf.duration;
+            voDurations[cue.id] = buf.duration / rate;
           } catch {}
         }));
         if (!targetCtx) this.voDecoded = true;
@@ -3004,13 +3009,16 @@
           for (const cue of VO_CUES) {
             const buf = voBuffers[cue.id];
             if (!buf) continue;
-            const end = cue.start + buf.duration;
+            const rate = buf.duration > cue.maxDur ? buf.duration / cue.maxDur : 1.0;
+            const effDur = buf.duration / rate;
+            const end = cue.start + effDur;
             if (end <= fromTime || cue.start >= DURATION) continue;
             const src = track(ac.createBufferSource());
             src.buffer = buf;
+            src.playbackRate.value = rate;
             src.connect(voBus);
             if (cue.start >= fromTime) src.start(baseT + (cue.start - fromTime));
-            else src.start(baseT, fromTime - cue.start);
+            else src.start(baseT, (fromTime - cue.start) * rate);
             duckWindows.push([cue.start, end]);
           }
         }
@@ -3548,7 +3556,7 @@
       e.stopPropagation();
       if (e.shiftKey && customVoBuffer) {
         customVoBuffer = null; customVoName = "";
-        showToast("Đã quay về bộ giọng đọc tiếng Việt mặc định (vo_1..vo_5).", 2800);
+        showToast("Đã quay về bộ giọng đọc tiếng Việt mặc định (vo_vi_1..vo_vi_5).", 2800);
         syncTransportUI();
         return;
       }
